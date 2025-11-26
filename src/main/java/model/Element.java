@@ -1,4 +1,29 @@
 package model;
 
-public class Element {
+import com.googlecode.lanterna.graphics.TextGraphics;
+
+public abstract class Element {
+    protected Position position;
+
+    public Element(Position position) {this.position = position;}
+
+    public Element(int x, int y) {this.position = new Position(x, y);}
+
+    public int get_x(){
+        return position.get_x();
+    }
+
+    public int get_y(){
+        return position.get_y();
+    }
+
+    void setPosition (Position position) {
+        this.position =  position ;
+    }
+
+    public Position getPosition() {
+        return position;
+    }
+
+    public abstract void draw(TextGraphics graphics);
 }
