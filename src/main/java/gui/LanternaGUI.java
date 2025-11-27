@@ -130,7 +130,7 @@ public class LanternaGUI implements GUI {
     @Override
     public ACTION getNextAction() throws IOException {
         KeyStroke key = screen.readInput();
-        if (key == null) return ACTION.NONE;
+        if (key == null) return ACTION.QUIT;
 
         KeyType type = key.getKeyType();
         Character c = key.getCharacter();
@@ -147,7 +147,6 @@ public class LanternaGUI implements GUI {
 
         if (c != null) {
             switch (Character.toLowerCase(c)) {
-                case 'w':
                 case 'q':
                     return ACTION.QUIT;
                 default:
