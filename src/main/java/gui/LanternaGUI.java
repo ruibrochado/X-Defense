@@ -51,7 +51,7 @@ public class LanternaGUI implements GUI {
                 .setTerminalEmulatorTitle("X DEFENSE");
 
         Terminal terminal = factory.createTerminal();
-        //Mouse implementation
+        //Mouse implementation start
         if (terminal instanceof AWTTerminalFrame) {
             AWTTerminalFrame awtTerminal = (AWTTerminalFrame) terminal;
             java.awt.Component component = awtTerminal.getComponent(0);
@@ -72,7 +72,7 @@ public class LanternaGUI implements GUI {
                 }
             });
         }
-
+        //Mouse implementation end
         Screen scr = new TerminalScreen(terminal);
         scr.setCursorPosition(null);
         scr.startScreen();
