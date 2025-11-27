@@ -22,11 +22,17 @@ public interface GUI {
 
     void drawRectangle(Position position, int width, int height, Color color);
 
-    ACTION getNextAction() throws IOException; // ações de teclado
+    void drawPixel(Position position, int r, int g, int b);
+
+    ACTION getNextAction() throws IOException;
 
     enum ACTION {
         PAUSE,
         QUIT,
-        NONE
+        NONE,
+        MAP1,
+        MAP2,
+        MAP3
     }
 }
+
