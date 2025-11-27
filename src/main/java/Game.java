@@ -1,65 +1,43 @@
-import com.googlecode.lanterna.TerminalPosition;
-import com.googlecode.lanterna.TerminalSize;
-import com.googlecode.lanterna.TextColor;
-import com.googlecode.lanterna.input.KeyStroke;
-import com.googlecode.lanterna.input.KeyType;
-import com.googlecode.lanterna.screen.Screen;
-import com.googlecode.lanterna.screen.TerminalScreen;
-import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
-import com.googlecode.lanterna.terminal.Terminal;
-import com.googlecode.lanterna.graphics.TextGraphics;
-import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
-import viewer.TextOutput;
+import gui.GUI;
+import model.Position;
+import viewer.Color;
 
 import java.awt.*;
 import java.io.IOException;
 
 public class Game {
-    private Screen screen;
-    private TextOutput output;
+    private final GUI gui;
+    private boolean running = true;
 
-    public Game(Font newfont) throws Exception {
-        AWTTerminalFontConfiguration cfg = AWTTerminalFontConfiguration.newInstance(newfont);
-        //TerminalSize terminalSize = new TerminalSize(40, 20);
-        Terminal terminal = new DefaultTerminalFactory()
-                .setInitialTerminalSize(new TerminalSize(154, 40)) //estava weight, height
-                .setTerminalEmulatorFontConfiguration(cfg)
-                .setForceAWTOverSwing(true)
-                .createTerminal();
-
-        //Terminal terminal = terminalFactory.createTerminal();
-        screen = new TerminalScreen(terminal);
-
-        screen.setCursorPosition(null);
-        screen.startScreen();
-        screen.doResizeIfNecessary();
-
-        output = new TextOutput(screen);
+    public Game(GUI gui) {
+        this.gui = gui;
     }
 
     private void draw() throws IOException {
-        screen.clear();
+        gui.clear();
 
-        TextGraphics graphics = screen.newTextGraphics();
-        TerminalSize size = screen.getTerminalSize();
-        graphics.setBackgroundColor(TextColor.Factory.fromString("#000000"));
-        graphics.fillRectangle(new TerminalPosition(0, 0), size, ' ');
-        output.write(5,5,"Hello World");
+        gui.drawText(new Position(1, 1), "Hello World", Color.WHITE);
 
-        screen.refresh();
+
+        gui.refresh();
     }
 
     public void run() throws IOException {
-        while (true) {
+        while (running) {
             draw();
-            KeyStroke key = screen.readInput();
-            if (key.getCharacter()!= null && key.getCharacter().equals('q')) {
-                screen.stopScreen();
-                System.exit(0);
-            }
-            else if (key.getKeyType() == KeyType.EOF){
-                break;
+
+            GUI.ACTION action = gui.getNextAction();
+
+            switch (action) {
+                case QUIT -> running = false;
+                case PAUSE  -> {
+
+                }
+                default -> {
+
+                }
             }
         }
+        gui.close();
     }
 }

@@ -1,13 +1,13 @@
-import viewer.FontLoader;
-import viewer.TextOutput;
-
+import gui.GUI;
+import gui.LanternaGUI;
 import java.awt.*;
 import java.io.IOException;
+import java.net.URISyntaxException;
 
 public class Application {
-    public static void main(String[] args) throws Exception {
-        Font font = new FontLoader().loadFont("square.ttf");
-        Game game = new Game(font);
+    public static void main(String[] args) throws IOException, FontFormatException, URISyntaxException {
+        GUI gui = new LanternaGUI(70, 35);
+        Game game = new Game(gui);
         game.run();
     }
 }
