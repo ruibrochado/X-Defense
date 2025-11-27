@@ -5,7 +5,8 @@ import com.googlecode.lanterna.TextColor;
 public enum Color {
     WHITE(TextColor.Factory.fromString("#FFFFFF")),
     GREEN(TextColor.Factory.fromString("#00FF00")),
-    RED(TextColor.Factory.fromString("#FF0000"));
+    RED(TextColor.Factory.fromString("#FF0000")),
+    BLUE(TextColor.Factory.fromString("#0000FF"));
 
     private final TextColor textColor;
 
