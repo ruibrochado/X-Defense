@@ -14,7 +14,7 @@ public class FontLoader {
         Font font =  Font.createFont(Font.TRUETYPE_FONT, fontFile);
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
         ge.registerFont(font);
-        Font newfont = font.deriveFont(Font.PLAIN, 18);
+        Font newfont = font.deriveFont(Font.PLAIN, 15);
 
         return newfont;
     }

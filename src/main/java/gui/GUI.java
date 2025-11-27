@@ -22,6 +22,8 @@ public interface GUI {
 
     void drawRectangle(Position position, int width, int height, Color color);
 
+    void drawPixel(Position position, int r, int g, int b);
+
     ACTION getNextAction() throws IOException;
 
     enum ACTION {
@@ -30,3 +32,4 @@ public interface GUI {
         NONE
     }
 }
+

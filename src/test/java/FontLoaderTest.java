@@ -13,6 +13,6 @@ public class FontLoaderTest {
         Font font = loader.loadFont("square.ttf");
 
         assertNotNull(font);
-        assertEquals(18, font.getSize());
+        assertEquals(15, font.getSize());
     }
 }
