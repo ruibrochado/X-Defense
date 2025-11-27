@@ -3,6 +3,7 @@ import model.Position;
 import states.GameState;
 import states.MainMenuState;
 import model.map.MapNumber;
+import states.MapState;
 import viewer.Color;
 import viewer.game.MapViewer;
 
@@ -20,7 +21,8 @@ public class Game {
         this.mapviewer = new MapViewer(MapNumber.MAP1, new Position(0, 0));
     }
 
-    private void draw() throws IOException {
+    /* posto no MapState.java
+     private void draw() throws IOException {
         gui.clear();
 
         mapviewer.draw(gui);
@@ -29,6 +31,7 @@ public class Game {
 
         gui.refresh();
     }
+    */
 
     public void run() throws IOException {
         while (running) {
@@ -41,12 +44,9 @@ public class Game {
 
             switch (action) {
                 case QUIT -> running = false;
-                case PAUSE  -> {
+                case PLAY -> state = new MapState(gui, mapviewer);
+                case PAUSE  -> state = new MainMenuState(gui);
 
-                }
-                case MAP1 -> setMapSafe(MapNumber.MAP1);
-                case MAP2 -> setMapSafe(MapNumber.MAP2);
-                case MAP3 -> setMapSafe(MapNumber.MAP3);
                 default -> {
 
                 }
@@ -55,6 +55,7 @@ public class Game {
         gui.close();
     }
 
+    /* posto no MapState.java
     private void setMapSafe(MapNumber n) {
         try {
             mapviewer.setMap(n);
@@ -62,4 +63,9 @@ public class Game {
         }
     }
 
+    private void menuMap() throws IOException {
+        gui.clear();
+        draw();
+    }
+    */
 }

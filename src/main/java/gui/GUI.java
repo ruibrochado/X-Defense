@@ -30,6 +30,7 @@ public interface GUI {
         PAUSE,
         QUIT,
         NONE,
+        PLAY,
         MAP1,
         MAP2,
         MAP3
