@@ -8,7 +8,7 @@ import java.io.IOException;
 public interface GUI {
     void clear();
 
-    void refresh() throws IOException;
+    void refresh();
 
     void close() throws IOException;
 

@@ -79,15 +79,18 @@ public class LanternaGUI implements GUI {
         return AWTTerminalFontConfiguration.newInstance(newFont);
     }
 
-
     @Override
     public void clear() {
         screen.clear();
     }
 
     @Override
-    public void refresh() throws IOException {
-        screen.refresh();
+    public void refresh() {
+        try {
+            screen.refresh();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
