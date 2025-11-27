@@ -8,7 +8,7 @@ import java.io.IOException;
 public interface GUI {
     void clear();
 
-    void refresh() throws IOException;
+    void refresh();
 
     void close() throws IOException;
 
@@ -30,6 +30,7 @@ public interface GUI {
         PAUSE,
         QUIT,
         NONE,
+        PLAY,
         MAP1,
         MAP2,
         MAP3

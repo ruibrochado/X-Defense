@@ -39,145 +39,129 @@ public class LanternaGUI implements GUI {
         this.height = size.getRows();
     }
 
-    private Screen createScreen(int width, int height)
-            throws IOException, URISyntaxException, FontFormatException {
+        private Screen createScreen(int width, int height)
+                throws IOException, URISyntaxException, FontFormatException {
 
-        AWTTerminalFontConfiguration fontConfig = loadSquareFont();
+            AWTTerminalFontConfiguration fontConfig = loadSquareFont();
 
-        DefaultTerminalFactory factory = new DefaultTerminalFactory()
-                .setInitialTerminalSize(new TerminalSize(width, height))
-                .setTerminalEmulatorFontConfiguration(fontConfig)
-                .setForceAWTOverSwing(true)
-                .setTerminalEmulatorTitle("X DEFENSE");
+            DefaultTerminalFactory factory = new DefaultTerminalFactory()
+                    .setInitialTerminalSize(new TerminalSize(width, height))
+                    .setTerminalEmulatorFontConfiguration(fontConfig)
+                    .setForceAWTOverSwing(true)
+                    .setTerminalEmulatorTitle("X DEFENSE");
 
-        Terminal terminal = factory.createTerminal();
-        //Mouse implementation
-        if (terminal instanceof AWTTerminalFrame) {
-            AWTTerminalFrame awtTerminal = (AWTTerminalFrame) terminal;
-            java.awt.Component component = awtTerminal.getComponent(0);
+            Terminal terminal = factory.createTerminal();
 
-            component.addMouseListener(new java.awt.event.MouseAdapter() {
-                @Override
-                public void mouseClicked(java.awt.event.MouseEvent e) {
-                    TerminalSize terminalSize = awtTerminal.getTerminalSize();
-                    java.awt.Dimension componentSize = component.getSize();
+            Screen scr = new TerminalScreen(terminal);
+            scr.setCursorPosition(null);
+            scr.startScreen();
+            scr.doResizeIfNecessary();
 
-                    int cellSize = componentSize.width / terminalSize.getColumns();
-                    int cellX = e.getX() / cellSize;
-                    int cellY = e.getY() / cellSize;
-
-                    if (e.getButton() == java.awt.event.MouseEvent.BUTTON1) {
-                        System.out.println("Left click at cell: " + cellX + ", " + cellY);
-                    }
-                }
-            });
+            return scr;
         }
 
-        Screen scr = new TerminalScreen(terminal);
-        scr.setCursorPosition(null);
-        scr.startScreen();
-        scr.doResizeIfNecessary();
+        private AWTTerminalFontConfiguration loadSquareFont()
+                throws URISyntaxException, IOException, FontFormatException  {
 
-        return scr;
-    }
+            FontLoader loader = new FontLoader();
+            Font baseFont = loader.loadFont("square.ttf");
 
-    private AWTTerminalFontConfiguration loadSquareFont()
-            throws URISyntaxException, IOException, FontFormatException  {
-
-        FontLoader loader = new FontLoader();
-        Font baseFont = loader.loadFont("square.ttf");
-
-        return AWTTerminalFontConfiguration.newInstance(baseFont);
-    }
-
-
-    @Override
-    public void clear() {
-        screen.clear();
-    }
-
-    @Override
-    public void refresh() throws IOException {
-        screen.refresh();
-    }
-
-    @Override
-    public void close() throws IOException {
-        screen.close();
-    }
-
-    @Override
-    public int getWidth() {
-        return width;
-    }
-
-    @Override
-    public int getHeight() {
-        return height;
-    }
-
-    @Override
-    public void drawChar(Position position, char c, Color color) {
-        graphics.setForegroundColor(color.toTextColor());
-        graphics.putString(position.getX(), position.getY(), String.valueOf(c));
-    }
-
-    @Override
-    public void drawText(Position position, String text, Color color) {
-        graphics.setForegroundColor(color.toTextColor());
-        graphics.putString(position.getX(), position.getY(), text);
-    }
-
-    @Override
-    public void drawRectangle(Position position, int width, int height, Color color) {
-        graphics.setForegroundColor(color.toTextColor());
-        graphics.fillRectangle(
-                new TerminalPosition(position.getX(), position.getY()),
-                new TerminalSize(width, height),
-                ' '
-        );
-    }
-
-    @Override
-    public ACTION getNextAction() throws IOException {
-        KeyStroke key = screen.readInput();
-        if (key == null) return ACTION.QUIT;
-
-        KeyType type = key.getKeyType();
-        Character c = key.getCharacter();
-
-        switch (type) {
-            case Escape:
-                return ACTION.PAUSE;
-            case EOF:
-                return ACTION.QUIT;
-            default:
-                break;
+            return AWTTerminalFontConfiguration.newInstance(baseFont);
         }
 
+        @Override
+        public void clear() {
+            screen.clear();
+        }
 
-        if (c != null) {
-            switch (Character.toLowerCase(c)) {
-                case 'q':
-                    return ACTION.QUIT;
-                case '1':
-                    return ACTION.MAP1;
-                case '2':
-                    return ACTION.MAP2;
-                case '3':
-                    return ACTION.MAP3;
-                default:
-                    break;
+        @Override
+        public void refresh() {
+            try {
+                screen.refresh();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
             }
         }
 
-        return ACTION.NONE;
-    }
+        @Override
+        public void close() throws IOException {
+            screen.close();
+        }
 
-    @Override
-    public void drawPixel(Position position, int r, int g, int b) {
-        TextColor.RGB color = new TextColor.RGB(r, g, b);
-        TextCharacter ch = new TextCharacter(' ', color, color);
-        graphics.setCharacter(position.getX(), position.getY(), ch);
+        @Override
+        public int getWidth() {
+            return width;
+        }
+
+        @Override
+        public int getHeight() {
+            return height;
+        }
+
+        @Override
+        public void drawChar(Position position, char c, Color color) {
+            graphics.setForegroundColor(color.toTextColor());
+            graphics.putString(position.getX(), position.getY(), String.valueOf(c));
+        }
+
+        @Override
+        public void drawText(Position position, String text, Color color) {
+            graphics.setForegroundColor(color.toTextColor());
+            graphics.putString(position.getX(), position.getY(), text);
+        }
+
+        @Override
+        public void drawRectangle(Position position, int width, int height, Color color) {
+            graphics.setForegroundColor(color.toTextColor());
+            graphics.fillRectangle(
+                    new TerminalPosition(position.getX(), position.getY()),
+                    new TerminalSize(width, height),
+                    ' '
+            );
+        }
+
+        @Override
+        public ACTION getNextAction() throws IOException {
+            KeyStroke key = screen.readInput();
+            if (key == null) return ACTION.QUIT;
+
+            KeyType type = key.getKeyType();
+            Character c = key.getCharacter();
+
+            switch (type) {
+                case Escape:
+                    return ACTION.PAUSE;
+                case EOF:
+                    return ACTION.QUIT;
+                default:
+                    break;
+            }
+
+
+            if (c != null) {
+                switch (Character.toLowerCase(c)) {
+                    case 'q':
+                        return ACTION.QUIT;
+                    case 'p':
+                        return ACTION.PLAY;
+                    case '1':
+                        return ACTION.MAP1;
+                    case '2':
+                        return ACTION.MAP2;
+                    case '3':
+                        return ACTION.MAP3;
+                    default:
+                        break;
+                }
+            }
+
+            return ACTION.NONE;
+        }
+
+        @Override
+        public void drawPixel(Position position, int r, int g, int b) {
+            TextColor.RGB color = new TextColor.RGB(r, g, b);
+            TextCharacter ch = new TextCharacter(' ', color, color);
+            graphics.setCharacter(position.getX(), position.getY(), ch);
+        }
     }
-}
