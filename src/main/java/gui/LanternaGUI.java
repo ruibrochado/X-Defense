@@ -51,7 +51,28 @@ public class LanternaGUI implements GUI {
                     .setTerminalEmulatorTitle("X DEFENSE");
 
             Terminal terminal = factory.createTerminal();
+            //Mouse implementation
+            if (terminal instanceof AWTTerminalFrame) {
+                AWTTerminalFrame awtTerminal = (AWTTerminalFrame) terminal;
+                java.awt.Component component = awtTerminal.getComponent(0);
 
+                component.addMouseListener(new java.awt.event.MouseAdapter() {
+                    @Override
+                    public void mouseClicked(java.awt.event.MouseEvent e) {
+                        TerminalSize terminalSize = awtTerminal.getTerminalSize();
+                        java.awt.Dimension componentSize = component.getSize();
+
+                        int cellSize = componentSize.width / terminalSize.getColumns();
+                        int cellX = e.getX() / cellSize;
+                        int cellY = e.getY() / cellSize;
+
+                        if (e.getButton() == java.awt.event.MouseEvent.BUTTON1) {
+                            System.out.println("Left click at cell: " + cellX + ", " + cellY);
+                        }
+                    }
+                });
+            }
+            //Mouse implementation end
             Screen scr = new TerminalScreen(terminal);
             scr.setCursorPosition(null);
             scr.startScreen();
