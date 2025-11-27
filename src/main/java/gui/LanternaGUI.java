@@ -13,6 +13,7 @@ import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
 import com.googlecode.lanterna.terminal.swing.AWTTerminalFrame;
 import model.Position;
 import viewer.Color;
+import viewer.FontLoader;
 
 import java.awt.Font;
 import java.awt.FontFormatException;
@@ -61,22 +62,12 @@ public class LanternaGUI implements GUI {
     }
 
     private AWTTerminalFontConfiguration loadSquareFont()
-            throws URISyntaxException, IOException, FontFormatException {
+            throws URISyntaxException, IOException, FontFormatException  {
 
-        URL resource = getClass().getClassLoader().getResource("fonts/square.ttf");
-        if (resource == null) {
-            throw new IllegalStateException("Resource fonts/square.ttf not found");
-        }
+        FontLoader loader = new FontLoader();
+        Font baseFont = loader.loadFont("square.ttf");
 
-        File fontFile = new File(resource.toURI());
-        Font font = Font.createFont(Font.TRUETYPE_FONT, fontFile);
-
-        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
-        ge.registerFont(font);
-
-        Font newFont = font.deriveFont(Font.PLAIN, 18f);
-
-        return AWTTerminalFontConfiguration.newInstance(newFont);
+        return AWTTerminalFontConfiguration.newInstance(baseFont);
     }
 
 

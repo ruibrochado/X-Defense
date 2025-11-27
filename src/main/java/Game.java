@@ -2,7 +2,6 @@ import gui.GUI;
 import model.Position;
 import viewer.Color;
 
-import java.awt.*;
 import java.io.IOException;
 
 public class Game {
@@ -16,7 +15,7 @@ public class Game {
     private void draw() throws IOException {
         gui.clear();
 
-        gui.drawText(new Position(1, 1), "Hello World", Color.WHITE);
+        gui.drawText(new Position(1, 1), "Hello World", Color.RED);
 
 
         gui.refresh();
