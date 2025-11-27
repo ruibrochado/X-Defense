@@ -22,7 +22,7 @@ public class Game {
         gui.clear();
 
         mapviewer.draw(gui);
-        gui.drawText(new Position(10, 90), "Hello World", Color.RED);
+        gui.drawText(new Position(75, 1), "Hello World", Color.RED);
 
 
         gui.refresh();
