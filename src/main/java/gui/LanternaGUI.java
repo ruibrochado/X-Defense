@@ -12,6 +12,7 @@ import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
 import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
+import com.googlecode.lanterna.terminal.swing.AWTTerminalFrame;
 import model.Position;
 import viewer.Color;
 import viewer.FontLoader;
@@ -50,6 +51,27 @@ public class LanternaGUI implements GUI {
                 .setTerminalEmulatorTitle("X DEFENSE");
 
         Terminal terminal = factory.createTerminal();
+        //Mouse implementation
+        if (terminal instanceof AWTTerminalFrame) {
+            AWTTerminalFrame awtTerminal = (AWTTerminalFrame) terminal;
+            java.awt.Component component = awtTerminal.getComponent(0);
+
+            component.addMouseListener(new java.awt.event.MouseAdapter() {
+                @Override
+                public void mouseClicked(java.awt.event.MouseEvent e) {
+                    TerminalSize terminalSize = awtTerminal.getTerminalSize();
+                    java.awt.Dimension componentSize = component.getSize();
+
+                    int cellSize = componentSize.width / terminalSize.getColumns();
+                    int cellX = e.getX() / cellSize;
+                    int cellY = e.getY() / cellSize;
+
+                    if (e.getButton() == java.awt.event.MouseEvent.BUTTON1) {
+                        System.out.println("Left click at cell: " + cellX + ", " + cellY);
+                    }
+                }
+            });
+        }
 
         Screen scr = new TerminalScreen(terminal);
         scr.setCursorPosition(null);
