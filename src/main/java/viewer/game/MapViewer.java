@@ -1,4 +1,4 @@
-package viewer.map;
+package viewer.game;
 
 import gui.GUI;
 import model.Position;

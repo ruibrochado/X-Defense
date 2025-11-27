@@ -2,11 +2,10 @@ import gui.GUI;
 import model.Position;
 import model.map.MapNumber;
 import viewer.Color;
-import viewer.map.MapViewer;
+import viewer.game.MapViewer;
 
 
 import java.io.IOException;
-import java.util.Map;
 
 public class Game {
     private final GUI gui;
