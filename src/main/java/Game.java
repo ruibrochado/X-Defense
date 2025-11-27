@@ -45,10 +45,9 @@ public class Game {
             switch (action) {
                 case QUIT -> running = false;
                 case PLAY -> state = new MapState(gui, mapviewer);
-                case PAUSE  -> state = new MainMenuState(gui);
+                case PAUSE -> state = new MainMenuState(gui);
 
                 default -> {
-
                 }
             }
         }

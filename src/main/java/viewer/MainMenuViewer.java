@@ -15,7 +15,7 @@ public class MainMenuViewer {
 
     public void draw() throws IOException {
         gui.clear();
-        gui.drawText(new Position(50,10), "MAIN MENU", Color.WHITE);
+        gui.drawText(new Position(40,20), "MAIN MENU", Color.WHITE);
         gui.refresh();
     }
 }
