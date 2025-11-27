@@ -3,6 +3,8 @@ package gui;
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.graphics.TextGraphics;
+import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
@@ -15,8 +17,6 @@ import viewer.Color;
 import java.awt.Font;
 import java.awt.FontFormatException;
 import java.awt.GraphicsEnvironment;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
@@ -125,5 +125,36 @@ public class LanternaGUI implements GUI {
                 new TerminalSize(width, height),
                 ' '
         );
+    }
+
+    @Override
+    public ACTION getNextAction() throws IOException {
+        KeyStroke key = screen.readInput();
+        if (key == null) return ACTION.NONE;
+
+        KeyType type = key.getKeyType();
+        Character c = key.getCharacter();
+
+        switch (type) {
+            case Escape:
+                return ACTION.PAUSE;
+            case EOF:
+                return ACTION.QUIT;
+            default:
+                break;
+        }
+
+
+        if (c != null) {
+            switch (Character.toLowerCase(c)) {
+                case 'w':
+                case 'q':
+                    return ACTION.QUIT;
+                default:
+                    break;
+            }
+        }
+
+        return ACTION.NONE;
     }
 }
