@@ -2,6 +2,7 @@ import gui.GUI;
 import model.Position;
 import viewer.Color;
 
+import java.awt.*;
 import java.io.IOException;
 
 public class Game {
