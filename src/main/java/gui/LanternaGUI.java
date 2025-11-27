@@ -7,10 +7,20 @@ import com.googlecode.lanterna.screen.Screen;
 import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
+import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
+import com.googlecode.lanterna.terminal.swing.AWTTerminalFrame;
 import model.Position;
 import viewer.Color;
 
+import java.awt.Font;
+import java.awt.FontFormatException;
+import java.awt.GraphicsEnvironment;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.io.File;
 import java.io.IOException;
+import java.net.URISyntaxException;
+import java.net.URL;
 
 public class LanternaGUI implements GUI {
     private final Screen screen;
@@ -18,26 +28,57 @@ public class LanternaGUI implements GUI {
     private final int width;
     private final int height;
 
-    public LanternaGUI(int width, int height) throws IOException {
-        // cria terminal com tamanho inicial pedido
-        DefaultTerminalFactory factory = new DefaultTerminalFactory()
-                .setInitialTerminalSize(new TerminalSize(width, height));
+    public LanternaGUI(int width, int height) throws IOException, URISyntaxException, FontFormatException {
 
-        Terminal terminal = factory.createTerminal();
-        Screen scr = new TerminalScreen(terminal);
-
-        scr.setCursorPosition(null);
-        scr.startScreen();
-        scr.doResizeIfNecessary();
-
+        Screen scr = createScreen(width, height);
         this.screen = scr;
         this.graphics = scr.newTextGraphics();
 
-        // usa o tamanho real do terminal
         TerminalSize size = scr.getTerminalSize();
         this.width = size.getColumns();
         this.height = size.getRows();
     }
+
+    private Screen createScreen(int width, int height)
+            throws IOException, URISyntaxException, FontFormatException {
+
+        AWTTerminalFontConfiguration fontConfig = loadSquareFont();
+
+        DefaultTerminalFactory factory = new DefaultTerminalFactory()
+                .setInitialTerminalSize(new TerminalSize(width, height))
+                .setTerminalEmulatorFontConfiguration(fontConfig)
+                .setForceAWTOverSwing(true)
+                .setTerminalEmulatorTitle("X DEFENSE");
+
+        Terminal terminal = factory.createTerminal();
+
+        Screen scr = new TerminalScreen(terminal);
+        scr.setCursorPosition(null);
+        scr.startScreen();
+        scr.doResizeIfNecessary();
+
+        return scr;
+    }
+
+    private AWTTerminalFontConfiguration loadSquareFont()
+            throws URISyntaxException, IOException, FontFormatException {
+
+        URL resource = getClass().getClassLoader().getResource("fonts/square.ttf");
+        if (resource == null) {
+            throw new IllegalStateException("Resource fonts/square.ttf not found");
+        }
+
+        File fontFile = new File(resource.toURI());
+        Font font = Font.createFont(Font.TRUETYPE_FONT, fontFile);
+
+        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+        ge.registerFont(font);
+
+        Font newFont = font.deriveFont(Font.PLAIN, 18f);
+
+        return AWTTerminalFontConfiguration.newInstance(newFont);
+    }
+
 
     @Override
     public void clear() {
@@ -86,4 +127,3 @@ public class LanternaGUI implements GUI {
         );
     }
 }
-
