@@ -10,11 +10,11 @@ public abstract class Element {
     public Element(int x, int y) {this.position = new Position(x, y);}
 
     public int get_x(){
-        return position.get_x();
+        return position.getX();
     }
 
     public int get_y(){
-        return position.get_y();
+        return position.getY();
     }
 
     void setPosition (Position position) {

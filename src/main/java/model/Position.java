@@ -4,7 +4,7 @@ public class Position {
     private int x;
     private int y;
 
-    Position (int x,int y){
+    public Position (int x,int y){
         this.x=x;
         this.y=y;
     }
@@ -13,18 +13,18 @@ public class Position {
         return pos.x == this.x && pos.y == this.y;
     }
 
-    int get_x () {
+    public int getX () {
         return x;
     }
-    int get_y () {
+    public int getY () {
         return y;
     }
 
-    void set_x (int x) {
+    void setX(int x) {
         this.x = x;
     }
 
-    void set_y (int y) {
+    void setY (int y) {
         this.y = y;
     }
 
