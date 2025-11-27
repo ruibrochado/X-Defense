@@ -29,7 +29,10 @@ public interface GUI {
     enum ACTION {
         PAUSE,
         QUIT,
-        NONE
+        NONE,
+        MAP1,
+        MAP2,
+        MAP3
     }
 }
 

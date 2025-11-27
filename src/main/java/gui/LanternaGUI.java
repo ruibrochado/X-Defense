@@ -138,6 +138,12 @@ public class LanternaGUI implements GUI {
             switch (Character.toLowerCase(c)) {
                 case 'q':
                     return ACTION.QUIT;
+                case '1':
+                    return ACTION.MAP1;
+                case '2':
+                    return ACTION.MAP2;
+                case '3':
+                    return ACTION.MAP3;
                 default:
                     break;
             }
