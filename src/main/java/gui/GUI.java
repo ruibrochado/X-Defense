@@ -29,6 +29,7 @@ public interface GUI {
     enum ACTION {
         PAUSE,
         QUIT,
+        OPTIONS,
         NONE,
         PLAY,
         MAP1,

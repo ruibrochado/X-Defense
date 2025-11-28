@@ -1,10 +1,7 @@
 import gui.GUI;
 import model.Position;
-import states.GameState;
-import states.MainMenuState;
+import states.*;
 import model.map.MapNumber;
-import states.MapState;
-import states.PauseMenuState;
 import viewer.Color;
 import viewer.game.MapViewer;
 
@@ -47,6 +44,7 @@ public class Game {
                 case QUIT -> running = false;
                 case PLAY -> state = new MapState(gui, mapviewer);
                 case PAUSE  -> state = new PauseMenuState(gui);
+                case OPTIONS -> state = new OptionsMenuState(gui);
 
                 default -> {
                 }

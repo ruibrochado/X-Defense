@@ -165,6 +165,8 @@ public class LanternaGUI implements GUI {
                         return ACTION.QUIT;
                     case 'p':
                         return ACTION.PLAY;
+                    case 'o':
+                        return ACTION.OPTIONS;
                     case '1':
                         return ACTION.MAP1;
                     case '2':
