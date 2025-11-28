@@ -14,7 +14,7 @@ public class PauseMenuViewer {
 
     public void draw() throws IOException {
         gui.clear();
-        gui.drawText(new Position(40,5), "PAUSE MENU", Color.WHITE);
+        gui.drawText(new Position(40,5), "PAUSE MENU", Color.WHITE, Color.BLACK);
         gui.refresh();
     }
 }

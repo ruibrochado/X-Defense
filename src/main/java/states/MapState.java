@@ -27,11 +27,11 @@ public class MapState implements GameState {
     public void menu() throws IOException {
         gui.clear();
         mapviewer.draw(gui);
+        gui.drawText(new Position(75, 1), "Q quit", Color.RED, Color.BLACK);
+        gui.drawText(new Position(75, 3), "1,2,3 change map", Color.RED, Color.BLACK);
+        gui.drawText(new Position(75, 5), "p play menu", Color.RED, Color.BLACK);
+        gui.drawText(new Position(75, 7), "o options menu", Color.RED, Color.BLACK);
         towerViewer.draw(gui,testTower);
-        gui.drawText(new Position(75, 1), "Q quit", Color.RED);
-        gui.drawText(new Position(75, 3), "1,2,3 change map", Color.RED);
-        gui.drawText(new Position(75, 5), "p play menu", Color.RED);
-        gui.drawText(new Position(75, 7), "o options menu", Color.RED);
         gui.refresh();
     }
 

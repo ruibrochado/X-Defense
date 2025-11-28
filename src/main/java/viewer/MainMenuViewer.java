@@ -53,9 +53,9 @@ public class MainMenuViewer {
 
     public void draw() {
         gui.clear();
-        gui.drawText(new Position(40,20), "PLAY", Color.WHITE);
-        gui.drawText(new Position(40,25), "OPTIONS", Color.WHITE);
-        gui.drawText(new Position(40,30), "QUIT", Color.WHITE);
+        gui.drawText(new Position(40,20), "PLAY", Color.WHITE,Color.BLACK);
+        gui.drawText(new Position(40,25), "OPTIONS", Color.WHITE,Color.BLACK);
+        gui.drawText(new Position(40,30), "QUIT", Color.WHITE,Color.BLACK);
 
         if (sprite == null) return;
 
