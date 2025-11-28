@@ -1,42 +1,43 @@
-    package gui;
+package gui;
 
-    import com.googlecode.lanterna.TerminalPosition;
-    import com.googlecode.lanterna.TerminalSize;
-    import com.googlecode.lanterna.TextCharacter;
-    import com.googlecode.lanterna.TextColor;
-    import com.googlecode.lanterna.graphics.TextGraphics;
-    import com.googlecode.lanterna.input.KeyStroke;
-    import com.googlecode.lanterna.input.KeyType;
-    import com.googlecode.lanterna.screen.Screen;
-    import com.googlecode.lanterna.screen.TerminalScreen;
-    import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
-    import com.googlecode.lanterna.terminal.Terminal;
-    import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
-    import model.Position;
-    import viewer.Color;
-    import viewer.FontLoader;
+import com.googlecode.lanterna.TerminalPosition;
+import com.googlecode.lanterna.TerminalSize;
+import com.googlecode.lanterna.TextCharacter;
+import com.googlecode.lanterna.TextColor;
+import com.googlecode.lanterna.graphics.TextGraphics;
+import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
+import com.googlecode.lanterna.screen.Screen;
+import com.googlecode.lanterna.screen.TerminalScreen;
+import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
+import com.googlecode.lanterna.terminal.Terminal;
+import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
+import com.googlecode.lanterna.terminal.swing.AWTTerminalFrame;
+import model.Position;
+import viewer.Color;
+import viewer.FontLoader;
 
-    import java.awt.Font;
-    import java.awt.FontFormatException;
-    import java.io.IOException;
-    import java.net.URISyntaxException;
+import java.awt.Font;
+import java.awt.FontFormatException;
+import java.io.IOException;
+import java.net.URISyntaxException;
 
-    public class LanternaGUI implements GUI {
-        private final Screen screen;
-        private final TextGraphics graphics;
-        private final int width;
-        private final int height;
+public class LanternaGUI implements GUI {
+    private final Screen screen;
+    private final TextGraphics graphics;
+    private final int width;
+    private final int height;
 
-        public LanternaGUI(int width, int height) throws IOException, URISyntaxException, FontFormatException {
+    public LanternaGUI(int width, int height) throws IOException, URISyntaxException, FontFormatException {
 
-            Screen scr = createScreen(width, height);
-            this.screen = scr;
-            this.graphics = scr.newTextGraphics();
+        Screen scr = createScreen(width, height);
+        this.screen = scr;
+        this.graphics = scr.newTextGraphics();
 
-            TerminalSize size = scr.getTerminalSize();
-            this.width = size.getColumns();
-            this.height = size.getRows();
-        }
+        TerminalSize size = scr.getTerminalSize();
+        this.width = size.getColumns();
+        this.height = size.getRows();
+    }
 
         private Screen createScreen(int width, int height)
                 throws IOException, URISyntaxException, FontFormatException {
@@ -50,7 +51,28 @@
                     .setTerminalEmulatorTitle("X DEFENSE");
 
             Terminal terminal = factory.createTerminal();
+            //Mouse implementation
+            if (terminal instanceof AWTTerminalFrame) {
+                AWTTerminalFrame awtTerminal = (AWTTerminalFrame) terminal;
+                java.awt.Component component = awtTerminal.getComponent(0);
 
+                component.addMouseListener(new java.awt.event.MouseAdapter() {
+                    @Override
+                    public void mouseClicked(java.awt.event.MouseEvent e) {
+                        TerminalSize terminalSize = awtTerminal.getTerminalSize();
+                        java.awt.Dimension componentSize = component.getSize();
+
+                        int cellSize = componentSize.width / terminalSize.getColumns();
+                        int cellX = e.getX() / cellSize;
+                        int cellY = e.getY() / cellSize;
+
+                        if (e.getButton() == java.awt.event.MouseEvent.BUTTON1) {
+                            System.out.println("Left click at cell: " + cellX + ", " + cellY);
+                        }
+                    }
+                });
+            }
+            //Mouse implementation end
             Screen scr = new TerminalScreen(terminal);
             scr.setCursorPosition(null);
             scr.startScreen();

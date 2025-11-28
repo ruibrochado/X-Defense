@@ -49,7 +49,6 @@ public class Game {
                 case PAUSE  -> state = new PauseMenuState(gui);
 
                 default -> {
-
                 }
             }
         }
