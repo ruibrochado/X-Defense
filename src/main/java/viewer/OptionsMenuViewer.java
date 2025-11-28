@@ -14,7 +14,7 @@ public class OptionsMenuViewer {
 
     public void draw() throws IOException {
         gui.clear();
-        gui.drawText(new Position(42,5), "OPTIONS", Color.WHITE);
+        gui.drawText(new Position(42,5), "OPTIONS", Color.WHITE, Color.BLACK);
         gui.refresh();
     }
 }
