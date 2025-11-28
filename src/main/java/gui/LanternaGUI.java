@@ -126,14 +126,14 @@ public class LanternaGUI implements GUI {
         }
 
         @Override
-        public void drawText(Position position, String text, Color color) {
-            graphics.setForegroundColor(color.toTextColor());
+        public void drawText(Position position, String text, Color textcolor) {
+            graphics.setForegroundColor(textcolor.toTextColor());
             graphics.putString(position.getX(), position.getY(), text);
         }
 
         @Override
         public void drawRectangle(Position position, int width, int height, Color color) {
-            graphics.setForegroundColor(color.toTextColor());
+            graphics.setBackgroundColor(color.toTextColor());
             graphics.fillRectangle(
                     new TerminalPosition(position.getX(), position.getY()),
                     new TerminalSize(width, height),

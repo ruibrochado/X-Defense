@@ -2,26 +2,36 @@ package states;
 
 import gui.GUI;
 import model.Position;
+import model.Tower;
 import model.map.MapNumber;
 import viewer.Color;
 import viewer.game.MapViewer;
+import viewer.game.TowerViewer;
 
 import java.io.IOException;
 
 public class MapState implements GameState {
     private final GUI gui;
     private final MapViewer mapviewer;
+    private final TowerViewer towerViewer;
+    private final Tower testTower;
 
     public MapState(GUI gui, MapViewer mapviewer) {
         this.gui = gui;
         this.mapviewer = mapviewer;
+        this.towerViewer = new TowerViewer();
+        this.testTower = new Tower(5,5);
     }
 
     @Override
     public void menu() throws IOException {
         gui.clear();
         mapviewer.draw(gui);
-        gui.drawText(new Position(75, 1), "Hello World", Color.RED);
+        towerViewer.draw(gui,testTower);
+        gui.drawText(new Position(75, 1), "Q quit", Color.RED);
+        gui.drawText(new Position(75, 3), "1,2,3 change map", Color.RED);
+        gui.drawText(new Position(75, 5), "p play menu", Color.RED);
+        gui.drawText(new Position(75, 7), "o options menu", Color.RED);
         gui.refresh();
     }
 
