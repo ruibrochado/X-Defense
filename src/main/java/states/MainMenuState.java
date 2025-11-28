@@ -14,7 +14,7 @@ public class MainMenuState implements GameState {
     }
 
     @Override
-    public void mainMenu() throws IOException {
+    public void menu() throws IOException {
         viewer.draw();
     }
 

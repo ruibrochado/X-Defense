@@ -18,7 +18,7 @@ public class MapState implements GameState {
     }
 
     @Override
-    public void mainMenu() throws IOException {
+    public void menu() throws IOException {
         gui.clear();
         mapviewer.draw(gui);
         gui.drawText(new Position(75, 1), "Hello World", Color.RED);
