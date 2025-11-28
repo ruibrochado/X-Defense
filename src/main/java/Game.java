@@ -4,6 +4,7 @@ import states.GameState;
 import states.MainMenuState;
 import model.map.MapNumber;
 import states.MapState;
+import states.PauseMenuState;
 import viewer.Color;
 import viewer.game.MapViewer;
 
@@ -35,7 +36,7 @@ public class Game {
 
     public void run() throws IOException {
         while (running) {
-            state.mainMenu();
+            state.menu();
             GUI.ACTION action = gui.getNextAction();
             state.keyPressed(action);
 
@@ -45,7 +46,7 @@ public class Game {
             switch (action) {
                 case QUIT -> running = false;
                 case PLAY -> state = new MapState(gui, mapviewer);
-                case PAUSE -> state = new MainMenuState(gui);
+                case PAUSE  -> state = new PauseMenuState(gui);
 
                 default -> {
                 }
