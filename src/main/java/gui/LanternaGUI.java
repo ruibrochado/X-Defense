@@ -25,7 +25,7 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 
 public class LanternaGUI implements GUI {
     private final Screen screen;
-    private final Terminal terminal;
+    private Terminal terminal;
     private final TextGraphics graphics;
     private final int width;
     private final int height;
@@ -103,6 +103,14 @@ public class LanternaGUI implements GUI {
                 .setTerminalEmulatorTitle("X DEFENSE");
 
         return factory.createTerminal();
+    }
+
+    //For Tests
+    public LanternaGUI(Screen screen, TextGraphics graphics, int width, int height) {
+        this.screen = screen;
+        this.graphics = graphics;
+        this.width = width;
+        this.height = height;
     }
 
     private Screen createScreen(Terminal terminal) throws IOException {
