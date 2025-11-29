@@ -39,6 +39,13 @@ public class LanternaGUI implements GUI {
         this.height = size.getRows();
     }
 
+    //For Tests
+    public LanternaGUI(Screen screen, TextGraphics graphics, int width, int height) {
+        this.screen = screen;
+        this.graphics = graphics;
+        this.width = width;
+        this.height = height;
+    }
 
     private Screen createScreen(int width, int height) throws IOException, URISyntaxException, FontFormatException {
 
@@ -142,6 +149,13 @@ public class LanternaGUI implements GUI {
     }
 
     @Override
+    public void drawPixel(Position position, int r, int g, int b) {
+        TextColor.RGB color = new TextColor.RGB(r, g, b);
+        TextCharacter ch = new TextCharacter(' ', color, color);
+        graphics.setCharacter(position.getX(), position.getY(), ch);
+    }
+
+    @Override
     public ACTION getNextAction() throws IOException {
         KeyStroke key = screen.readInput();
         if (key == null) return ACTION.QUIT;
@@ -181,10 +195,4 @@ public class LanternaGUI implements GUI {
         return ACTION.NONE;
     }
 
-    @Override
-    public void drawPixel(Position position, int r, int g, int b) {
-        TextColor.RGB color = new TextColor.RGB(r, g, b);
-        TextCharacter ch = new TextCharacter(' ', color, color);
-        graphics.setCharacter(position.getX(), position.getY(), ch);
-    }
 }
