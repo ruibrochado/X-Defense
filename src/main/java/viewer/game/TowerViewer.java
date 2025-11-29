@@ -13,6 +13,9 @@ public class TowerViewer {
     }
 
     public void draw(GUI gui, Position topleft){
-        gui.drawRectangle(topleft,1,2, Color.WHITE);
+        gui.drawChar(new Position(topleft.getX(), topleft.getY()), '/', Color.BLACK);
+        gui.drawChar(new Position(topleft.getX() + 1, topleft.getY()), '\\', Color.BLACK);
+        gui.drawChar(new Position(topleft.getX() + 1, topleft.getY() + 1), '/', Color.BLACK);
+        gui.drawChar(new Position(topleft.getX(), topleft.getY() + 1), '\\', Color.BLACK);
     }
 }

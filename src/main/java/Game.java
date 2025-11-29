@@ -8,6 +8,7 @@ import states.MapState;
 import states.PauseMenuState;
 import viewer.Color;
 import viewer.game.MapViewer;
+import viewer.game.TowerViewer;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -83,8 +84,9 @@ public class Game {
     }
 
     private void drawTowers() {
+        TowerViewer towerViewer = new TowerViewer();
         for (Tower tower : towers) {
-            tower.draw(gui);
+            towerViewer.draw(gui, tower);
         }
     }
 

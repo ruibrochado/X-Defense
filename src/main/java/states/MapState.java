@@ -9,30 +9,34 @@ import viewer.game.MapViewer;
 import viewer.game.TowerViewer;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class MapState implements GameState {
     private final GUI gui;
     private final MapViewer mapviewer;
     private final TowerViewer towerViewer;
-    private final Tower testTower;
+    private List<Tower> towers = new ArrayList<>();
 
     public MapState(GUI gui, MapViewer mapviewer) {
         this.gui = gui;
         this.mapviewer = mapviewer;
         this.towerViewer = new TowerViewer();
-        this.testTower = new Tower(5,5);
+        this.towers.add(new Tower(5,5));
     }
 
     @Override
     public void menu() throws IOException {
         gui.clear();
         mapviewer.draw(gui);
+        for (Tower tower : towers) {
+            towerViewer.draw(gui, tower);
+        }
         gui.drawText(new Position(75, 1), "Q quit", Color.RED, Color.BLACK);
         gui.drawText(new Position(75, 3), "1,2,3 change map", Color.RED, Color.BLACK);
         gui.drawText(new Position(75, 5), "P play menu", Color.RED, Color.BLACK);
         gui.drawText(new Position(75, 7), "O options menu", Color.RED, Color.BLACK);
         gui.drawText(new Position(75, 9), "ESC pause game", Color.RED, Color.BLACK);
-        towerViewer.draw(gui,testTower);
         gui.refresh();
     }
 
@@ -43,8 +47,27 @@ public class MapState implements GameState {
             case MAP2 -> setMapSafe(MapNumber.MAP2);
             case MAP3 -> setMapSafe(MapNumber.MAP3);
         }
+        if (gui.hasPendingTowerPosition()) {
+            Position position = gui.getPendingTowerPosition();
+            placeTower(position);
+        }
     }
 
+    private void placeTower(Position position) {
+        if (isValidTowerPosition(position)) {
+            Tower newTower = new Tower(position);
+            towers.add(newTower);
+            System.out.println("Torre colocada em: " + position.getX() + ", " + position.getY());
+        } else {
+            System.out.println("Posição Inválida");
+        }
+    }
+
+    private boolean isValidTowerPosition(Position position) {
+        // lógica temporária
+        return position.getX() >= 0 && position.getX() < 70 &&
+                position.getY() >= 0 && position.getY() < 40;
+    }
 
     private void setMapSafe(MapNumber n) {
         try {
