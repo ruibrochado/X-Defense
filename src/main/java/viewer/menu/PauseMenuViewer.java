@@ -1,20 +1,21 @@
-package viewer;
+package viewer.menu;
 
 import gui.GUI;
 import model.Position;
+import viewer.Color;
 
 import java.io.IOException;
 
-public class OptionsMenuViewer {
+public class PauseMenuViewer {
     private final GUI gui;
 
-    public OptionsMenuViewer(GUI gui) {
+    public PauseMenuViewer(GUI gui) {
         this.gui = gui;
     }
 
     public void draw() throws IOException {
         gui.clear();
-        gui.drawText(new Position(42,5), "OPTIONS", Color.WHITE, Color.BLACK);
+        gui.drawText(new Position(40,5), "PAUSE MENU", Color.WHITE, Color.BLACK);
         gui.refresh();
     }
 }

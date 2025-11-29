@@ -1,11 +1,10 @@
-package viewer;
+package viewer.menu;
 
 import gui.GUI;
 import model.Position;
 import viewer.Color;
 
 import javax.imageio.ImageIO;
-import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
@@ -51,7 +50,7 @@ public class MainMenuViewer {
             }
         }
 
-    public void draw() {
+    public void draw() throws IOException {
         gui.clear();
         gui.drawText(new Position(40,20), "PLAY", Color.WHITE,Color.BLACK);
         gui.drawText(new Position(40,25), "OPTIONS", Color.WHITE,Color.BLACK);
