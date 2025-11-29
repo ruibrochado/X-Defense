@@ -29,8 +29,9 @@ public class MapState implements GameState {
         mapviewer.draw(gui);
         gui.drawText(new Position(75, 1), "Q quit", Color.RED, Color.BLACK);
         gui.drawText(new Position(75, 3), "1,2,3 change map", Color.RED, Color.BLACK);
-        gui.drawText(new Position(75, 5), "p play menu", Color.RED, Color.BLACK);
-        gui.drawText(new Position(75, 7), "o options menu", Color.RED, Color.BLACK);
+        gui.drawText(new Position(75, 5), "P play menu", Color.RED, Color.BLACK);
+        gui.drawText(new Position(75, 7), "O options menu", Color.RED, Color.BLACK);
+        gui.drawText(new Position(75, 9), "ESC pause game", Color.RED, Color.BLACK);
         towerViewer.draw(gui,testTower);
         gui.refresh();
     }
