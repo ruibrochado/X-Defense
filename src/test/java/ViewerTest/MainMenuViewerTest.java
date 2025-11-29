@@ -5,14 +5,14 @@ import org.mockito.Mockito;
 import viewer.Color;
 import viewer.menu.MainMenuViewer;
 
+import java.io.IOException;
 
 import static org.mockito.Mockito.*;
-
 
 public class MainMenuViewerTest {
 
     @Test
-    public void drawShouldClearDrawMenuTextsAndRefresh() {
+    public void testMainMenu() throws IOException {
         GUI gui = Mockito.mock(GUI.class);
         when(gui.getWidth()).thenReturn(120);
 
