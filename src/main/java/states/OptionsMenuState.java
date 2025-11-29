@@ -1,7 +1,7 @@
 package states;
 
 import gui.GUI;
-import viewer.OptionsMenuViewer;
+import viewer.menu.OptionsMenuViewer;
 
 import java.io.IOException;
 

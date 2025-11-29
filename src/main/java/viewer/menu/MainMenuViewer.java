@@ -1,11 +1,10 @@
-package viewer;
+package viewer.menu;
 
 import gui.GUI;
 import model.Position;
 import viewer.Color;
 
 import javax.imageio.ImageIO;
-import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
