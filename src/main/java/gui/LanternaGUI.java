@@ -21,22 +21,88 @@ import java.awt.Font;
 import java.awt.FontFormatException;
 import java.io.IOException;
 import java.net.URISyntaxException;
+import com.googlecode.lanterna.graphics.TextGraphics;
 
 public class LanternaGUI implements GUI {
     private final Screen screen;
+    private Terminal terminal;
     private final TextGraphics graphics;
     private final int width;
     private final int height;
+    private MouseClickListener mouseClickListener;
 
     public LanternaGUI(int width, int height) throws IOException, URISyntaxException, FontFormatException {
-
-        Screen scr = createScreen(width, height);
+        Terminal ter = createTerminal(width,height);
+        this.terminal = ter;
+        Screen scr = createScreen(terminal);
         this.screen = scr;
         this.graphics = scr.newTextGraphics();
 
         TerminalSize size = scr.getTerminalSize();
         this.width = size.getColumns();
         this.height = size.getRows();
+        setupMouseListener();
+    }
+
+    private void setupMouseListener() {
+        if (terminal instanceof AWTTerminalFrame) {
+            AWTTerminalFrame awtTerminal = (AWTTerminalFrame) terminal;
+            java.awt.Component component = awtTerminal.getComponent(0);
+
+            component.addMouseListener(new java.awt.event.MouseAdapter() {
+                @Override
+                public void mouseClicked(java.awt.event.MouseEvent e) {
+                    int cellWidth = component.getWidth() / awtTerminal.getTerminalSize().getColumns();
+                    int cellHeight = component.getHeight() / awtTerminal.getTerminalSize().getRows();
+
+                    int cellX = e.getX() / cellWidth;
+                    int cellY = e.getY() / cellHeight;
+                    Position clickPos = new Position(cellX, cellY);
+
+                    if (e.getButton() == java.awt.event.MouseEvent.BUTTON1) {
+                        if (mouseClickListener != null) {
+                            mouseClickListener.onMouseClick(clickPos);
+                        }
+                    }
+                }
+            });
+        }
+    }
+
+    @Override
+    public void setMouseClickListener(MouseClickListener listener) {
+        this.mouseClickListener = listener;
+    }
+
+    @Override
+    public void drawButton(Position position, String text, boolean isActive) {
+        int buttonWidth = text.length() + 2;
+
+        Color bgColor, textColor;
+        if (isActive) {
+            bgColor = Color.GREEN;
+            textColor = Color.WHITE;
+        } else {
+            bgColor = Color.WHITE;
+            textColor = Color.BLACK;
+        }
+
+        drawRectangle(position, buttonWidth, 1, bgColor);
+        drawText(new Position(position.getX() + 1, position.getY()), text, textColor, bgColor);
+    }
+
+    private Terminal createTerminal(int width, int height)
+            throws IOException, URISyntaxException, FontFormatException {
+
+        AWTTerminalFontConfiguration fontConfig = loadSquareFont();
+
+        DefaultTerminalFactory factory = new DefaultTerminalFactory()
+                .setInitialTerminalSize(new TerminalSize(width, height))
+                .setTerminalEmulatorFontConfiguration(fontConfig)
+                .setForceAWTOverSwing(true)
+                .setTerminalEmulatorTitle("X DEFENSE");
+
+        return factory.createTerminal();
     }
 
     //For Tests
@@ -46,6 +112,12 @@ public class LanternaGUI implements GUI {
         this.width = width;
         this.height = height;
     }
+
+    private Screen createScreen(Terminal terminal) throws IOException {
+            Screen scr = new TerminalScreen(terminal);
+            scr.setCursorPosition(null);
+            scr.startScreen();
+            scr.doResizeIfNecessary();
 
     private Screen createScreen(int width, int height) throws IOException, URISyntaxException, FontFormatException {
 
@@ -93,8 +165,11 @@ public class LanternaGUI implements GUI {
         FontLoader loader = new FontLoader();
         Font baseFont = loader.loadFont("square.ttf");
 
-        return AWTTerminalFontConfiguration.newInstance(baseFont);
-    }
+        public void drawText(Position position, String text, Color textcolor, Color backgroundcolor) {
+            graphics.setBackgroundColor(backgroundcolor.toTextColor());
+            graphics.setForegroundColor(textcolor.toTextColor());
+            graphics.putString(position.getX(), position.getY(), text);
+        }
 
     @Override
     public void clear() {

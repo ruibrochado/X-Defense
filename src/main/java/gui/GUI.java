@@ -26,6 +26,10 @@ public interface GUI {
 
     ACTION getNextAction() throws IOException;
 
+    void drawButton(Position position, String text, boolean isActive);
+
+    void setMouseClickListener(MouseClickListener listener);
+
     enum ACTION {
         PAUSE,
         QUIT,

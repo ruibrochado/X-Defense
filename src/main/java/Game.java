@@ -1,11 +1,15 @@
 import gui.GUI;
 import model.Position;
+import model.Tower;
 import states.*;
 import model.map.MapNumber;
 import viewer.Color;
 import viewer.game.MapViewer;
+import viewer.game.TowerViewer;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Game {
     private final GUI gui;
@@ -45,10 +49,10 @@ public class Game {
                 case PLAY -> state = new MapState(gui, mapviewer);
                 case PAUSE  -> state = new PauseMenuState(gui);
                 case OPTIONS -> state = new OptionsMenuState(gui);
-
                 default -> {
                 }
             }
+            gui.refresh();
         }
         gui.close();
     }
