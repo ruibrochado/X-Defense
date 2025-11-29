@@ -29,7 +29,7 @@ public class LanternaGUI implements GUI {
     private final TextGraphics graphics;
     private final int width;
     private final int height;
-    private ButtonManager buttonManager = new ButtonManager();
+    private MouseClickListener mouseClickListener;
 
     public LanternaGUI(int width, int height) throws IOException, URISyntaxException, FontFormatException {
         Terminal ter = createTerminal(width,height);
@@ -42,7 +42,6 @@ public class LanternaGUI implements GUI {
         this.width = size.getColumns();
         this.height = size.getRows();
         setupMouseListener();
-        createTowerButtons();
     }
 
     private void setupMouseListener() {
@@ -61,34 +60,35 @@ public class LanternaGUI implements GUI {
                     Position clickPos = new Position(cellX, cellY);
 
                     if (e.getButton() == java.awt.event.MouseEvent.BUTTON1) {
-                        // processa o clique (botão ou mapa))
-                        buttonManager.handleMouseClick(clickPos);
+                        if (mouseClickListener != null) {
+                            mouseClickListener.onMouseClick(clickPos);
+                        }
                     }
                 }
             });
         }
     }
 
-    private void createTowerButtons() {
-        // botões que ativam o modo "Placement" depois adicionar mais quando tiver mais Towers
-        Button basicTowerBtn = new Button(new Position(80, 10), "TOWER", () -> {
-            System.out.println("Modo de colocação: Tower");
-        });
-        buttonManager.addButton(basicTowerBtn);
+    @Override
+    public void setMouseClickListener(MouseClickListener listener) {
+        this.mouseClickListener = listener;
     }
 
-    /**
-     * verifica se existe posição pendente
-     */
-    public boolean hasPendingTowerPosition() {
-        return buttonManager.hasPlacementPosition();
-    }
+    @Override
+    public void drawButton(Position position, String text, boolean isActive) {
+        int buttonWidth = text.length() + 2;
 
-    /**
-     * pega e limpa a posição pendente
-     */
-    public Position getPendingTowerPosition() {
-        return buttonManager.getAndClearPlacementPosition();
+        Color bgColor, textColor;
+        if (isActive) {
+            bgColor = Color.GREEN;
+            textColor = Color.WHITE;
+        } else {
+            bgColor = Color.WHITE;
+            textColor = Color.BLACK;
+        }
+
+        drawRectangle(position, buttonWidth, 1, bgColor);
+        drawText(new Position(position.getX() + 1, position.getY()), text, textColor, bgColor);
     }
 
     private Terminal createTerminal(int width, int height)
@@ -131,7 +131,6 @@ public class LanternaGUI implements GUI {
         @Override
         public void refresh() {
             try {
-                buttonManager.drawButtons(graphics);
                 screen.refresh();
             } catch (IOException e) {
                 throw new RuntimeException(e);

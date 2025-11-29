@@ -29,30 +29,8 @@ public class Button {
                 clickPos.getY() == position.getY(); // Buttons are 1 row high
     }
 
-    public void draw(TextGraphics graphics) {
-        int buttonWidth = text.length() + 2;
-
-        // cor baseado no estado do botão
-        TextColor bgColor, textColor;
-        if (isActive) {
-            bgColor = Color.GREEN.toTextColor();
-            textColor = Color.WHITE.toTextColor();
-        } else {
-            bgColor = Color.WHITE.toTextColor();
-            textColor = Color.WHITE.toTextColor();
-        }
-
-        // draw background
-        graphics.setBackgroundColor(bgColor);
-        graphics.fillRectangle(
-                new TerminalPosition(position.getX(), position.getY()),
-                new TerminalSize(buttonWidth, 1),
-                ' '
-        );
-
-        // draw texto
-        graphics.setForegroundColor(textColor);
-        graphics.putString(position.getX() + 1, position.getY(), text);
+    public void draw(GUI gui) {
+        gui.drawButton(position,text,isActive);
     }
 
     public void setActive(boolean active) { this.isActive = active; }

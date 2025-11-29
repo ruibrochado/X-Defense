@@ -1,4 +1,7 @@
 package gui;
 
-public class MouseClickListener {
+import model.Position;
+
+public interface MouseClickListener {
+    void onMouseClick(Position position);
 }

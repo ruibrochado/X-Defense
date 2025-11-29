@@ -1,5 +1,7 @@
 package states;
 
+import gui.Button;
+import gui.ButtonManager;
 import gui.GUI;
 import model.Position;
 import model.Tower;
@@ -12,17 +14,15 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MapState implements GameState {
-    private final GUI gui;
+public class MapState extends StateWithButtons {
     private final MapViewer mapviewer;
     private final TowerViewer towerViewer;
     private List<Tower> towers = new ArrayList<>();
 
     public MapState(GUI gui, MapViewer mapviewer) {
-        this.gui = gui;
+        super(gui);
         this.mapviewer = mapviewer;
         this.towerViewer = new TowerViewer();
-        this.towers.add(new Tower(5,5));
     }
 
     @Override
@@ -32,12 +32,20 @@ public class MapState implements GameState {
         for (Tower tower : towers) {
             towerViewer.draw(gui, tower);
         }
+        //desenhar UI
         gui.drawText(new Position(75, 1), "Q quit", Color.RED, Color.BLACK);
         gui.drawText(new Position(75, 3), "1,2,3 change map", Color.RED, Color.BLACK);
         gui.drawText(new Position(75, 5), "P play menu", Color.RED, Color.BLACK);
         gui.drawText(new Position(75, 7), "O options menu", Color.RED, Color.BLACK);
         gui.drawText(new Position(75, 9), "ESC pause game", Color.RED, Color.BLACK);
+
+        drawButtons();
+
         gui.refresh();
+    }
+
+    private void handleMouseClick(Position position){
+        buttonManager.handleMouseClick(position);
     }
 
     @Override
@@ -47,8 +55,8 @@ public class MapState implements GameState {
             case MAP2 -> setMapSafe(MapNumber.MAP2);
             case MAP3 -> setMapSafe(MapNumber.MAP3);
         }
-        if (gui.hasPendingTowerPosition()) {
-            Position position = gui.getPendingTowerPosition();
+        if (buttonManager.hasPlacementPosition()) {
+            Position position = buttonManager.getAndClearPlacementPosition();
             placeTower(position);
         }
     }
@@ -75,4 +83,13 @@ public class MapState implements GameState {
         } catch (IOException e) {
         }
     }
+
+    @Override
+    protected void setupButtons() {
+        Button towerBtn = new Button(new Position(79, 15), "TOWER", () -> {
+            System.out.println("Modo de colocação: Tower");
+        });
+        buttonManager.addButton(towerBtn);
+    }
+
 }

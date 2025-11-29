@@ -63,9 +63,9 @@ public class ButtonManager {
     /**
      * draw a todos os botões
      */
-    public void drawButtons(TextGraphics graphics) {
+    public void drawButtons(GUI gui) {
         for (Button button : buttons) {
-            button.draw(graphics);
+            button.draw(gui);
         }
     }
 }

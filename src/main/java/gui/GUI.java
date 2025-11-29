@@ -26,9 +26,9 @@ public interface GUI {
 
     ACTION getNextAction() throws IOException;
 
-    boolean hasPendingTowerPosition();
+    void drawButton(Position position, String text, boolean isActive);
 
-    Position getPendingTowerPosition();
+    void setMouseClickListener(MouseClickListener listener);
 
     enum ACTION {
         PAUSE,
