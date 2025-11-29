@@ -5,6 +5,8 @@ import com.googlecode.lanterna.TextCharacter;
 import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
+import gui.GUI;
+import viewer.Color;
 
 public class Tower extends Element {
     public Tower(Position position){
@@ -16,12 +18,10 @@ public class Tower extends Element {
     }
 
     @Override
-    public void draw(TextGraphics graphics) {
-        graphics.setForegroundColor(TextColor.Factory.fromString("#000000"));
-        graphics.enableModifiers(SGR.BOLD);
-        graphics.putString(new TerminalPosition(position.getX(), position.getY()), "\\");
-        graphics.putString(new TerminalPosition(position.getX()+1, position.getY()), "/");
-        graphics.putString(new TerminalPosition(position.getX()+1, position.getY()+1), "\\");
-        graphics.putString(new TerminalPosition(position.getX(), position.getY()+1), "/");
+    public void draw(GUI gui) {
+        gui.drawChar(new Position(position.getX(), position.getY()), '/', Color.WHITE);
+        gui.drawChar(new Position(position.getX()+1, position.getY()), '\\', Color.WHITE);
+        gui.drawChar(new Position(position.getX()+1, position.getY()+1), '/', Color.WHITE);
+        gui.drawChar(new Position(position.getX(), position.getY()+1), '\\', Color.WHITE);
     }
 }

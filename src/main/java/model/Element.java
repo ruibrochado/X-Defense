@@ -1,6 +1,7 @@
 package model;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
+import gui.GUI;
 
 public abstract class Element {
     protected Position position;
@@ -25,5 +26,5 @@ public abstract class Element {
         return position;
     }
 
-    public abstract void draw(TextGraphics graphics);
+    public abstract void draw(GUI gui);
 }
