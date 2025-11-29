@@ -15,9 +15,7 @@ public class MainMenuViewerTest {
     public void testMainMenu() throws IOException {
         GUI gui = Mockito.mock(GUI.class);
         when(gui.getWidth()).thenReturn(120);
-
         MainMenuViewer viewer = new MainMenuViewer(gui);
-
         viewer.draw();
 
         verify(gui).clear();

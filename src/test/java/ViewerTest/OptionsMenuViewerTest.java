@@ -11,9 +11,7 @@ public class OptionsMenuViewerTest {
     @Test
     public void testOptionsMenu() throws IOException {
         GUI gui = Mockito.mock(GUI.class);
-
         OptionsMenuViewer viewer = new OptionsMenuViewer(gui);
-
         viewer.draw();
 
         verify(gui).clear();
