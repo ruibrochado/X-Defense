@@ -26,6 +26,10 @@ public interface GUI {
 
     ACTION getNextAction() throws IOException;
 
+    boolean hasPendingTowerPosition();
+
+    Position getPendingTowerPosition();
+
     enum ACTION {
         PAUSE,
         QUIT,

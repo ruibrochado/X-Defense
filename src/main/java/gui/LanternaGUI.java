@@ -21,58 +21,91 @@ import java.awt.Font;
 import java.awt.FontFormatException;
 import java.io.IOException;
 import java.net.URISyntaxException;
+import com.googlecode.lanterna.graphics.TextGraphics;
 
 public class LanternaGUI implements GUI {
     private final Screen screen;
+    private final Terminal terminal;
     private final TextGraphics graphics;
     private final int width;
     private final int height;
+    private ButtonManager buttonManager = new ButtonManager();
 
     public LanternaGUI(int width, int height) throws IOException, URISyntaxException, FontFormatException {
-
-        Screen scr = createScreen(width, height);
+        Terminal ter = createTerminal(width,height);
+        this.terminal = ter;
+        Screen scr = createScreen(terminal);
         this.screen = scr;
         this.graphics = scr.newTextGraphics();
 
         TerminalSize size = scr.getTerminalSize();
         this.width = size.getColumns();
         this.height = size.getRows();
+        setupMouseListener();
+        createTowerButtons();
     }
 
-        private Screen createScreen(int width, int height)
-                throws IOException, URISyntaxException, FontFormatException {
+    private void setupMouseListener() {
+        if (terminal instanceof AWTTerminalFrame) {
+            AWTTerminalFrame awtTerminal = (AWTTerminalFrame) terminal;
+            java.awt.Component component = awtTerminal.getComponent(0);
 
-            AWTTerminalFontConfiguration fontConfig = loadSquareFont();
+            component.addMouseListener(new java.awt.event.MouseAdapter() {
+                @Override
+                public void mouseClicked(java.awt.event.MouseEvent e) {
+                    int cellWidth = component.getWidth() / awtTerminal.getTerminalSize().getColumns();
+                    int cellHeight = component.getHeight() / awtTerminal.getTerminalSize().getRows();
 
-            DefaultTerminalFactory factory = new DefaultTerminalFactory()
-                    .setInitialTerminalSize(new TerminalSize(width, height))
-                    .setTerminalEmulatorFontConfiguration(fontConfig)
-                    .setForceAWTOverSwing(true)
-                    .setTerminalEmulatorTitle("X DEFENSE");
+                    int cellX = e.getX() / cellWidth;
+                    int cellY = e.getY() / cellHeight;
+                    Position clickPos = new Position(cellX, cellY);
 
-            Terminal terminal = factory.createTerminal();
-            //Mouse implementation
-            if (terminal instanceof AWTTerminalFrame) {
-                AWTTerminalFrame awtTerminal = (AWTTerminalFrame) terminal;
-                java.awt.Component component = awtTerminal.getComponent(0);
-
-                component.addMouseListener(new java.awt.event.MouseAdapter() {
-                    @Override
-                    public void mouseClicked(java.awt.event.MouseEvent e) {
-                        TerminalSize terminalSize = awtTerminal.getTerminalSize();
-                        java.awt.Dimension componentSize = component.getSize();
-
-                        int cellSize = componentSize.width / terminalSize.getColumns();
-                        int cellX = e.getX() / cellSize;
-                        int cellY = e.getY() / cellSize;
-
-                        if (e.getButton() == java.awt.event.MouseEvent.BUTTON1) {
-                            System.out.println("Left click at cell: " + cellX + ", " + cellY);
-                        }
+                    if (e.getButton() == java.awt.event.MouseEvent.BUTTON1) {
+                        // processa o clique (botão ou mapa))
+                        buttonManager.handleMouseClick(clickPos);
                     }
-                });
-            }
-            //Mouse implementation end
+                }
+            });
+        }
+    }
+
+    private void createTowerButtons() {
+        // botões que ativam o modo "Placement" depois adicionar mais quando tiver mais Towers
+        Button basicTowerBtn = new Button(new Position(80, 10), "TOWER", () -> {
+            System.out.println("Modo de colocação: Tower");
+        });
+        buttonManager.addButton(basicTowerBtn);
+    }
+
+    /**
+     * verifica se existe posição pendente
+     */
+    public boolean hasPendingTowerPosition() {
+        return buttonManager.hasPlacementPosition();
+    }
+
+    /**
+     * pega e limpa a posição pendente
+     */
+    public Position getPendingTowerPosition() {
+        return buttonManager.getAndClearPlacementPosition();
+    }
+
+    private Terminal createTerminal(int width, int height)
+            throws IOException, URISyntaxException, FontFormatException {
+
+        AWTTerminalFontConfiguration fontConfig = loadSquareFont();
+
+        DefaultTerminalFactory factory = new DefaultTerminalFactory()
+                .setInitialTerminalSize(new TerminalSize(width, height))
+                .setTerminalEmulatorFontConfiguration(fontConfig)
+                .setForceAWTOverSwing(true)
+                .setTerminalEmulatorTitle("X DEFENSE");
+
+        return factory.createTerminal();
+    }
+
+    private Screen createScreen(Terminal terminal) throws IOException {
             Screen scr = new TerminalScreen(terminal);
             scr.setCursorPosition(null);
             scr.startScreen();
@@ -98,6 +131,7 @@ public class LanternaGUI implements GUI {
         @Override
         public void refresh() {
             try {
+                buttonManager.drawButtons(graphics);
                 screen.refresh();
             } catch (IOException e) {
                 throw new RuntimeException(e);
