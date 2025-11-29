@@ -125,7 +125,6 @@ public class LanternaGUI implements GUI {
             graphics.putString(position.getX(), position.getY(), String.valueOf(c));
         }
 
-        @Override
         public void drawText(Position position, String text, Color textcolor, Color backgroundcolor) {
             graphics.setBackgroundColor(backgroundcolor.toTextColor());
             graphics.setForegroundColor(textcolor.toTextColor());
