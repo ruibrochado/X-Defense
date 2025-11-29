@@ -160,14 +160,15 @@ public class LanternaGUI implements GUI {
         }
 
         @Override
-        public void drawText(Position position, String text, Color color) {
-            graphics.setForegroundColor(color.toTextColor());
+        public void drawText(Position position, String text, Color textcolor, Color backgroundcolor) {
+            graphics.setBackgroundColor(backgroundcolor.toTextColor());
+            graphics.setForegroundColor(textcolor.toTextColor());
             graphics.putString(position.getX(), position.getY(), text);
         }
 
         @Override
         public void drawRectangle(Position position, int width, int height, Color color) {
-            graphics.setForegroundColor(color.toTextColor());
+            graphics.setBackgroundColor(color.toTextColor());
             graphics.fillRectangle(
                     new TerminalPosition(position.getX(), position.getY()),
                     new TerminalSize(width, height),
@@ -199,6 +200,8 @@ public class LanternaGUI implements GUI {
                         return ACTION.QUIT;
                     case 'p':
                         return ACTION.PLAY;
+                    case 'o':
+                        return ACTION.OPTIONS;
                     case '1':
                         return ACTION.MAP1;
                     case '2':

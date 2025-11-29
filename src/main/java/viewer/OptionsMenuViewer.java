@@ -1,0 +1,20 @@
+package viewer;
+
+import gui.GUI;
+import model.Position;
+
+import java.io.IOException;
+
+public class OptionsMenuViewer {
+    private final GUI gui;
+
+    public OptionsMenuViewer(GUI gui) {
+        this.gui = gui;
+    }
+
+    public void draw() throws IOException {
+        gui.clear();
+        gui.drawText(new Position(42,5), "OPTIONS", Color.WHITE, Color.BLACK);
+        gui.refresh();
+    }
+}

@@ -18,7 +18,7 @@ public interface GUI {
 
     void drawChar(Position position, char c, Color color);
 
-    void drawText(Position position, String text, Color color);
+    void drawText(Position position, String text, Color textcolor, Color backgroundcolor);
 
     void drawRectangle(Position position, int width, int height, Color color);
 
@@ -33,6 +33,7 @@ public interface GUI {
     enum ACTION {
         PAUSE,
         QUIT,
+        OPTIONS,
         NONE,
         PLAY,
         MAP1,
