@@ -9,8 +9,17 @@ This project was developed by *Gonçalo Pacheco* (*up2024*), *Ricardo Alves* (*u
 - **Difficulty Progression** – The difficulty increases both between maps and within each map. Earlier maps (Map 1) are easier, while later maps (Map 3) feature tougher layouts and enemies. Inside each map, consecutive rounds become progressively harder as stronger enemies and larger waves are introduced.
 - **Menus** - the game has a main menu, a pre-game menu explaining the main objective and the keys required to play), a pause menu, a options menu and a game over menu.
 
-(incluir screenshots)
+<div align="center">
+  
+![Image](https://github.com/user-attachments/assets/36bfe6f2-c8e3-4bc7-baae-8e4c9e95286a)
+  
+![Image](https://github.com/user-attachments/assets/e54ab41f-21f3-4df7-ab3b-9060723ee63e)
+  
+![Image](https://github.com/user-attachments/assets/af4941c3-c33f-4d58-bce3-adf32ebc84ff)
+  
+![Image](https://github.com/user-attachments/assets/4919441a-3295-464b-952c-974779da363a)
 
+</div>
 
 ## PLANNED FEATURES
 
@@ -77,4 +86,5 @@ Design patterns that will be implemented soon:
 - Gonçalo Pacheco: 34%
 - Ricardo Alves: 33%
 - Rui Brochado: 33%
+
 
