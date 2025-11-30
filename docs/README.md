@@ -1,8 +1,10 @@
 # LDTS_t08-g02: X Defense
 
+## PROJECT DESCRIPTION
+
 X Defense is a strategic tower defense game where you gather coins and upgrade your towers to block waves of enemies from reaching the end of the path.
 
-This project was developed by *Gonçalo Pacheco* (*up2024*), *Ricardo Alves* (*up2024*) and *Rui Brochado* (*up202405335*) for LDTS 2025⁄26.
+> This project was developed by *Gonçalo Pacheco* (*up2024*), *Ricardo Alves* (*up2024*) and *Rui Brochado* (*up202405335*) for LDTS 2025⁄26.
 
 ## IMPLEMENTED FEATURES
 
@@ -92,6 +94,7 @@ Design patterns that will be implemented soon:
 - Gonçalo Pacheco: 34%
 - Ricardo Alves: 33%
 - Rui Brochado: 33%
+
 
 
 
