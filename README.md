@@ -12,26 +12,41 @@
 - **Rui Brochado** (up202405335)
 
 ## Screenshots
-<div align="center">
   
-> Main Menu
+### Main Menu
+
+<div align="center">
   
 ![Image](https://github.com/user-attachments/assets/36bfe6f2-c8e3-4bc7-baae-8e4c9e95286a)
 
-> Map1
+</div>
 
+### Map1
+
+<div align="center">
+  
 ![Image](https://github.com/user-attachments/assets/e54ab41f-21f3-4df7-ab3b-9060723ee63e)
 
-> Map2
+</div>
 
+### Map2
+
+<div align="center">
+  
 ![Image](https://github.com/user-attachments/assets/af4941c3-c33f-4d58-bce3-adf32ebc84ff)
 
-> Map3
+</div>
 
+### Map3
+
+<div align="center">
+  
 ![Image](https://github.com/user-attachments/assets/4919441a-3295-464b-952c-974779da363a)
 
+</div>
 
-You can read more 
+You can read more about our game [here]()
+
 <div align="center">
   <img width="1155" height="25" alt="Image" src="https://github.com/user-attachments/assets/b54d44ce-4add-4102-8e65-1cd1d0909b51" />
 </div>
