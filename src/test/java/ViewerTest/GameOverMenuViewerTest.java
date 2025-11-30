@@ -5,11 +5,7 @@ import org.mockito.Mockito;
 import viewer.Color;
 import viewer.menu.GameOverMenuViewer;
 import java.io.IOException;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
-import static org.mockito.Mockito.verify;
 
 public class GameOverMenuViewerTest {
 
