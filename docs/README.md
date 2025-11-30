@@ -11,6 +11,7 @@ This project was developed by *Gonçalo Pacheco* (*up2024*), *Ricardo Alves* (*u
 
 (incluir screenshots)
 
+
 ## PLANNED FEATURES
 
 - **Coins** – The player earns coins by defeating enemies, with the amount depending on the type of enemy killed. Coins can be used to buy items in the shop and upgrade towers.
@@ -64,13 +65,16 @@ The use of the State Pattern in the current design allows the following benefits
 - We don’t need to have a long set of conditional if or switch statements associated with the various states; instead, polimorphism is used to activate the right behavior.
 - There are now more classes and instances to manage, but still in a reasonable number.
 
-#### KNOWN CODE SMELLS
-
-> This section should describe 3 to 5 different code smells that you have identified in your current implementation.
-
+Design patterns that will be implemented soon:
+- Strategy
+- Factory Method
+- Observer
+- Composite
+- Decorator
 
 ## SELF-EVALUATION
 
 - Gonçalo Pacheco: 34%
 - Ricardo Alves: 33%
 - Rui Brochado: 33%
+
