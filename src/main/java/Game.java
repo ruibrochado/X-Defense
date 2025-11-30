@@ -49,6 +49,7 @@ public class Game {
                 case PLAY -> state = new MapState(gui, mapviewer);
                 case PAUSE  -> state = new PauseMenuState(gui);
                 case OPTIONS -> state = new OptionsMenuState(gui);
+                case GAMEOVER -> state = new GameOverMenuState(gui);
                 default -> {
                 }
             }
