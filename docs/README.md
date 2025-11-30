@@ -26,8 +26,14 @@ This project was developed by *Gonçalo Pacheco* (*up2024*), *Ricardo Alves* (*u
 - **Coins** – The player earns coins by defeating enemies, with the amount depending on the type of enemy killed. Coins can be used to buy items in the shop and upgrade towers.
 - **Sound** - the game features background music.
 - **Tower Upgrade** - The player can spend coins to upgrade towers, increasing their power to deal with stronger enemies and larger waves.
+  
+<div align="center">
+  
+<img width="960" height="541" alt="Image" src="https://github.com/user-attachments/assets/7c168e33-cdff-4438-b94c-b240a13ff0aa" />
 
-(include GUI mock-ups for the planned features)
+<img width="960" height="540" alt="Image" src="https://github.com/user-attachments/assets/705a8289-9997-425b-b1d7-a5d518bdf158" />
+
+</div>
 
 ## DESIGN
 
@@ -86,6 +92,7 @@ Design patterns that will be implemented soon:
 - Gonçalo Pacheco: 34%
 - Ricardo Alves: 33%
 - Rui Brochado: 33%
+
 
 
 
