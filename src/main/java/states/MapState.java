@@ -38,6 +38,8 @@ public class MapState extends StateWithButtons {
         gui.drawText(new Position(75, 5), "P play menu", Color.RED, Color.BLACK);
         gui.drawText(new Position(75, 7), "O options menu", Color.RED, Color.BLACK);
         gui.drawText(new Position(75, 9), "ESC pause game", Color.RED, Color.BLACK);
+        gui.drawText(new Position(75, 11), "L GameOver menu", Color.RED, Color.BLACK);
+        gui.drawText(new Position(75, 13), "k PreGame menu", Color.RED, Color.BLACK);
 
         drawButtons();
 

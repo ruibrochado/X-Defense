@@ -7,11 +7,11 @@ public abstract class Element {
 
     public Element(int x, int y) {this.position = new Position(x, y);}
 
-    public int get_x(){
+    public int getX(){
         return position.getX();
     }
 
-    public int get_y(){
+    public int getY(){
         return position.getY();
     }
 
@@ -19,8 +19,6 @@ public abstract class Element {
         this.position =  position ;
     }
 
-    public Position getPosition() {
-        return position;
-    }
+    public Position getPosition() {return position;}
 
 }

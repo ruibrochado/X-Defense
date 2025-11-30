@@ -1,8 +1,6 @@
 import org.junit.jupiter.api.Test;
 import viewer.FontLoader;
-
 import java.awt.*;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 public class FontLoaderTest {
