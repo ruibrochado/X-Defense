@@ -60,7 +60,7 @@ Design patterns that will be implemented soon:
 
 <div align="center">
 
-
+![Image](https://github.com/user-attachments/assets/2872478d-fc4a-447f-b6ef-0869970cab25)
 
 </div>
 
@@ -69,6 +69,7 @@ Design patterns that will be implemented soon:
 - Gonçalo Pacheco: 34%
 - Ricardo Alves: 33%
 - Rui Brochado: 33%
+
 
 
 
