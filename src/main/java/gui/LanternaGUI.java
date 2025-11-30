@@ -209,9 +209,9 @@ public class LanternaGUI implements GUI {
                 case 'o':
                     return ACTION.OPTIONS;
                 case 'l':
-                    return ACTION.GAMEOVER; //only for testing, remove later
+                    return ACTION.GAMEOVER; //temporary implementation
                 case 'k':
-                    return ACTION.PREGAME; //only for testing, remove later
+                    return ACTION.PREGAME; //temporary implementation
                 case '1':
                     return ACTION.MAP1;
                 case '2':

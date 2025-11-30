@@ -1,7 +1,7 @@
 package states;
 
 import gui.Button;
-import gui.ButtonManager;1
+import gui.ButtonManager;
 import gui.GUI;
 import model.Position;
 import model.Tower;
@@ -82,7 +82,7 @@ public class MapState extends StateWithButtons {
     }
 
     private boolean isValidTowerPosition(Position position) {
-        // lógica temporária
+        //temporary implementation
         return position.getX() >= 0 && position.getX() < 70 &&
                 position.getY() >= 0 && position.getY() < 40;
     }
