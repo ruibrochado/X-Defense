@@ -21,34 +21,25 @@ public class MainMenuViewer {
         this.sprite = loadSprite("menu/banner.png");
 
         int screenWidth = gui.getWidth();
-        //int screenHeight = gui.getHeight();
 
         int imageWidth = sprite.getWidth();
-        //int imageHeight = sprite.getHeight();
 
         int originX = (screenWidth - imageWidth) / 2;
-        //int originY = (screenHeight - imageHeight) / 2;
 
         this.origin = new Position(originX, 5);
     }
 
-        /*
-    public void draw() throws IOException {
-        gui.clear();
-        gui.drawText(new Position(40,20), "MAIN MENU", Color.WHITE);
-        gui.refresh();
-    }
-    */
-        private BufferedImage loadSprite(String resourcePath) {
-            try (InputStream is = getClass().getClassLoader().getResourceAsStream(resourcePath)) {
-                if (is == null) {
-                    throw new IllegalStateException("Map image not found. Path " + resourcePath);
-                }
-                return ImageIO.read(is);
-            } catch (IOException e){
-                throw new IllegalStateException("Map image not found. Path " + resourcePath, e);
+
+    private BufferedImage loadSprite(String resourcePath) {
+        try (InputStream is = getClass().getClassLoader().getResourceAsStream(resourcePath)) {
+            if (is == null) {
+                throw new IllegalStateException("Map image not found. Path " + resourcePath);
             }
+            return ImageIO.read(is);
+        } catch (IOException e){
+            throw new IllegalStateException("Map image not found. Path " + resourcePath, e);
         }
+    }
 
     public void draw() throws IOException {
         gui.clear();
@@ -64,7 +55,6 @@ public class MainMenuViewer {
                 int argb = sprite.getRGB(x, y);
 
                 int alpha = (argb >> 24) & 0xFF;
-                //if (alpha == 0) continue;
                 int red   = (argb >> 16) & 0xFF;
                 int green = (argb >> 8)  & 0xFF;
                 int blue  =  argb        & 0xFF;

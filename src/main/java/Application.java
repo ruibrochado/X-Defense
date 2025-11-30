@@ -1,6 +1,5 @@
 import gui.GUI;
 import gui.LanternaGUI;
-import states.GameState;
 
 import java.awt.*;
 import java.io.IOException;

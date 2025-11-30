@@ -13,8 +13,6 @@ public class GameManager {
     private boolean running = false;
     private GameState gameState;
 
-    //private GameManager (){}
-
     public static GameManager get(){
         if (gameManager == null){
             gameManager = new GameManager();
