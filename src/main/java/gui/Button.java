@@ -12,11 +12,22 @@ public class Button {
     private final String text;
     private final Runnable onClick;   // código a correr quando clicas no botão
     private boolean isActive = false; // este botão foi clicado?
+    private Color textColor;
+    private Color bgColor;
 
-    public Button(Position position, String text, Runnable onClick) {
+    public Button(Position position, String text, Runnable onClick,  Color textColor, Color bgColor) {
         this.position = position;
         this.text = text;
         this.onClick = onClick;
+        this.textColor = textColor;
+        this.bgColor = bgColor;
+    }
+
+    public Color getTextColor() {
+        return  textColor;
+    }
+    public Color getBackgroundColor() {
+        return  bgColor;
     }
 
     /**
@@ -30,7 +41,7 @@ public class Button {
     }
 
     public void draw(GUI gui) {
-        gui.drawButton(position,text,isActive);
+        gui.drawButton(position,text,isActive,textColor,bgColor);
     }
 
     public void setActive(boolean active) { this.isActive = active; }
