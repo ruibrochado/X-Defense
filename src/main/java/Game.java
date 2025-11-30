@@ -50,6 +50,7 @@ public class Game {
                 case PAUSE  -> state = new PauseMenuState(gui);
                 case OPTIONS -> state = new OptionsMenuState(gui);
                 case GAMEOVER -> state = new GameOverMenuState(gui);
+                case PREGAME-> state = new PreGameMenuState(gui);
                 default -> {
                 }
             }

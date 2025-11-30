@@ -35,6 +35,7 @@ public interface GUI {
         QUIT,
         OPTIONS,
         GAMEOVER,
+        PREGAME,
         NONE,
         PLAY,
         MAP1,
