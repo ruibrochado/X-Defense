@@ -1,7 +1,7 @@
 package states;
 
 import gui.Button;
-import gui.ButtonManager;
+import gui.ButtonManager;1
 import gui.GUI;
 import model.Position;
 import model.Tower;
@@ -50,10 +50,20 @@ public class MapState extends StateWithButtons {
 
     @Override
     public void keyPressed(GUI.ACTION action) {
+        GameManager gameManager = GameManager.get();
+
         switch (action) {
             case MAP1 -> setMapSafe(MapNumber.MAP1);
             case MAP2 -> setMapSafe(MapNumber.MAP2);
             case MAP3 -> setMapSafe(MapNumber.MAP3);
+
+            //temporary implementation
+            case QUIT -> gameManager.stop();
+            case PLAY -> gameManager.startMap(MapNumber.MAP1);
+            case PAUSE  -> gameManager.changeState(new PauseMenuState(gui));
+            case OPTIONS -> gameManager.changeState(new OptionsMenuState(gui));
+            case PREGAME-> gameManager.changeState(new PreGameMenuState(gui));
+            case GAMEOVER -> gameManager.changeState(new GameOverMenuState(gui));
         }
         if (buttonManager.hasPlacementPosition()) {
             Position position = buttonManager.getAndClearPlacementPosition();
@@ -91,5 +101,4 @@ public class MapState extends StateWithButtons {
         });
         buttonManager.addButton(towerBtn);
     }
-
 }

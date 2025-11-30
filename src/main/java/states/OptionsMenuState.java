@@ -1,14 +1,17 @@
 package states;
 
 import gui.GUI;
+import model.map.MapNumber;
 import viewer.menu.OptionsMenuViewer;
 
 import java.io.IOException;
 
 public class OptionsMenuState implements GameState {
     private final OptionsMenuViewer viewer;
+    private GUI gui;
 
     public OptionsMenuState(GUI gui) {
+        this.gui = gui;
         this.viewer = new OptionsMenuViewer(gui);
     }
 
@@ -18,5 +21,19 @@ public class OptionsMenuState implements GameState {
     }
 
     @Override
-    public void keyPressed(GUI.ACTION action) {}
+    public void keyPressed(GUI.ACTION action) {
+        GameManager gameManager = GameManager.get();
+
+        //temporary implementation
+        switch (action) {
+            case QUIT -> gameManager.stop();
+            case PLAY -> gameManager.startMap(MapNumber.MAP1);
+            case PAUSE  -> gameManager.changeState(new PauseMenuState(gui));
+            case OPTIONS -> gameManager.changeState(new OptionsMenuState(gui));
+            case PREGAME-> gameManager.changeState(new PreGameMenuState(gui));
+            case GAMEOVER -> gameManager.changeState(new GameOverMenuState(gui));
+            default -> {
+            }
+        }
+    }
 }
