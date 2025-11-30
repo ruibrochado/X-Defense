@@ -26,7 +26,7 @@ public interface GUI {
 
     ACTION getNextAction() throws IOException;
 
-    void drawButton(Position position, String text, boolean isActive);
+    void drawButton(Position position, String text, boolean isActive, Color textColor, Color bgColor) throws IOException;
 
     void setMouseClickListener(MouseClickListener listener);
 
