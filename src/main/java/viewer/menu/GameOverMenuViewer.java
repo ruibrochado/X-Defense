@@ -16,8 +16,6 @@ public class GameOverMenuViewer {
     public void draw() throws IOException {
         gui.clear();
         gui.drawText(new Position(40,5), "GAME OVER", Color.RED, Color.BLACK);
-        gui.drawText(new Position(40,20), "TRY AGAIN", Color.WHITE, Color.BLACK);
-        gui.drawText(new Position(40,23), "QUIT", Color.WHITE, Color.BLACK);
         gui.refresh();
     }
 }

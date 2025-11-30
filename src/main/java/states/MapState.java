@@ -100,7 +100,7 @@ public class MapState extends StateWithButtons {
     protected void setupButtons() {
         Button towerBtn = new Button(new Position(79, 15), "TOWER", () -> {
             System.out.println("Modo de colocação: Tower");
-        });
+        }, Color.BLACK,Color.WHITE);
         buttonManager.addButton(towerBtn);
     }
 }
