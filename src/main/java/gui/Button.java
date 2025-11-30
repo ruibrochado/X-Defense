@@ -7,6 +7,8 @@ import com.googlecode.lanterna.graphics.TextGraphics;
 import model.Position;
 import viewer.Color;
 
+import java.io.IOException;
+
 public class Button {
     private final Position position;
     private final String text;
@@ -26,7 +28,7 @@ public class Button {
     public Color getTextColor() {
         return  textColor;
     }
-    public Color getBackgroundColor() {
+    public Color getBgColor() {
         return  bgColor;
     }
 
@@ -40,7 +42,7 @@ public class Button {
                 clickPos.getY() == position.getY(); // Buttons are 1 row high
     }
 
-    public void draw(GUI gui) {
+    public void draw(GUI gui) throws IOException {
         gui.drawButton(position,text,isActive,textColor,bgColor);
     }
 

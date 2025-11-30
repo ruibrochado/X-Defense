@@ -2,6 +2,9 @@ package gui;
 
 import com.googlecode.lanterna.graphics.TextGraphics;
 import model.Position;
+import viewer.Color;
+
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -63,7 +66,7 @@ public class ButtonManager {
     /**
      * draw a todos os botões
      */
-    public void drawButtons(GUI gui) {
+    public void drawButtons(GUI gui) throws IOException {
         for (Button button : buttons) {
             button.draw(gui);
         }

@@ -7,6 +7,7 @@ import model.Position;
 
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
+import java.io.IOException;
 
 public abstract class StateWithButtons implements GameState, MouseClickListener{
     protected final GUI gui;
@@ -26,7 +27,7 @@ public abstract class StateWithButtons implements GameState, MouseClickListener{
         buttonManager.handleMouseClick(position);
     }
 
-    protected void drawButtons(){
+    protected void drawButtons() throws IOException {
         buttonManager.drawButtons(gui);
     }
 }
