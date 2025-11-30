@@ -8,8 +8,8 @@ import java.io.IOException;
 
 public class Game {
     private final GUI gui;
-    private GameState state;
-    private boolean running = true;
+    //private GameState state;
+    //private boolean running = true;
     private final MapViewer mapviewer;
 
     public Game(GUI gui) throws IOException {
@@ -44,32 +44,34 @@ public class Game {
             //draw();
             //GUI.ACTION action = gui.getNextAction();
 
+            /*
             switch (action) {
-                case QUIT -> running = false;
-                case PLAY -> state = new MapState(gui, mapviewer);
-                case PAUSE  -> state = new PauseMenuState(gui);
-                case OPTIONS -> state = new OptionsMenuState(gui);
-                case GAMEOVER -> state = new GameOverMenuState(gui);
-                case PREGAME-> state = new PreGameMenuState(gui);
+                case QUIT -> gameManager.stop();
+                case PLAY -> gameManager.startMap(MapNumber.MAP1);
+                case PAUSE  -> gameManager.changeState(new PauseMenuState(gui));
+                case OPTIONS -> gameManager.changeState(new OptionsMenuState(gui));
+                case PREGAME-> gameManager.changeState(new PreGameMenuState(gui));
+                case GAMEOVER -> gameManager.changeState(new GameOverMenuState(gui));
                 default -> {
                 }
-            }
+
+             */
             gui.refresh();
         }
         gui.close();
     }
-
-    /* posto no MapState.java
-    private void setMapSafe(MapNumber n) {
-        try {
-            mapviewer.setMap(n);
-        } catch (IOException e) {
-        }
-    }
-
-    private void menuMap() throws IOException {
-        gui.clear();
-        draw();
-    }
-    */
 }
+
+/* posto no MapState.java
+private void setMapSafe(MapNumber n) {
+    try {
+        mapviewer.setMap(n);
+    } catch (IOException e) {
+    }
+}
+
+private void menuMap() throws IOException {
+    gui.clear();
+    draw();
+}
+*/
