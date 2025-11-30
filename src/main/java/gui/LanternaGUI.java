@@ -114,44 +114,6 @@ public class LanternaGUI implements GUI {
     }
 
     private Screen createScreen(Terminal terminal) throws IOException {
-            Screen scr = new TerminalScreen(terminal);
-            scr.setCursorPosition(null);
-            scr.startScreen();
-            scr.doResizeIfNecessary();
-
-    private Screen createScreen(int width, int height) throws IOException, URISyntaxException, FontFormatException {
-
-        AWTTerminalFontConfiguration fontConfig = loadSquareFont();
-
-        DefaultTerminalFactory factory = new DefaultTerminalFactory()
-                .setInitialTerminalSize(new TerminalSize(width, height))
-                .setTerminalEmulatorFontConfiguration(fontConfig)
-                .setForceAWTOverSwing(true)
-                .setTerminalEmulatorTitle("X DEFENSE");
-
-        Terminal terminal = factory.createTerminal();
-        //Mouse implementation
-        if (terminal instanceof AWTTerminalFrame) {
-            AWTTerminalFrame awtTerminal = (AWTTerminalFrame) terminal;
-            java.awt.Component component = awtTerminal.getComponent(0);
-
-            component.addMouseListener(new java.awt.event.MouseAdapter() {
-                @Override
-                public void mouseClicked(java.awt.event.MouseEvent e) {
-                    TerminalSize terminalSize = awtTerminal.getTerminalSize();
-                    java.awt.Dimension componentSize = component.getSize();
-
-                    int cellSize = componentSize.width / terminalSize.getColumns();
-                    int cellX = e.getX() / cellSize;
-                    int cellY = e.getY() / cellSize;
-
-                    if (e.getButton() == java.awt.event.MouseEvent.BUTTON1) {
-                        System.out.println("Left click at cell: " + cellX + ", " + cellY);
-                    }
-                }
-            });
-        }
-        //Mouse implementation end
         Screen scr = new TerminalScreen(terminal);
         scr.setCursorPosition(null);
         scr.startScreen();
@@ -160,16 +122,14 @@ public class LanternaGUI implements GUI {
         return scr;
     }
 
-    private AWTTerminalFontConfiguration loadSquareFont() throws URISyntaxException, IOException, FontFormatException {
+    private AWTTerminalFontConfiguration loadSquareFont()
+            throws URISyntaxException, IOException, FontFormatException  {
 
         FontLoader loader = new FontLoader();
         Font baseFont = loader.loadFont("square.ttf");
 
-        public void drawText(Position position, String text, Color textcolor, Color backgroundcolor) {
-            graphics.setBackgroundColor(backgroundcolor.toTextColor());
-            graphics.setForegroundColor(textcolor.toTextColor());
-            graphics.putString(position.getX(), position.getY(), text);
-        }
+        return AWTTerminalFontConfiguration.newInstance(baseFont);
+    }
 
     @Override
     public void clear() {
@@ -206,7 +166,6 @@ public class LanternaGUI implements GUI {
         graphics.putString(position.getX(), position.getY(), String.valueOf(c));
     }
 
-    @Override
     public void drawText(Position position, String text, Color textcolor, Color backgroundcolor) {
         graphics.setBackgroundColor(backgroundcolor.toTextColor());
         graphics.setForegroundColor(textcolor.toTextColor());
@@ -221,13 +180,6 @@ public class LanternaGUI implements GUI {
                 new TerminalSize(width, height),
                 ' '
         );
-    }
-
-    @Override
-    public void drawPixel(Position position, int r, int g, int b) {
-        TextColor.RGB color = new TextColor.RGB(r, g, b);
-        TextCharacter ch = new TextCharacter(' ', color, color);
-        graphics.setCharacter(position.getX(), position.getY(), ch);
     }
 
     @Override
@@ -270,4 +222,10 @@ public class LanternaGUI implements GUI {
         return ACTION.NONE;
     }
 
+    @Override
+    public void drawPixel(Position position, int r, int g, int b) {
+        TextColor.RGB color = new TextColor.RGB(r, g, b);
+        TextCharacter ch = new TextCharacter(' ', color, color);
+        graphics.setCharacter(position.getX(), position.getY(), ch);
+    }
 }
