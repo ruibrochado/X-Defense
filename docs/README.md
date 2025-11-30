@@ -11,13 +11,13 @@ This project was developed by *Gonçalo Pacheco* (*up2024*), *Ricardo Alves* (*u
 
 <div align="center">
   
-![Image](https://github.com/user-attachments/assets/36bfe6f2-c8e3-4bc7-baae-8e4c9e95286a)
+![Image](https://github.com/user-attachments/assets/61548f45-b98f-44b9-aa32-b5129b0cdeb8)
   
-![Image](https://github.com/user-attachments/assets/e54ab41f-21f3-4df7-ab3b-9060723ee63e)
+![Image](https://github.com/user-attachments/assets/d5d7b860-2dd9-44fe-abfc-97f389153bf1)
   
-![Image](https://github.com/user-attachments/assets/af4941c3-c33f-4d58-bce3-adf32ebc84ff)
+![Image](https://github.com/user-attachments/assets/5980623f-99fd-4019-94cc-4e080873d969)
   
-![Image](https://github.com/user-attachments/assets/4919441a-3295-464b-952c-974779da363a)
+![Image](https://github.com/user-attachments/assets/059f3ffa-e45a-46a4-9ccb-8d6c326a9721)
 
 </div>
 
@@ -86,5 +86,6 @@ Design patterns that will be implemented soon:
 - Gonçalo Pacheco: 34%
 - Ricardo Alves: 33%
 - Rui Brochado: 33%
+
 
 
