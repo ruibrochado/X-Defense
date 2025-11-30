@@ -1,23 +1,37 @@
 package states;
 
+import gui.Button;
 import gui.GUI;
+import model.Position;
 import model.map.MapNumber;
+import viewer.Color;
 import viewer.menu.PreGameMenuViewer;
 
 import java.io.IOException;
 
-public class PreGameMenuState implements GameState {
+public class PreGameMenuState extends StateWithButtons implements GameState {
     private final PreGameMenuViewer viewer;
     private GUI gui;
 
     public PreGameMenuState(GUI gui) {
+        super(gui);
         this.gui = gui;
         this.viewer = new PreGameMenuViewer(gui);
     }
 
     @Override
+    protected void setupButtons() {
+        Button startBtn = new Button(new Position(40, 25), "START", () -> {
+            GameManager.get().startMap(MapNumber.MAP1);
+        }, Color.WHITE, Color.BLACK);
+        buttonManager.addButton(startBtn);
+    }
+
+    @Override
     public void menu() throws IOException {
         viewer.draw();
+        buttonManager.drawButtons(gui);
+        gui.refresh();
     }
 
     @Override

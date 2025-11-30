@@ -22,7 +22,7 @@ public class MainMenuState extends StateWithButtons implements GameState {
     @Override
     protected void setupButtons() {
         Button playBtn = new Button(new Position(40, 20), "PLAY", () -> {
-            GameManager.get().startMap(MapNumber.MAP1);
+            GameManager.get().changeState(new PreGameMenuState(gui));
         },Color.WHITE, Color.BLACK);
         buttonManager.addButton(playBtn);
 
@@ -40,6 +40,8 @@ public class MainMenuState extends StateWithButtons implements GameState {
     @Override
     public void menu() throws IOException {
         viewer.draw();
+        buttonManager.drawButtons(gui);
+        gui.refresh();
     }
 
     @Override
