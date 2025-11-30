@@ -38,8 +38,7 @@ public class MapStateTest {
 
         verify(gui, times(7)).drawText(any(Position.class), anyString(), any(Color.class), any(Color.class));
 
-
-        verify(gui).drawButton(any(Position.class), eq("TOWER"), anyBoolean());
+        verify(gui).drawButton(any(Position.class), eq("TOWER"), anyBoolean(), any(Color.class), any(Color.class));
 
         verify(gui).refresh();
     }

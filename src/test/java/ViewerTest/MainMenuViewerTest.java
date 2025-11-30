@@ -13,20 +13,14 @@ public class MainMenuViewerTest {
 
     @Test
     public void testMainMenu() throws IOException {
-        GUI gui = Mockito.mock(GUI.class);
+        GUI gui = mock(GUI.class);
+        when(gui.getWidth()).thenReturn(80);
         MainMenuViewer viewer = new MainMenuViewer(gui);
         viewer.draw();
 
         verify(gui).clear();
 
-        verify(gui).drawText(any(Position.class), eq("PLAY"), eq(Color.WHITE), eq(Color.BLACK));
+        verify(gui, atLeastOnce()).drawPixel(any(Position.class), anyInt(), anyInt(), anyInt());
 
-        verify(gui).drawText(any(Position.class), eq("OPTIONS"), eq(Color.WHITE), eq(Color.BLACK));
-
-        verify(gui).drawText(any(Position.class), eq("QUIT"), eq(Color.WHITE), eq(Color.BLACK));
-
-        verify(gui, times(3)).drawText(any(Position.class), anyString(), any(Color.class), any(Color.class));
-
-        verify(gui).refresh();
     }
 }

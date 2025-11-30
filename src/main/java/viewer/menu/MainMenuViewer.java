@@ -64,7 +64,6 @@ public class MainMenuViewer {
                 );
             }
         }
-        gui.refresh();
-        }
+    }
 }
 
