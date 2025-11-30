@@ -1,5 +1,5 @@
 <div align="center">
-  <img width="60" height="12" alt="Image" src="https://github.com/user-attachments/assets/e003b6e1-5603-4059-b62a-7acd1cf4c154" />
+  <img width="735" height="143" alt="Image" src="https://github.com/user-attachments/assets/10d25516-d88d-443a-a648-23fb96391301" />
 </div>
 
 # LDTS_t08-g02: X Defense
