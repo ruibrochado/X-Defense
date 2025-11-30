@@ -45,7 +45,7 @@
 
 </div>
 
-You can read more about our game [here]()
+You can read more about our game [here](/docs/README.md)
 
 <div align="center">
   <img width="1155" height="25" alt="Image" src="https://github.com/user-attachments/assets/b54d44ce-4add-4102-8e65-1cd1d0909b51" />
