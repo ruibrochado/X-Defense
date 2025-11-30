@@ -1,15 +1,10 @@
 import gui.GUI;
 import model.Position;
-import model.Tower;
 import states.*;
 import model.map.MapNumber;
-import viewer.Color;
 import viewer.game.MapViewer;
-import viewer.game.TowerViewer;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 
 public class Game {
     private final GUI gui;
@@ -19,8 +14,9 @@ public class Game {
 
     public Game(GUI gui) throws IOException {
         this.gui = gui;
-        this.state = new MainMenuState(gui);
+        //this.state = new MainMenuState(gui);
         this.mapviewer = new MapViewer(MapNumber.MAP1, new Position(0, 0));
+        GameManager.get().init(gui);
     }
 
     /* posto no MapState.java
@@ -36,7 +32,11 @@ public class Game {
     */
 
     public void run() throws IOException {
-        while (running) {
+        GameManager gamemanager = GameManager.get();
+
+        while (gamemanager.isRunning()) {
+            GameState state = gamemanager.getState();
+
             state.menu();
             GUI.ACTION action = gui.getNextAction();
             state.keyPressed(action);
