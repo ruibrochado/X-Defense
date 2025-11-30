@@ -1,36 +1,27 @@
 import gui.GUI;
 import model.Position;
-import model.Tower;
-import viewer.Color;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
+import viewer.Color;
 import viewer.game.TowerViewer;
-import java.awt.*;
-import static org.mockito.Mockito.verify;
+
 import static org.mockito.Mockito.*;
 
-
 public class TowerViewerTest {
-    @Test
-    public void drawWithTower() {
-        GUI gui = Mockito.mock(GUI.class);
-        TowerViewer viewer = new TowerViewer();
-        Tower tower = new Tower(5, 6);
-
-        viewer.draw(gui, tower);
-
-        verify(gui).drawRectangle(any(Position.class), eq(1), eq(2), eq(Color.WHITE));
-    }
 
     @Test
-    public void drawCallsDrawRectangle() {
+    public void drawCallsDrawCharFourTimesInBlack() {
         GUI gui = Mockito.mock(GUI.class);
         TowerViewer viewer = new TowerViewer();
 
-        Position pos = new Position(3, 4);
+        Position topLeft = new Position(10, 5);
 
-        viewer.draw(gui, pos);
+        viewer.draw(gui, topLeft);
 
-        verify(gui).drawRectangle(any(Position.class), eq(1), eq(2), eq(Color.WHITE));
+        verify(gui, times(4)).drawChar(
+                any(Position.class),
+                anyChar(),
+                eq(Color.BLACK)
+        );
     }
 }
