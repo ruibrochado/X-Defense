@@ -17,5 +17,8 @@ public class Enemy extends Element {
         this.health = type.getMaxHealth();
     }
 
+    public Color getColor() {
+        return type.getColor();
+    }
 
 }
