@@ -39,7 +39,8 @@ public class Button {
         int buttonWidth = text.length() + 2; // Text + padding
         return clickPos.getX() >= position.getX() &&
                 clickPos.getX() <= position.getX() + buttonWidth &&
-                clickPos.getY() == position.getY(); // Buttons are 1 row high
+                clickPos.getY() >= position.getY()-1 &&
+                clickPos.getY() <= position.getY()+1 ; // Buttons are 3 rows high now
     }
 
     public void draw(GUI gui) throws IOException {
