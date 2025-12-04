@@ -32,6 +32,7 @@ public class PauseMenuState implements GameState {
             case OPTIONS -> gameManager.changeState(new OptionsMenuState(gui));
             case PREGAME-> gameManager.changeState(new PreGameMenuState(gui));
             case GAMEOVER -> gameManager.changeState(new GameOverMenuState(gui));
+            case WON -> gameManager.changeState(new LevelWonMenuState(gui));
             default -> {
             }
         }

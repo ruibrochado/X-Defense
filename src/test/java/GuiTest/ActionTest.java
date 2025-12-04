@@ -1,4 +1,3 @@
-package GuiTest;
 import gui.GUI;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
