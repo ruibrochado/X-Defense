@@ -10,7 +10,6 @@ import java.io.IOException;
 import java.io.InputStream;
 
 public class MapViewer {
-
     private BufferedImage sprite;
     private MapNumber currentMap;
     private final Position origin;
