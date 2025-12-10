@@ -1,23 +1,41 @@
 package states;
 
+import gui.Button;
 import gui.GUI;
+import model.Position;
 import model.map.MapNumber;
+import viewer.Color;
 import viewer.menu.LevelWonMenuViewer;
 
 import java.io.IOException;
 
-public class LevelWonMenuState implements GameState {
+public class LevelWonMenuState extends StateWithButtons implements GameState {
     private final LevelWonMenuViewer viewer;
     private GUI gui;
 
     public LevelWonMenuState(GUI gui) {
+        super(gui);
         this.gui = gui;
         this.viewer = new LevelWonMenuViewer(gui);
     }
 
     @Override
+    protected void setupButtons() {
+        Button playBtn = new Button(new Position(40, 20), "TRY AGAIN", () -> {
+            GameManager.get().changeState(new PreGameMenuState(gui));
+        }, Color.WHITE, Color.BLACK);
+        buttonManager.addButton(playBtn);
+
+        Button quitBtn = new Button(new Position(40, 23), "QUIT", () -> {
+            GameManager.get().stop();
+        },Color.WHITE, Color.BLACK);
+        buttonManager.addButton(quitBtn);
+    }
+
+    @Override
     public void menu() throws IOException {
         viewer.draw();
+        buttonManager.drawButtons(gui);
     }
 
     @Override
