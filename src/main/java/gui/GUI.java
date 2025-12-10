@@ -38,6 +38,7 @@ public interface GUI {
         WON,
         PREGAME,
         CHOOSEMAP,
+        FINAL,
         NONE,
         PLAY,
         MAP1,

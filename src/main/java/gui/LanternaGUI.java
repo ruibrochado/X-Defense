@@ -212,6 +212,8 @@ public class LanternaGUI implements GUI {
                     return ACTION.PREGAME; //temporary implementation
                 case 'w':
                     return ACTION.WON; //temporary implementation
+                case 'y':
+                    return ACTION.FINAL; //temporary implementation
                 case '1':
                     return ACTION.MAP1;
                 case '2':

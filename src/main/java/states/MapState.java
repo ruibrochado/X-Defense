@@ -9,6 +9,7 @@ import model.map.MapNumber;
 import viewer.Color;
 import viewer.game.MapViewer;
 import viewer.game.TowerViewer;
+import viewer.menu.FinalMenuViewer;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -66,6 +67,7 @@ public class MapState extends StateWithButtons {
             case OPTIONS -> gameManager.changeState(new OptionsMenuState(gui));
             case PREGAME-> gameManager.changeState(new PreGameMenuState(gui));
             case GAMEOVER -> gameManager.changeState(new GameOverMenuState(gui));
+            case FINAL -> gameManager.changeState(new FinalMenuState(gui));
             case WON -> gameManager.changeState(new LevelWonMenuState(gui));
         }
         if (buttonManager.hasPlacementPosition()) {
