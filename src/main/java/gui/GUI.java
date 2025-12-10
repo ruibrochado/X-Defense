@@ -37,6 +37,7 @@ public interface GUI {
         GAMEOVER,
         WON,
         PREGAME,
+        CHOOSEMAP,
         NONE,
         PLAY,
         MAP1,

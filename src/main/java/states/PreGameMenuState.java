@@ -22,7 +22,7 @@ public class PreGameMenuState extends StateWithButtons implements GameState {
     @Override
     protected void setupButtons() {
         Button startBtn = new Button(new Position(40, 25), "CHOOSE MENU", () -> {
-            GameManager.get().startMap(MapNumber.MAP1);
+            GameManager.get().changeState(new ChooseMapMenuState(gui));
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(startBtn);
     }
