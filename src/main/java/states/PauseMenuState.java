@@ -1,18 +1,35 @@
 package states;
 
+import gui.Button;
 import gui.GUI;
+import model.Position;
 import model.map.MapNumber;
+import viewer.Color;
 import viewer.menu.PauseMenuViewer;
 
 import java.io.IOException;
 
-public class PauseMenuState implements GameState {
+public class PauseMenuState extends StateWithButtons implements GameState {
     private final PauseMenuViewer viewer;
     private GUI gui;
 
     public PauseMenuState(GUI gui) {
+        super(gui);
         this.gui = gui;
         this.viewer = new PauseMenuViewer(gui);
+    }
+
+    @Override
+    protected void setupButtons() {
+        Button playBtn = new Button(new Position(40, 20), "OPTIONS", () -> {
+            GameManager.get().changeState(new PreGameMenuState(gui));
+        }, Color.WHITE, Color.BLACK);
+        buttonManager.addButton(playBtn);
+
+        Button quitBtn = new Button(new Position(40, 23), "QUIT", () -> {
+            GameManager.get().stop();
+        },Color.WHITE, Color.BLACK);
+        buttonManager.addButton(quitBtn);
     }
 
     @Override

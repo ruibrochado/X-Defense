@@ -1,18 +1,30 @@
 package states;
 
+import gui.Button;
 import gui.GUI;
+import model.Position;
 import model.map.MapNumber;
+import viewer.Color;
 import viewer.menu.OptionsMenuViewer;
 
 import java.io.IOException;
 
-public class OptionsMenuState implements GameState {
+public class OptionsMenuState extends StateWithButtons implements GameState {
     private final OptionsMenuViewer viewer;
     private GUI gui;
 
     public OptionsMenuState(GUI gui) {
+        super(gui);
         this.gui = gui;
         this.viewer = new OptionsMenuViewer(gui);
+    }
+
+    @Override
+    protected void setupButtons() {
+        Button playBtn = new Button(new Position(40, 20), "OPTIONS", () -> {
+            GameManager.get().changeState(new PreGameMenuState(gui));
+        }, Color.WHITE, Color.BLACK);
+        buttonManager.addButton(playBtn);
     }
 
     @Override
