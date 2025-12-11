@@ -21,10 +21,10 @@ public class LevelWonMenuState extends StateWithButtons implements GameState {
 
     @Override
     protected void setupButtons() {
-        Button playBtn = new Button(new Position(40, 20), "TRY AGAIN", () -> {
-            GameManager.get().changeState(new PreGameMenuState(gui));
+        Button changemapBtn = new Button(new Position(40, 20), "NEXT MAP", () -> {
+            GameManager.get().changeState(new ChooseMapMenuState(gui));
         }, Color.WHITE, Color.BLACK);
-        buttonManager.addButton(playBtn);
+        buttonManager.addButton(changemapBtn);
 
         Button quitBtn = new Button(new Position(40, 23), "QUIT", () -> {
             GameManager.get().stop();
