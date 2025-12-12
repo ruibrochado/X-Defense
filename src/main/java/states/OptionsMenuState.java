@@ -21,15 +21,17 @@ public class OptionsMenuState extends StateWithButtons implements GameState {
 
     @Override
     protected void setupButtons() {
-        Button playBtn = new Button(new Position(40, 20), "OPTIONS", () -> {
-            GameManager.get().changeState(new PreGameMenuState(gui));
+        Button changemapBtn = new Button(new Position(40, 20), "CHANGE MAP", () -> {
+            GameManager.get().changeState(new ChooseMapMenuState(gui));
         }, Color.WHITE, Color.BLACK);
-        buttonManager.addButton(playBtn);
+        buttonManager.addButton(changemapBtn);
     }
 
     @Override
     public void menu() throws IOException {
         viewer.draw();
+        buttonManager.drawButtons(gui);
+        gui.refresh();
     }
 
     @Override
