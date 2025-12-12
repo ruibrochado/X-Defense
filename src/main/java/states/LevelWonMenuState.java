@@ -2,31 +2,35 @@ package states;
 
 import gui.Button;
 import gui.GUI;
+import model.Menus;
 import model.Position;
 import model.map.MapNumber;
 import viewer.Color;
+import viewer.menu.GameOverMenuViewer;
 import viewer.menu.LevelWonMenuViewer;
 
 import java.io.IOException;
 
 public class LevelWonMenuState extends StateWithButtons implements GameState {
     private final LevelWonMenuViewer viewer;
-    private GUI gui;
 
     public LevelWonMenuState(GUI gui) {
         super(gui);
-        this.gui = gui;
-        this.viewer = new LevelWonMenuViewer(gui);
+        try {
+            this.viewer = new LevelWonMenuViewer(Menus.WON, new Position(0, 0));
+        } catch (IOException e) {
+            throw new RuntimeException("Error loading final menu image", e);
+        }
     }
 
     @Override
     protected void setupButtons() {
-        Button changemapBtn = new Button(new Position(40, 20), "NEXT MAP", () -> {
+        Button playBtn = new Button(new Position(40, 21), "NEXT MAP", () -> {
             GameManager.get().changeState(new ChooseMapMenuState(gui));
         }, Color.WHITE, Color.BLACK);
-        buttonManager.addButton(changemapBtn);
+        buttonManager.addButton(playBtn);
 
-        Button quitBtn = new Button(new Position(40, 23), "QUIT", () -> {
+        Button quitBtn = new Button(new Position(42, 24), "QUIT", () -> {
             GameManager.get().stop();
         },Color.WHITE, Color.BLACK);
         buttonManager.addButton(quitBtn);
@@ -34,8 +38,9 @@ public class LevelWonMenuState extends StateWithButtons implements GameState {
 
     @Override
     public void menu() throws IOException {
-        viewer.draw();
-        buttonManager.drawButtons(gui);
+        gui.clear();
+        viewer.draw(gui);
+        drawButtons();
         gui.refresh();
     }
 
@@ -49,7 +54,6 @@ public class LevelWonMenuState extends StateWithButtons implements GameState {
             case PLAY -> gameManager.startMap(MapNumber.MAP1);
             case PAUSE  -> gameManager.changeState(new PauseMenuState(gui));
             case OPTIONS -> gameManager.changeState(new OptionsMenuState(gui));
-            case WON -> gameManager.changeState(new OptionsMenuState(gui));
             case PREGAME-> gameManager.changeState(new PreGameMenuState(gui));
             case GAMEOVER -> gameManager.changeState(new GameOverMenuState(gui));
             default -> {
