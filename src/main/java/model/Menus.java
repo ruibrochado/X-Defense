@@ -3,7 +3,8 @@ package model;
 public enum Menus {
     FINAL("menu/finalmenu.png"),
     GAMEOVER("menu/gameover.png"),
-    WON("menu/victory.png");
+    WON("menu/victory.png"),
+    PAUSE("menu/pause.png");
 
     private final String resourcePath;
 
