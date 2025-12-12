@@ -15,8 +15,14 @@ public class PreGameMenuViewer {
 
     public void draw() throws IOException {
         gui.clear();
-        gui.drawText(new Position(10,5), "ESSENTIAL KEYS:", Color.WHITE, Color.BLACK);
-        gui.drawText(new Position(10,15), "MAIN GOAL:", Color.WHITE, Color.BLACK);
+        //main goal
+        gui.drawText(new Position(10,5), "MAIN GOAL", Color.WHITE, Color.BLACK);
+        gui.drawText(new Position(10,7), "Stop all enemy waves from reaching the end of the path by strategically", Color.WHITE, Color.BLACK);
+        gui.drawText(new Position(10,8), "placing and upgrading towers.", Color.WHITE, Color.BLACK);
+        //essential keys
+        gui.drawText(new Position(10,12), "ESSENTIAL KEYS", Color.WHITE, Color.BLACK);
+        gui.drawText(new Position(10,14), "Use the mouse to place and upgrade towers.", Color.WHITE, Color.BLACK);
+        gui.drawText(new Position(10,15), "Manage your coins wisely to prepare for incoming enemy waves.", Color.WHITE, Color.BLACK);
         gui.refresh();
     }
 }
