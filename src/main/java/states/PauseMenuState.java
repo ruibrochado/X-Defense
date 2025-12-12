@@ -22,7 +22,7 @@ public class PauseMenuState extends StateWithButtons implements GameState {
     @Override
     protected void setupButtons() {
         Button playBtn = new Button(new Position(40, 20), "OPTIONS", () -> {
-            GameManager.get().changeState(new PreGameMenuState(gui));
+            GameManager.get().changeState(new OptionsMenuState(gui));
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(playBtn);
 
@@ -35,6 +35,8 @@ public class PauseMenuState extends StateWithButtons implements GameState {
     @Override
     public void menu() throws IOException {
         viewer.draw();
+        buttonManager.drawButtons(gui);
+        gui.refresh();
     }
 
     @Override
