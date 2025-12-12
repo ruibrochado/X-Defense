@@ -2,40 +2,65 @@ package states;
 
 import gui.Button;
 import gui.GUI;
+import model.Menus;
 import model.Position;
 import model.map.MapNumber;
 import viewer.Color;
+import viewer.menu.LevelWonMenuViewer;
 import viewer.menu.PauseMenuViewer;
 
 import java.io.IOException;
 
 public class PauseMenuState extends StateWithButtons implements GameState {
     private final PauseMenuViewer viewer;
-    private GUI gui;
 
     public PauseMenuState(GUI gui) {
         super(gui);
-        this.gui = gui;
-        this.viewer = new PauseMenuViewer(gui);
+        try {
+            this.viewer = new PauseMenuViewer(Menus.PAUSE, new Position(0, 0));
+        } catch (IOException e) {
+            throw new RuntimeException("Error loading final menu image", e);
+        }
     }
 
     @Override
     protected void setupButtons() {
-        Button playBtn = new Button(new Position(40, 20), "OPTIONS", () -> {
+        //resume game -> not working yet
+        Button resumegameBtn = new Button(new Position(40, 17), "RESUME GAME", () -> {
             GameManager.get().changeState(new OptionsMenuState(gui));
         }, Color.WHITE, Color.BLACK);
-        buttonManager.addButton(playBtn);
+        buttonManager.addButton(resumegameBtn);
 
-        Button quitBtn = new Button(new Position(40, 23), "QUIT", () -> {
+        //restart level -> not working yet
+        Button restartlevelBtn = new Button(new Position(40, 20), "RESTART LEVEL", () -> {
+            GameManager.get().changeState(new OptionsMenuState(gui));
+        }, Color.WHITE, Color.BLACK);
+        buttonManager.addButton(restartlevelBtn);
+
+        //options
+        Button optionsBtn = new Button(new Position(40, 23), "OPTIONS", () -> {
+            GameManager.get().changeState(new OptionsMenuState(gui));
+        }, Color.WHITE, Color.BLACK);
+        buttonManager.addButton(optionsBtn);
+
+        //back to menu
+        Button backtomenuBtn = new Button(new Position(40, 26), "BACK TO MENU", () -> {
+            GameManager.get().changeState(new MainMenuState(gui));
+        }, Color.WHITE, Color.BLACK);
+        buttonManager.addButton(backtomenuBtn);
+
+        //exit game
+        Button exitgameBtn = new Button(new Position(40, 29), "EXIT GAME", () -> {
             GameManager.get().stop();
         },Color.WHITE, Color.BLACK);
-        buttonManager.addButton(quitBtn);
+        buttonManager.addButton(exitgameBtn);
     }
 
     @Override
     public void menu() throws IOException {
-        viewer.draw();
-        buttonManager.drawButtons(gui);
+        gui.clear();
+        viewer.draw(gui);
+        drawButtons();
         gui.refresh();
     }
 
