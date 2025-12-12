@@ -1,7 +1,7 @@
 package viewer.menu;
 
 import gui.GUI;
-import model.FinalMenu;
+import model.Menus;
 import model.Position;
 
 import javax.imageio.ImageIO;
@@ -11,10 +11,10 @@ import java.io.InputStream;
 
 public class FinalMenuViewer {
     private BufferedImage sprite;
-    private FinalMenu currentMenu;
+    private Menus currentMenu;
     private final Position origin;
 
-    public FinalMenuViewer(FinalMenu finalMenu, Position origin) throws IOException {
+    public FinalMenuViewer(Menus finalMenu, Position origin) throws IOException {
         this.origin = origin;
         setMenu(finalMenu);
     }
@@ -27,12 +27,12 @@ public class FinalMenuViewer {
         return ImageIO.read(is);
     }
 
-    public void setMenu(FinalMenu newMenu) throws IOException {
+    public void setMenu(Menus newMenu) throws IOException {
         this.currentMenu = newMenu;
         this.sprite = loadSprite(newMenu.getResourcePath());
     }
 
-    public FinalMenu getCurrentMap() {
+    public Menus getCurrentMap() {
         return currentMenu;
     }
 
