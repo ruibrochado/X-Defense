@@ -2,35 +2,41 @@ package states;
 
 import gui.Button;
 import gui.GUI;
+import model.Menus;
 import model.Position;
 import model.map.MapNumber;
 import viewer.Color;
 import viewer.menu.OptionsMenuViewer;
+import viewer.menu.PauseMenuViewer;
 
 import java.io.IOException;
 
 public class OptionsMenuState extends StateWithButtons implements GameState {
     private final OptionsMenuViewer viewer;
-    private GUI gui;
 
     public OptionsMenuState(GUI gui) {
         super(gui);
-        this.gui = gui;
-        this.viewer = new OptionsMenuViewer(gui);
+        try {
+            this.viewer = new OptionsMenuViewer(Menus.OPTIONS, new Position(0, 0));
+        } catch (IOException e) {
+            throw new RuntimeException("Error loading final menu image", e);
+        }
     }
 
     @Override
     protected void setupButtons() {
-        Button changemapBtn = new Button(new Position(40, 20), "CHANGE MAP", () -> {
-            GameManager.get().changeState(new ChooseMapMenuState(gui));
-        }, Color.WHITE, Color.BLACK);
-        buttonManager.addButton(changemapBtn);
+        //back -> not working yet
+        Button backBtn = new Button(new Position(42, 29), "BACK", () -> {
+            GameManager.get().stop();
+        },Color.WHITE, Color.BLACK);
+        buttonManager.addButton(backBtn);
     }
 
     @Override
     public void menu() throws IOException {
-        viewer.draw();
-        buttonManager.drawButtons(gui);
+        gui.clear();
+        viewer.draw(gui);
+        drawButtons();
         gui.refresh();
     }
 

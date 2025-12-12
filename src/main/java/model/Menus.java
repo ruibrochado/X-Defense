@@ -4,7 +4,8 @@ public enum Menus {
     FINAL("menu/finalmenu.png"),
     GAMEOVER("menu/gameover.png"),
     WON("menu/victory.png"),
-    PAUSE("menu/pause.png");
+    PAUSE("menu/pause.png"),
+    OPTIONS("menu/options.png");
 
     private final String resourcePath;
 
