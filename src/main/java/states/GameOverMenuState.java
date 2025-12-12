@@ -22,7 +22,7 @@ public class GameOverMenuState extends StateWithButtons implements GameState {
     @Override
     protected void setupButtons() {
         Button playBtn = new Button(new Position(40, 20), "PLAY AGAIN", () -> {
-            GameManager.get().changeState(new PreGameMenuState(gui));
+            GameManager.get().changeState(new ChooseMapMenuState(gui));
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(playBtn);
 
