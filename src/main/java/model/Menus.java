@@ -1,11 +1,12 @@
 package model;
 
-public enum FinalMenu {
-    FINAL("menu/finalmenu.png");
+public enum Menus {
+    FINAL("menu/finalmenu.png"),
+    GAMEOVER("menu/gameover.png");
 
     private final String resourcePath;
 
-    FinalMenu(String resourcePath) {
+    Menus(String resourcePath) {
         this.resourcePath = resourcePath;
     }
 
