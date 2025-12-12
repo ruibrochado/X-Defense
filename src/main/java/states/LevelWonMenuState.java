@@ -36,6 +36,7 @@ public class LevelWonMenuState extends StateWithButtons implements GameState {
     public void menu() throws IOException {
         viewer.draw();
         buttonManager.drawButtons(gui);
+        gui.refresh();
     }
 
     @Override
