@@ -39,6 +39,7 @@ public interface GUI {
         PREGAME,
         CHOOSEMAP,
         FINAL,
+        MUSIC,
         NONE,
         PLAY,
         MAP1,
