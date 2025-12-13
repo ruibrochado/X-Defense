@@ -2,6 +2,7 @@ package states;
 
 import gui.Button;
 import gui.GUI;
+import model.AudioManager;
 import model.Menus;
 import model.Position;
 import model.map.MapNumber;
@@ -9,10 +10,13 @@ import viewer.Color;
 import viewer.menu.OptionsMenuViewer;
 import viewer.menu.PauseMenuViewer;
 
+import javax.swing.*;
 import java.io.IOException;
 
 public class OptionsMenuState extends StateWithButtons implements GameState {
     private final OptionsMenuViewer viewer;
+    private int volume;
+    private static final int STEP=1;
 
     public OptionsMenuState(GUI gui) {
         super(gui);
@@ -21,12 +25,14 @@ public class OptionsMenuState extends StateWithButtons implements GameState {
         } catch (IOException e) {
             throw new RuntimeException("Error loading final menu image", e);
         }
+
+        this.volume = AudioManager.getVolume();
     }
 
     @Override
     protected void setupButtons() {
         //back -> not working yet
-        Button backBtn = new Button(new Position(42, 29), "BACK", () -> {
+        Button backBtn = new Button(new Position(43, 29), "BACK", () -> {
             GameManager.get().stop();
         },Color.WHITE, Color.BLACK);
         buttonManager.addButton(backBtn);
@@ -36,6 +42,7 @@ public class OptionsMenuState extends StateWithButtons implements GameState {
     public void menu() throws IOException {
         gui.clear();
         viewer.draw(gui);
+        viewer.drawVolumeBar(gui, volume);
         drawButtons();
         gui.refresh();
     }
@@ -46,6 +53,9 @@ public class OptionsMenuState extends StateWithButtons implements GameState {
 
         //temporary implementation
         switch (action) {
+            case LEFTVOLUME -> setVolume(volume - STEP);
+            case RIGHTVOLUME -> setVolume(volume + STEP);
+
             case QUIT -> gameManager.stop();
             case PLAY -> gameManager.startMap(MapNumber.MAP1);
             case PAUSE  -> gameManager.changeState(new PauseMenuState(gui));
@@ -55,5 +65,10 @@ public class OptionsMenuState extends StateWithButtons implements GameState {
             default -> {
             }
         }
+    }
+
+    private void setVolume(int newVolume){
+        volume = Math.max(0, Math.min(100, newVolume));
+        AudioManager.setVolume(volume);
     }
 }

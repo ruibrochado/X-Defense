@@ -220,6 +220,10 @@ public class LanternaGUI implements GUI {
                     return ACTION.MAP2;
                 case '3':
                     return ACTION.MAP3;
+                case '4':
+                    return ACTION.LEFTVOLUME; //temporary implementation
+                case '5':
+                    return ACTION.RIGHTVOLUME; //temporary implementation
                 default:
                     break;
             }

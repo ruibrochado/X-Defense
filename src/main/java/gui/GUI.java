@@ -40,6 +40,8 @@ public interface GUI {
         CHOOSEMAP,
         FINAL,
         MUSIC,
+        LEFTVOLUME,
+        RIGHTVOLUME,
         NONE,
         PLAY,
         MAP1,

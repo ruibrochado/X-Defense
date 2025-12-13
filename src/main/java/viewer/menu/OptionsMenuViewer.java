@@ -59,4 +59,18 @@ public class OptionsMenuViewer {
             }
         }
     }
+
+    public void drawVolumeBar(GUI gui, int volume){
+        final int barSize = 20;
+        int filled = (volume * barSize) / 100;
+
+        String bar = "█".repeat(filled) + "-".repeat(barSize - filled);
+        String text = "[" + bar + "] " + volume + "%";
+
+        Position titlePos = new Position(43, 18);
+        Position barPos = new Position(35, 20);
+
+        gui.drawText(titlePos, "MUSIC", Color.WHITE, Color.BLACK);
+        gui.drawText(barPos, text, Color.WHITE, Color.BLACK);
+    }
 }
