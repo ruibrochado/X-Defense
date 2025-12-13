@@ -1,6 +1,8 @@
 package states;
 
 import gui.GUI;
+import model.Music;
+import model.PlayMusic;
 import model.Position;
 import model.map.MapNumber;
 import viewer.game.MapViewer;
@@ -23,6 +25,7 @@ public class GameManager {
     public void init(GUI gui){
         this.gui = gui;
         this.running = true;
+        PlayMusic.PlayMusic(Music.MUSIC1);
         this.gameState = new MainMenuState(gui);
     }
 
