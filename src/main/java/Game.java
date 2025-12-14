@@ -8,11 +8,11 @@ import java.io.IOException;
 
 public class Game {
     private final GUI gui;
-    private final MapViewer mapviewer;
+    //private final MapViewer mapviewer;
 
     public Game(GUI gui) throws IOException {
         this.gui = gui;
-        this.mapviewer = new MapViewer(MapNumber.MAP1, new Position(0, 0));
+        //this.mapviewer = new MapViewer(MapNumber.MAP1, new Position(0, 0));
 
         GameManager.get().init(gui);
     }

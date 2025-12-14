@@ -220,6 +220,10 @@ public class LanternaGUI implements GUI {
                     return ACTION.MAP2;
                 case '3':
                     return ACTION.MAP3;
+                case '4':
+                    return ACTION.LEFTVOLUME; //temporary implementation
+                case '5':
+                    return ACTION.RIGHTVOLUME; //temporary implementation
                 default:
                     break;
             }
@@ -228,10 +232,11 @@ public class LanternaGUI implements GUI {
         return ACTION.NONE;
     }
 
+    //TextCharacter ch = new TextCharacter(' ', color, color);
     @Override
     public void drawPixel(Position position, int r, int g, int b) {
         TextColor.RGB color = new TextColor.RGB(r, g, b);
-        TextCharacter ch = new TextCharacter(' ', color, color);
+        TextCharacter ch = TextCharacter.fromCharacter(' ', color, color)[0];
         graphics.setCharacter(position.getX(), position.getY(), ch);
     }
 }

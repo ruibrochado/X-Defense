@@ -2,33 +2,41 @@ package states;
 
 import gui.Button;
 import gui.GUI;
+import model.AudioManager;
 import model.Menus;
 import model.Position;
 import model.map.MapNumber;
 import viewer.Color;
 import viewer.menu.OptionsMenuViewer;
-import viewer.menu.PauseMenuViewer;
 
+import javax.swing.*;
 import java.io.IOException;
 
 public class OptionsMenuState extends StateWithButtons implements GameState {
     private final OptionsMenuViewer viewer;
+    private int volume;
+    private Navigator navigator;
 
-    public OptionsMenuState(GUI gui) {
+    public OptionsMenuState(GUI gui, Navigator navigator) {
         super(gui);
+        this.navigator = navigator;
+
         try {
             this.viewer = new OptionsMenuViewer(Menus.OPTIONS, new Position(0, 0));
-        } catch (IOException e) {
+        }
+        catch (IOException e) {
             throw new RuntimeException("Error loading final menu image", e);
         }
+
+        this.volume = AudioManager.getVolume();
     }
 
     @Override
     protected void setupButtons() {
         //back -> not working yet
-        Button backBtn = new Button(new Position(42, 29), "BACK", () -> {
-            GameManager.get().stop();
-        },Color.WHITE, Color.BLACK);
+        Button backBtn = new Button(new Position(43, 29), "BACK", () -> {
+            navigator.quit();
+        }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(backBtn);
     }
 
@@ -36,22 +44,25 @@ public class OptionsMenuState extends StateWithButtons implements GameState {
     public void menu() throws IOException {
         gui.clear();
         viewer.draw(gui);
+        //viewer.drawVolumeBar(gui, volume);
         drawButtons();
         gui.refresh();
     }
 
     @Override
     public void keyPressed(GUI.ACTION action) {
-        GameManager gameManager = GameManager.get();
-
         //temporary implementation
         switch (action) {
-            case QUIT -> gameManager.stop();
-            case PLAY -> gameManager.startMap(MapNumber.MAP1);
-            case PAUSE  -> gameManager.changeState(new PauseMenuState(gui));
-            case OPTIONS -> gameManager.changeState(new OptionsMenuState(gui));
-            case PREGAME-> gameManager.changeState(new PreGameMenuState(gui));
-            case GAMEOVER -> gameManager.changeState(new GameOverMenuState(gui));
+            //case LEFTVOLUME -> setVolume(volume - 1);
+            //case RIGHTVOLUME -> setVolume(volume + 1);
+
+            case QUIT -> navigator.quit();
+            case PLAY -> navigator.startMap(MapNumber.MAP1);
+            case PAUSE  -> navigator.changeState(new PauseMenuState(gui, navigator));
+            case OPTIONS -> navigator.changeState(new OptionsMenuState(gui, navigator));
+            case PREGAME-> navigator.changeState(new PreGameMenuState(gui, navigator));
+            case GAMEOVER -> navigator.changeState(new GameOverMenuState(gui, navigator));
+            case WON -> navigator.changeState(new LevelWonMenuState(gui, navigator));
             default -> {
             }
         }

@@ -3,9 +3,11 @@ package model;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
+import javax.sound.sampled.FloatControl;
 
-public class PlayMusic {
+public class AudioManager {
     private static Clip clip;
+    private static int volume = 77;
 
     public static void main(String[] args){
         PlayMusic(Music.MUSIC1);
@@ -26,11 +28,16 @@ public class PlayMusic {
 
             clip = AudioSystem.getClip();
             clip.open(audioInput);
+
             clip.loop(Clip.LOOP_CONTINUOUSLY);
             clip.start();
         }
         catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    public static int getVolume(){
+        return volume;
     }
 }
