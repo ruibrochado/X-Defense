@@ -1,7 +1,6 @@
 package states;
 
 import gui.GUI;
-import model.Music;
 
 import java.io.IOException;
 
