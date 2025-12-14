@@ -2,11 +2,10 @@ package states;
 
 import gui.Button;
 import gui.GUI;
-import model.Menus;
 import model.Position;
 import model.map.MapNumber;
 import viewer.Color;
-import viewer.menu.FinalMenuViewer;
+import viewer.MenuImages;
 import viewer.menu.GameOverMenuViewer;
 
 import java.io.IOException;
@@ -21,7 +20,7 @@ public class GameOverMenuState extends StateWithButtons implements GameState {
         this.navigator = navigator;
 
         try {
-            this.viewer = new GameOverMenuViewer(Menus.GAMEOVER, new Position(0, 0));
+            this.viewer = new GameOverMenuViewer(MenuImages.GAMEOVER, new Position(0, 0));
         }
         catch (IOException e) {
             throw new RuntimeException("Error loading final menu image", e);

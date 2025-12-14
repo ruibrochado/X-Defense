@@ -1,8 +1,8 @@
 package states;
 
 import gui.GUI;
-import model.Music;
-import model.AudioManager;
+import audio.MusicTrack;
+import audio.AudioManager;
 import model.Position;
 import model.map.MapNumber;
 import viewer.game.MapViewer;
@@ -28,7 +28,7 @@ public class GameManager implements Navigator {
     public void init(GUI gui) {
         this.gui = gui;
         this.running = true;
-        AudioManager.PlayMusic(Music.MUSIC1);
+        AudioManager.PlayMusic(MusicTrack.MUSIC1);
         changeState(new MainMenuState(gui, this));
     }
 

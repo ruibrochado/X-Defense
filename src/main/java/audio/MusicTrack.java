@@ -1,11 +1,11 @@
-package model;
+package audio;
 
-public enum Music {
+public enum MusicTrack {
     MUSIC1("music/music1.wav");
 
     private final String resourcePath;
 
-    Music(String resourcePath) {
+    MusicTrack(String resourcePath) {
         this.resourcePath = resourcePath;
     }
 
@@ -14,6 +14,6 @@ public enum Music {
     }
 
     public java.net.URL getURL(){
-        return Music.class.getClassLoader().getResource(resourcePath);
+        return MusicTrack.class.getClassLoader().getResource(resourcePath);
     }
 }

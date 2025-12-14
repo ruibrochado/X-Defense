@@ -2,15 +2,13 @@ package states;
 
 import gui.Button;
 import gui.GUI;
-import model.AudioManager;
-import model.Menus;
+import audio.AudioManager;
 import model.Position;
 import model.map.MapNumber;
 import viewer.Color;
+import viewer.MenuImages;
 import viewer.menu.OptionsMenuViewer;
-import viewer.menu.PauseMenuViewer;
 
-import javax.swing.*;
 import java.io.IOException;
 
 public class OptionsMenuState extends StateWithButtons implements GameState {
@@ -23,7 +21,7 @@ public class OptionsMenuState extends StateWithButtons implements GameState {
         this.navigator = navigator;
 
         try {
-            this.viewer = new OptionsMenuViewer(Menus.OPTIONS, new Position(0, 0));
+            this.viewer = new OptionsMenuViewer(MenuImages.OPTIONS, new Position(0, 0));
         }
         catch (IOException e) {
             throw new RuntimeException("Error loading final menu image", e);

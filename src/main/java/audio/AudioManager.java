@@ -1,4 +1,4 @@
-package model;
+package audio;
 
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
@@ -10,14 +10,14 @@ public class AudioManager {
     private static int volume = 77;
 
     public static void main(String[] args){
-        PlayMusic(Music.MUSIC1);
+        PlayMusic(MusicTrack.MUSIC1);
 
         try {
             Thread.sleep(Long.MAX_VALUE);
         } catch (InterruptedException ignored) {}
     }
 
-    public static void PlayMusic(Music music){
+    public static void PlayMusic(MusicTrack music){
         try {
             java.net.URL url = music.getURL();
             if (url == null) {
