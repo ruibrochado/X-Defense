@@ -8,7 +8,6 @@ import model.Position;
 import model.map.MapNumber;
 import viewer.Color;
 import viewer.menu.OptionsMenuViewer;
-import viewer.menu.PauseMenuViewer;
 
 import javax.swing.*;
 import java.io.IOException;
@@ -39,25 +38,13 @@ public class OptionsMenuState extends StateWithButtons implements GameState {
             navigator.quit();
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(backBtn);
-
-        //volume down
-        Button volumedownBtn = new Button(new Position(35, 22), "-", () -> {
-            setVolume(volume - 1);
-        }, Color.WHITE, Color.BLACK);
-        buttonManager.addButton(volumedownBtn);
-
-        //volume up
-        Button volumeupBtn = new Button(new Position(54, 22), "+", () -> {
-            setVolume(volume + 1);
-        }, Color.WHITE, Color.BLACK);
-        buttonManager.addButton(volumeupBtn);
     }
 
     @Override
     public void menu() throws IOException {
         gui.clear();
         viewer.draw(gui);
-        viewer.drawVolumeBar(gui, volume);
+        //viewer.drawVolumeBar(gui, volume);
         drawButtons();
         gui.refresh();
     }
@@ -79,10 +66,5 @@ public class OptionsMenuState extends StateWithButtons implements GameState {
             default -> {
             }
         }
-    }
-
-    private void setVolume(int newVolume){
-        volume = Math.max(0, Math.min(100, newVolume));
-        AudioManager.setVolume(volume);
     }
 }
