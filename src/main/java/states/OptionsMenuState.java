@@ -16,7 +16,6 @@ import java.io.IOException;
 public class OptionsMenuState extends StateWithButtons implements GameState {
     private final OptionsMenuViewer viewer;
     private int volume;
-    private static final int STEP=1;
     private Navigator navigator;
 
     public OptionsMenuState(GUI gui, Navigator navigator) {
@@ -37,9 +36,21 @@ public class OptionsMenuState extends StateWithButtons implements GameState {
     protected void setupButtons() {
         //back -> not working yet
         Button backBtn = new Button(new Position(43, 29), "BACK", () -> {
-            GameManager.get().stop();
-        },Color.WHITE, Color.BLACK);
+            navigator.quit();
+        }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(backBtn);
+
+        //volume down -> not working yet
+        Button volumedownBtn = new Button(new Position(35, 22), "-", () -> {
+            setVolume(volume - 1);
+        }, Color.WHITE, Color.BLACK);
+        buttonManager.addButton(volumedownBtn);
+
+        //volume up -> not working yet
+        Button volumeupBtn = new Button(new Position(54, 22), "+", () -> {
+            setVolume(volume + 1);
+        }, Color.WHITE, Color.BLACK);
+        buttonManager.addButton(volumeupBtn);
     }
 
     @Override
@@ -53,10 +64,11 @@ public class OptionsMenuState extends StateWithButtons implements GameState {
 
     @Override
     public void keyPressed(GUI.ACTION action) {
-        //GameManager gameManager = GameManager.get();
-
         //temporary implementation
         switch (action) {
+            //case LEFTVOLUME -> setVolume(volume - 1);
+            //case RIGHTVOLUME -> setVolume(volume + 1);
+
             case QUIT -> navigator.quit();
             case PLAY -> navigator.startMap(MapNumber.MAP1);
             case PAUSE  -> navigator.changeState(new PauseMenuState(gui, navigator));
