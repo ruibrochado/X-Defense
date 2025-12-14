@@ -28,12 +28,12 @@ public class MainMenuState extends StateWithButtons implements GameState {
         },Color.WHITE, Color.BLACK);
         buttonManager.addButton(playBtn);
 
-        Button optionsBtn = new Button(new Position(40, 25), "OPTIONS", () -> {
+        Button optionsBtn = new Button(new Position(40, 24), "OPTIONS", () -> {
             navigator.changeState(new OptionsMenuState(gui, navigator));
         },Color.WHITE, Color.BLACK);
         buttonManager.addButton(optionsBtn);
 
-        Button quitBtn = new Button(new Position(40, 30), "QUIT", () -> {
+        Button quitBtn = new Button(new Position(40, 28), "EXIT GAME", () -> {
             navigator.quit();
         },Color.WHITE, Color.BLACK);
         buttonManager.addButton(quitBtn);
