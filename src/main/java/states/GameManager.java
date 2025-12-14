@@ -15,6 +15,9 @@ public class GameManager implements Navigator {
     private boolean running = false;
     private GameState gameState;
 
+    //cus dp singleton -> otherwise any class can do new GameManager()
+    private GameManager(){}
+
     public static GameManager get() {
         if (gameManager == null) {
             gameManager = new GameManager();
