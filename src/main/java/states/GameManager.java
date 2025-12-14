@@ -9,50 +9,60 @@ import viewer.game.MapViewer;
 
 import java.io.IOException;
 
-public class GameManager {
+public class GameManager implements Navigator {
     private static GameManager gameManager;
     private GUI gui;
     private boolean running = false;
     private GameState gameState;
 
-    public static GameManager get(){
-        if (gameManager == null){
+    public static GameManager get() {
+        if (gameManager == null) {
             gameManager = new GameManager();
         }
         return gameManager;
     }
 
-    public void init(GUI gui){
+    public void init(GUI gui) {
         this.gui = gui;
         this.running = true;
         AudioManager.PlayMusic(Music.MUSIC1);
-        this.gameState = new MainMenuState(gui);
+        changeState(new MainMenuState(gui, this));
     }
 
-    public boolean isRunning(){
+    public boolean isRunning() {
         return running;
     }
 
-    public void stop(){
+    @Override
+    public void quit() {
+        stop();
+    }
+
+    public void stop() {
         this.running = false;
     }
 
-    public GUI getGui(){
+    public GUI getGui() {
         return gui;
     }
 
-    public GameState getState(){
+    public GameState getState() {
         return gameState;
     }
 
-    public void changeState(GameState gameState){
+    public void changeState(GameState gameState) {
         this.gameState = gameState;
+    }
+
+    //warning
+    private GameState buildMap(MapNumber mapNumber) throws IOException {
+        MapViewer mapViewer = new MapViewer(mapNumber, new Position(0, 0));
+        return new MapState(gui, mapViewer, this);
     }
 
     public void startMap(MapNumber mapNumber) {
         try {
-            MapViewer mapViewer = new MapViewer(mapNumber, new Position(0, 0));
-            changeState(new MapState(gui, mapViewer));
+            changeState(buildMap(mapNumber));
         } catch (IOException e) {
             e.printStackTrace();
         }

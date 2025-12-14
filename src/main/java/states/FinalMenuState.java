@@ -13,12 +13,16 @@ import java.io.IOException;
 public class FinalMenuState extends StateWithButtons implements GameState {
     private final FinalMenuViewer finalmenuviewer;
     //private GUI gui;
+    private Navigator navigator;
 
-    public FinalMenuState(GUI gui) {
+    public FinalMenuState(GUI gui, Navigator navigator) {
         super(gui);
+        this.navigator = navigator;
+
         try {
             this.finalmenuviewer = new FinalMenuViewer(Menus.FINAL, new Position(0, 0));
-        } catch (IOException e) {
+        }
+        catch (IOException e) {
             throw new RuntimeException("Error loading final menu image", e);
         }
     }
@@ -26,12 +30,12 @@ public class FinalMenuState extends StateWithButtons implements GameState {
     @Override
     protected void setupButtons() {
         Button tryAgainBtn = new Button(new Position(40, 29), "TRY AGAIN", () -> {
-            GameManager.get().changeState(new ChooseMapMenuState(gui));
+            navigator.changeState(new ChooseMapMenuState(gui, navigator));
         }, Color.WHITE, Color.BLUE1);
         buttonManager.addButton(tryAgainBtn);
 
         Button quitBtn = new Button(new Position(42, 31), "QUIT", () -> {
-            GameManager.get().stop();
+            navigator.quit();
         }, Color.WHITE, Color.BLUE1);
         buttonManager.addButton(quitBtn);
     }
@@ -46,18 +50,19 @@ public class FinalMenuState extends StateWithButtons implements GameState {
 
     @Override
     public void keyPressed(GUI.ACTION action) {
-        GameManager gameManager = GameManager.get();
+        //GameManager gameManager = GameManager.get();
 
+        //temporary implementation
         switch (action) {
-            //temporary implementation
-            case QUIT -> gameManager.stop();
-            case PLAY -> gameManager.startMap(MapNumber.MAP1);
-            case PAUSE -> gameManager.changeState(new PauseMenuState(gui));
-            case OPTIONS -> gameManager.changeState(new OptionsMenuState(gui));
-            case PREGAME -> gameManager.changeState(new PreGameMenuState(gui));
-            case GAMEOVER -> gameManager.changeState(new GameOverMenuState(gui));
-            case FINAL -> gameManager.changeState(new FinalMenuState(gui));
-            case WON -> gameManager.changeState(new LevelWonMenuState(gui));
+            case QUIT -> navigator.quit();
+            case PLAY -> navigator.startMap(MapNumber.MAP1);
+            case PAUSE  -> navigator.changeState(new PauseMenuState(gui, navigator));
+            case OPTIONS -> navigator.changeState(new OptionsMenuState(gui, navigator));
+            case PREGAME-> navigator.changeState(new PreGameMenuState(gui, navigator));
+            case GAMEOVER -> navigator.changeState(new GameOverMenuState(gui, navigator));
+            case WON -> navigator.changeState(new LevelWonMenuState(gui, navigator));
+            default -> {
+            }
         }
     }
 }

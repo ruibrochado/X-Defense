@@ -232,10 +232,11 @@ public class LanternaGUI implements GUI {
         return ACTION.NONE;
     }
 
+    //TextCharacter ch = new TextCharacter(' ', color, color);
     @Override
     public void drawPixel(Position position, int r, int g, int b) {
         TextColor.RGB color = new TextColor.RGB(r, g, b);
-        TextCharacter ch = new TextCharacter(' ', color, color);
+        TextCharacter ch = TextCharacter.fromCharacter(' ', color, color)[0];
         graphics.setCharacter(position.getX(), position.getY(), ch);
     }
 }

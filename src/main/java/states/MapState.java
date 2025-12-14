@@ -19,10 +19,12 @@ public class MapState extends StateWithButtons {
     private final MapViewer mapviewer;
     private final TowerViewer towerViewer;
     private List<Tower> towers = new ArrayList<>();
+    private Navigator navigator;
 
-    public MapState(GUI gui, MapViewer mapviewer) {
+    public MapState(GUI gui, MapViewer mapviewer, Navigator navigator) {
         super(gui);
         this.mapviewer = mapviewer;
+        this.navigator = navigator;
         this.towerViewer = new TowerViewer();
     }
 
@@ -53,7 +55,7 @@ public class MapState extends StateWithButtons {
 
     @Override
     public void keyPressed(GUI.ACTION action) {
-        GameManager gameManager = GameManager.get();
+        //GameManager gameManager = GameManager.get();
 
         switch (action) {
             case MAP1 -> setMapSafe(MapNumber.MAP1);
@@ -61,14 +63,14 @@ public class MapState extends StateWithButtons {
             case MAP3 -> setMapSafe(MapNumber.MAP3);
 
             //temporary implementation
-            case QUIT -> gameManager.stop();
-            case PLAY -> gameManager.startMap(MapNumber.MAP1);
-            case PAUSE  -> gameManager.changeState(new PauseMenuState(gui));
-            case OPTIONS -> gameManager.changeState(new OptionsMenuState(gui));
-            case PREGAME-> gameManager.changeState(new PreGameMenuState(gui));
-            case GAMEOVER -> gameManager.changeState(new GameOverMenuState(gui));
-            case FINAL -> gameManager.changeState(new FinalMenuState(gui));
-            case WON -> gameManager.changeState(new LevelWonMenuState(gui));
+            case QUIT -> navigator.quit();
+            case PLAY -> navigator.startMap(MapNumber.MAP1);
+            case PAUSE  -> navigator.changeState(new PauseMenuState(gui, navigator));
+            case OPTIONS -> navigator.changeState(new OptionsMenuState(gui, navigator));
+            case PREGAME-> navigator.changeState(new PreGameMenuState(gui, navigator));
+            case GAMEOVER -> navigator.changeState(new GameOverMenuState(gui, navigator));
+            case FINAL -> navigator.changeState(new FinalMenuState(gui, navigator));
+            case WON -> navigator.changeState(new LevelWonMenuState(gui, navigator));
         }
         if (buttonManager.hasPlacementPosition()) {
             Position position = buttonManager.getAndClearPlacementPosition();

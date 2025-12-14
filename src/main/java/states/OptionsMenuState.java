@@ -17,12 +17,16 @@ public class OptionsMenuState extends StateWithButtons implements GameState {
     private final OptionsMenuViewer viewer;
     private int volume;
     private static final int STEP=1;
+    private Navigator navigator;
 
-    public OptionsMenuState(GUI gui) {
+    public OptionsMenuState(GUI gui, Navigator navigator) {
         super(gui);
+        this.navigator = navigator;
+
         try {
             this.viewer = new OptionsMenuViewer(Menus.OPTIONS, new Position(0, 0));
-        } catch (IOException e) {
+        }
+        catch (IOException e) {
             throw new RuntimeException("Error loading final menu image", e);
         }
 
@@ -49,19 +53,17 @@ public class OptionsMenuState extends StateWithButtons implements GameState {
 
     @Override
     public void keyPressed(GUI.ACTION action) {
-        GameManager gameManager = GameManager.get();
+        //GameManager gameManager = GameManager.get();
 
         //temporary implementation
         switch (action) {
-            case LEFTVOLUME -> setVolume(volume - STEP);
-            case RIGHTVOLUME -> setVolume(volume + STEP);
-
-            case QUIT -> gameManager.stop();
-            case PLAY -> gameManager.startMap(MapNumber.MAP1);
-            case PAUSE  -> gameManager.changeState(new PauseMenuState(gui));
-            case OPTIONS -> gameManager.changeState(new OptionsMenuState(gui));
-            case PREGAME-> gameManager.changeState(new PreGameMenuState(gui));
-            case GAMEOVER -> gameManager.changeState(new GameOverMenuState(gui));
+            case QUIT -> navigator.quit();
+            case PLAY -> navigator.startMap(MapNumber.MAP1);
+            case PAUSE  -> navigator.changeState(new PauseMenuState(gui, navigator));
+            case OPTIONS -> navigator.changeState(new OptionsMenuState(gui, navigator));
+            case PREGAME-> navigator.changeState(new PreGameMenuState(gui, navigator));
+            case GAMEOVER -> navigator.changeState(new GameOverMenuState(gui, navigator));
+            case WON -> navigator.changeState(new LevelWonMenuState(gui, navigator));
             default -> {
             }
         }

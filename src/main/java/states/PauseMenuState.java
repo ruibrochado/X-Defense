@@ -13,9 +13,11 @@ import java.io.IOException;
 
 public class PauseMenuState extends StateWithButtons implements GameState {
     private final PauseMenuViewer viewer;
+    private final Navigator navigator;
 
-    public PauseMenuState(GUI gui) {
+    public PauseMenuState(GUI gui, Navigator navigator) {
         super(gui);
+        this.navigator = navigator;
         try {
             this.viewer = new PauseMenuViewer(Menus.PAUSE, new Position(0, 0));
         } catch (IOException e) {
@@ -27,31 +29,31 @@ public class PauseMenuState extends StateWithButtons implements GameState {
     protected void setupButtons() {
         //resume game -> not working yet
         Button resumegameBtn = new Button(new Position(40, 17), "RESUME GAME", () -> {
-            GameManager.get().changeState(new OptionsMenuState(gui));
+            navigator.changeState(new OptionsMenuState(gui, navigator));
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(resumegameBtn);
 
         //restart level -> not working yet
         Button restartlevelBtn = new Button(new Position(40, 20), "RESTART LEVEL", () -> {
-            GameManager.get().changeState(new OptionsMenuState(gui));
+            navigator.changeState(new OptionsMenuState(gui, navigator));
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(restartlevelBtn);
 
         //options
         Button optionsBtn = new Button(new Position(40, 23), "OPTIONS", () -> {
-            GameManager.get().changeState(new OptionsMenuState(gui));
+            navigator.changeState(new OptionsMenuState(gui, navigator));
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(optionsBtn);
 
         //back to menu
         Button backtomenuBtn = new Button(new Position(40, 26), "BACK TO MENU", () -> {
-            GameManager.get().changeState(new MainMenuState(gui));
+            navigator.changeState(new MainMenuState(gui, navigator));
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(backtomenuBtn);
 
         //exit game
         Button exitgameBtn = new Button(new Position(40, 29), "EXIT GAME", () -> {
-            GameManager.get().stop();
+            navigator.quit();
         },Color.WHITE, Color.BLACK);
         buttonManager.addButton(exitgameBtn);
     }
@@ -66,17 +68,17 @@ public class PauseMenuState extends StateWithButtons implements GameState {
 
     @Override
     public void keyPressed(GUI.ACTION action) {
-        GameManager gameManager = GameManager.get();
+        //GameManager gameManager = GameManager.get();
 
         //temporary implementation
         switch (action) {
-            case QUIT -> gameManager.stop();
-            case PLAY -> gameManager.startMap(MapNumber.MAP1);
-            case PAUSE  -> gameManager.changeState(new PauseMenuState(gui));
-            case OPTIONS -> gameManager.changeState(new OptionsMenuState(gui));
-            case PREGAME-> gameManager.changeState(new PreGameMenuState(gui));
-            case GAMEOVER -> gameManager.changeState(new GameOverMenuState(gui));
-            case WON -> gameManager.changeState(new LevelWonMenuState(gui));
+            case QUIT -> navigator.quit();
+            case PLAY -> navigator.startMap(MapNumber.MAP1);
+            case PAUSE  -> navigator.changeState(new PauseMenuState(gui, navigator));
+            case OPTIONS -> navigator.changeState(new OptionsMenuState(gui, navigator));
+            case PREGAME-> navigator.changeState(new PreGameMenuState(gui, navigator));
+            case GAMEOVER -> navigator.changeState(new GameOverMenuState(gui, navigator));
+            case WON -> navigator.changeState(new LevelWonMenuState(gui, navigator));
             default -> {
             }
         }

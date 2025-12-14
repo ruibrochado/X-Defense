@@ -12,17 +12,19 @@ import java.io.IOException;
 public class PreGameMenuState extends StateWithButtons implements GameState {
     private final PreGameMenuViewer viewer;
     private GUI gui;
+    private Navigator navigator;
 
-    public PreGameMenuState(GUI gui) {
+    public PreGameMenuState(GUI gui, Navigator navigator) {
         super(gui);
         this.gui = gui;
+        this.navigator = navigator;
         this.viewer = new PreGameMenuViewer(gui);
     }
 
     @Override
     protected void setupButtons() {
         Button startBtn = new Button(new Position(40, 25), "CHOOSE MENU", () -> {
-            GameManager.get().changeState(new ChooseMapMenuState(gui));
+            navigator.changeState(new ChooseMapMenuState(gui, navigator));
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(startBtn);
     }
@@ -36,19 +38,19 @@ public class PreGameMenuState extends StateWithButtons implements GameState {
 
     @Override
     public void keyPressed(GUI.ACTION action) {
-        GameManager gameManager = GameManager.get();
+        //GameManager gameManager = GameManager.get();
 
         //temporary implementation
         switch (action) {
-            case QUIT -> gameManager.stop();
-            case PLAY -> gameManager.startMap(MapNumber.MAP1);
-            case PAUSE  -> gameManager.changeState(new PauseMenuState(gui));
-            case OPTIONS -> gameManager.changeState(new OptionsMenuState(gui));
-            case PREGAME-> gameManager.changeState(new PreGameMenuState(gui));
-            case GAMEOVER -> gameManager.changeState(new GameOverMenuState(gui));
+            case QUIT -> navigator.quit();
+            case PLAY -> navigator.startMap(MapNumber.MAP1);
+            case PAUSE  -> navigator.changeState(new PauseMenuState(gui, navigator));
+            case OPTIONS -> navigator.changeState(new OptionsMenuState(gui, navigator));
+            case PREGAME-> navigator.changeState(new PreGameMenuState(gui, navigator));
+            case GAMEOVER -> navigator.changeState(new GameOverMenuState(gui, navigator));
+            case WON -> navigator.changeState(new LevelWonMenuState(gui, navigator));
             default -> {
             }
         }
     }
-
 }
