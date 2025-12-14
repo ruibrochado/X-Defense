@@ -40,13 +40,13 @@ public class OptionsMenuState extends StateWithButtons implements GameState {
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(backBtn);
 
-        //volume down -> not working yet
+        //volume down
         Button volumedownBtn = new Button(new Position(35, 22), "-", () -> {
             setVolume(volume - 1);
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(volumedownBtn);
 
-        //volume up -> not working yet
+        //volume up
         Button volumeupBtn = new Button(new Position(54, 22), "+", () -> {
             setVolume(volume + 1);
         }, Color.WHITE, Color.BLACK);
