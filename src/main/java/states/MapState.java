@@ -21,11 +21,11 @@ public class MapState extends StateWithButtons {
     private List<Tower> towers = new ArrayList<>();
     private Navigator navigator;
 
-    public MapState(GUI gui, MapViewer mapviewer, Navigator navigator) {
+    public MapState(GUI gui, Navigator navigator, MapNumber mapNumber) throws IOException {
         super(gui);
-        this.mapviewer = mapviewer;
         this.navigator = navigator;
         this.towerViewer = new TowerViewer();
+        this.mapviewer = new MapViewer(mapNumber, new Position(0, 0));
     }
 
     @Override
