@@ -1,9 +1,8 @@
 package viewer.menu;
 
 import gui.GUI;
-import model.Menus;
+import viewer.MenuImages;
 import model.Position;
-import viewer.Color;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -12,10 +11,10 @@ import java.io.InputStream;
 
 public class PauseMenuViewer {
     private BufferedImage sprite;
-    private Menus currentMenu;
+    private MenuImages currentMenu;
     private final Position origin;
 
-    public PauseMenuViewer(Menus pauseMenu, Position origin) throws IOException {
+    public PauseMenuViewer(MenuImages pauseMenu, Position origin) throws IOException {
         this.origin = origin;
         setMenu(pauseMenu);
     }
@@ -28,12 +27,12 @@ public class PauseMenuViewer {
         return ImageIO.read(is);
     }
 
-    public void setMenu(Menus newMenu) throws IOException {
+    public void setMenu(MenuImages newMenu) throws IOException {
         this.currentMenu = newMenu;
         this.sprite = loadSprite(newMenu.getResourcePath());
     }
 
-    public Menus getCurrentMap() {
+    public MenuImages getCurrentMap() {
         return currentMenu;
     }
 

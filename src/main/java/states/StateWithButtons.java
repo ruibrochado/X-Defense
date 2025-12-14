@@ -9,7 +9,7 @@ import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
 import java.io.IOException;
 
-public abstract class StateWithButtons implements GameState, MouseClickListener{
+public abstract class StateWithButtons implements GameState, MouseClickListener {
     protected final GUI gui;
     protected final ButtonManager buttonManager;
 

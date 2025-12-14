@@ -1,7 +1,7 @@
 package viewer.menu;
 
 import gui.GUI;
-import model.Menus;
+import viewer.MenuImages;
 import model.Position;
 import viewer.Color;
 
@@ -12,10 +12,10 @@ import java.io.InputStream;
 
 public class OptionsMenuViewer {
     private BufferedImage sprite;
-    private Menus currentMenu;
+    private MenuImages currentMenu;
     private final Position origin;
 
-    public OptionsMenuViewer(Menus optionsMenu, Position origin) throws IOException {
+    public OptionsMenuViewer(MenuImages optionsMenu, Position origin) throws IOException {
         this.origin = origin;
         setMenu(optionsMenu);
     }
@@ -28,12 +28,12 @@ public class OptionsMenuViewer {
         return ImageIO.read(is);
     }
 
-    public void setMenu(Menus newMenu) throws IOException {
+    public void setMenu(MenuImages newMenu) throws IOException {
         this.currentMenu = newMenu;
         this.sprite = loadSprite(newMenu.getResourcePath());
     }
 
-    public Menus getCurrentMap() {
+    public MenuImages getCurrentMap() {
         return currentMenu;
     }
 
@@ -58,5 +58,19 @@ public class OptionsMenuViewer {
                 );
             }
         }
+    }
+
+    public void drawVolumeBar(GUI gui, int volume){
+        final int barSize = 20;
+        int filled = (volume * barSize) / 100;
+
+        String bar = "█".repeat(filled) + "-".repeat(barSize - filled);
+        String text = "[" + bar + "] " + volume + "%";
+
+        Position titlePos = new Position(43, 18);
+        Position barPos = new Position(35, 20);
+
+        gui.drawText(titlePos, "MUSIC", Color.WHITE, Color.BLACK);
+        gui.drawText(barPos, text, Color.WHITE, Color.BLACK);
     }
 }

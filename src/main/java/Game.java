@@ -1,6 +1,6 @@
 import gui.GUI;
-import model.AudioManager;
-import model.Music;
+import audio.AudioManager;
+import audio.MusicTrack;
 import model.Position;
 import states.*;
 import model.map.MapNumber;
@@ -18,7 +18,7 @@ public class Game {
         //this.mapviewer = new MapViewer(MapNumber.MAP1, new Position(0, 0));
 
         GameManager.get().init(gui);
-        AudioManager.PlayMusic(Music.MUSIC1);
+        AudioManager.PlayMusic(MusicTrack.MUSIC1);
     }
 
     public void run() throws IOException {

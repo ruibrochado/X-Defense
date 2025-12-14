@@ -1,6 +1,6 @@
-package model;
+package viewer;
 
-public enum Menus {
+public enum MenuImages {
     FINAL("menu/finalmenu.png"),
     GAMEOVER("menu/gameover.png"),
     WON("menu/victory.png"),
@@ -9,7 +9,7 @@ public enum Menus {
 
     private final String resourcePath;
 
-    Menus(String resourcePath) {
+    MenuImages(String resourcePath) {
         this.resourcePath = resourcePath;
     }
 
