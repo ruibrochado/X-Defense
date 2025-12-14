@@ -1,22 +1,27 @@
 package states;
 
 import gui.GUI;
-import model.Music;
-import model.AudioManager;
-import model.Position;
 import model.map.MapNumber;
-import viewer.game.MapViewer;
 
 import java.io.IOException;
 
 public class GameManager implements Navigator {
     private static GameManager gameManager;
     private GUI gui;
-    private boolean running = false;
     private GameState gameState;
+    private boolean quitRequest = false;
 
-    //cus dp singleton -> otherwise any class can do new GameManager()
+    //cus singleton dp -> otherwise any class can do new GameManager()
     private GameManager(){}
+
+    public void init(GUI gui) {
+        this.gui = gui;
+        changeState(new MainMenuState(gui, this));
+    }
+
+    public GameState getState() {
+        return gameState;
+    }
 
     public static GameManager get() {
         if (gameManager == null) {
@@ -25,47 +30,26 @@ public class GameManager implements Navigator {
         return gameManager;
     }
 
-    public void init(GUI gui) {
-        this.gui = gui;
-        this.running = true;
-        AudioManager.PlayMusic(Music.MUSIC1);
-        changeState(new MainMenuState(gui, this));
-    }
-
-    public boolean isRunning() {
-        return running;
+    //boolean function to quit game is necessary -> implemented due to singleton dp
+    public boolean quitRequest() {
+        return quitRequest;
     }
 
     @Override
     public void quit() {
-        stop();
+        quitRequest = true;
     }
 
-    public void stop() {
-        this.running = false;
-    }
-
-    public GUI getGui() {
-        return gui;
-    }
-
-    public GameState getState() {
-        return gameState;
-    }
-
+    //im not sure about this function -> revise!!!
+    @Override
     public void changeState(GameState gameState) {
         this.gameState = gameState;
     }
 
-    //warning
-    private GameState buildMap(MapNumber mapNumber) throws IOException {
-        MapViewer mapViewer = new MapViewer(mapNumber, new Position(0, 0));
-        return new MapState(gui, mapViewer, this);
-    }
-
+    @Override
     public void startMap(MapNumber mapNumber) {
         try {
-            changeState(buildMap(mapNumber));
+            changeState(new MapState(gui, this, mapNumber));
         } catch (IOException e) {
             e.printStackTrace();
         }
