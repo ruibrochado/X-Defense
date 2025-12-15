@@ -3,7 +3,7 @@ import viewer.Color;
 
 public class Enemy extends Element {
     private final EnemyType type;
-    private int health;
+    private int health; //current health
 
     public Enemy(Position position, EnemyType type) {
         super(position);
@@ -17,8 +17,8 @@ public class Enemy extends Element {
         this.health = type.getMaxHealth();
     }
 
-    public Color getColor() {
-        return type.getColor();
+    public EnemyType getType() {
+        return type;
     }
 
 }
