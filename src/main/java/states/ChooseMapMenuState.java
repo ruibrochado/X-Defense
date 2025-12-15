@@ -9,15 +9,11 @@ import viewer.menu.ChooseMapMenuViewer;
 
 import java.io.IOException;
 
-public class ChooseMapMenuState extends StateWithButtons implements GameState {
+public class ChooseMapMenuState extends StateWithButtons {
     private final ChooseMapMenuViewer viewer;
-    //private GUI gui;
-    //private Navigator navigator;
 
     public ChooseMapMenuState(GUI gui, Navigator navigator) {
         super(gui, navigator);
-        //this.gui = gui;
-        //this.navigator = navigator;
         this.viewer = new ChooseMapMenuViewer(gui);
 
         //when everything is created/done, initialize buttons
@@ -42,18 +38,13 @@ public class ChooseMapMenuState extends StateWithButtons implements GameState {
         buttonManager.addButton(map3Btn);
     }
 
-
     @Override
-    public void menu() throws IOException {
-        gui.clear();
+    protected void drawBackground() throws IOException {
         viewer.draw();
-        drawButtons();
-        gui.refresh();
     }
 
     @Override
     public void keyPressed(GUI.ACTION action) {
-        //GameManager gameManager = GameManager.get();
 
         //temporary implementation
         switch (action) {

@@ -29,11 +29,20 @@ public abstract class StateWithButtons implements GameState, MouseClickListener 
 
     protected abstract void setupButtons();
 
+    protected abstract void drawBackground() throws IOException;
+
     @Override
     public void onMouseClick(Position position) {
         buttonManager.handleMouseClick(position);
     }
 
+    @Override
+    public final void menu() throws IOException {
+        gui.clear();
+        drawBackground();
+        drawButtons();
+        gui.refresh();
+    }
     protected void drawButtons() throws IOException {
         buttonManager.drawButtons(gui);
     }

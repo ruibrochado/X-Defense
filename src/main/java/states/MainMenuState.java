@@ -9,15 +9,11 @@ import viewer.menu.MainMenuViewer;
 
 import java.io.IOException;
 
-public class MainMenuState extends StateWithButtons implements GameState {
+public class MainMenuState extends StateWithButtons {
     private final MainMenuViewer viewer;
-    //private GUI gui;
-    //private final Navigator navigator;
 
     public MainMenuState(GUI gui, Navigator navigator) {
         super(gui, navigator);
-        //this.gui = gui;
-        //this.navigator = navigator;
         this.viewer = new MainMenuViewer(gui);
 
         //when everything is created/done, initialize buttons
@@ -43,16 +39,12 @@ public class MainMenuState extends StateWithButtons implements GameState {
     }
 
     @Override
-    public void menu() throws IOException {
-        gui.clear();
+    protected void drawBackground() throws IOException {
         viewer.draw();
-        buttonManager.drawButtons(gui);
-        gui.refresh();
     }
 
     @Override
     public void keyPressed(GUI.ACTION action) {
-        //GameManager gameManager = GameManager.get();
 
         //temporary implementation
         switch (action) {

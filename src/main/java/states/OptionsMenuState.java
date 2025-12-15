@@ -11,14 +11,12 @@ import viewer.menu.OptionsMenuViewer;
 
 import java.io.IOException;
 
-public class OptionsMenuState extends StateWithButtons implements GameState {
+public class OptionsMenuState extends StateWithButtons {
     private final OptionsMenuViewer viewer;
     private int volume;
-    //private Navigator navigator;
 
     public OptionsMenuState(GUI gui, Navigator navigator) {
         super(gui, navigator);
-        //this.navigator = navigator;
 
         try {
             this.viewer = new OptionsMenuViewer(MenuImages.OPTIONS, new Position(0, 0));
@@ -28,6 +26,7 @@ public class OptionsMenuState extends StateWithButtons implements GameState {
         }
 
         this.volume = AudioManager.getVolume();
+
         //when everything is created/done, initialize buttons
         initButtons();
     }
@@ -54,20 +53,13 @@ public class OptionsMenuState extends StateWithButtons implements GameState {
     }
 
     @Override
-    public void menu() throws IOException {
-        gui.clear();
+    protected void drawBackground() throws IOException {
         viewer.draw(gui);
-        viewer.drawVolumeBar(gui, volume);
-        drawButtons();
-        gui.refresh();
     }
 
     @Override
     public void keyPressed(GUI.ACTION action) {
-        //temporary implementation
         switch (action) {
-            //case LEFTVOLUME -> setVolume(volume - 1);
-            //case RIGHTVOLUME -> setVolume(volume + 1);
 
             case QUIT -> navigator.quit();
             case PLAY -> navigator.startMap(MapNumber.MAP1);

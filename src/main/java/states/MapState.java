@@ -19,11 +19,9 @@ public class MapState extends StateWithButtons {
     private final MapViewer mapviewer;
     private final TowerViewer towerViewer;
     private List<Tower> towers = new ArrayList<>();
-    //private Navigator navigator;
 
     public MapState(GUI gui, Navigator navigator, MapNumber mapNumber) throws IOException {
         super(gui, navigator);
-        //this.navigator = navigator;
         this.towerViewer = new TowerViewer();
         this.mapviewer = new MapViewer(mapNumber, new Position(0, 0));
 
@@ -31,10 +29,8 @@ public class MapState extends StateWithButtons {
         initButtons();
     }
 
-
     @Override
-    public void menu() throws IOException {
-        gui.clear();
+    protected void drawBackground() throws IOException {
         mapviewer.draw(gui);
         for (Tower tower : towers) {
             towerViewer.draw(gui, tower);
@@ -50,8 +46,6 @@ public class MapState extends StateWithButtons {
         gui.drawText(new Position(75, 13), "k PreGame menu", Color.RED, Color.BLACK);
 
         drawButtons();
-
-        gui.refresh();
     }
 
     private void handleMouseClick(Position position){
@@ -60,8 +54,6 @@ public class MapState extends StateWithButtons {
 
     @Override
     public void keyPressed(GUI.ACTION action) {
-        //GameManager gameManager = GameManager.get();
-
         switch (action) {
             case MAP1 -> setMapSafe(MapNumber.MAP1);
             case MAP2 -> setMapSafe(MapNumber.MAP2);

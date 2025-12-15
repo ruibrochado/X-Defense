@@ -10,13 +10,12 @@ import viewer.menu.PauseMenuViewer;
 
 import java.io.IOException;
 
-public class PauseMenuState extends StateWithButtons implements GameState {
+public class PauseMenuState extends StateWithButtons {
     private final PauseMenuViewer viewer;
-    //private final Navigator navigator;
 
     public PauseMenuState(GUI gui, Navigator navigator) {
         super(gui, navigator);
-        //this.navigator = navigator;
+
         try {
             this.viewer = new PauseMenuViewer(MenuImages.PAUSE, new Position(0, 0));
         } catch (IOException e) {
@@ -61,16 +60,12 @@ public class PauseMenuState extends StateWithButtons implements GameState {
     }
 
     @Override
-    public void menu() throws IOException {
-        gui.clear();
+    protected void drawBackground() throws IOException {
         viewer.draw(gui);
-        drawButtons();
-        gui.refresh();
     }
 
     @Override
     public void keyPressed(GUI.ACTION action) {
-        //GameManager gameManager = GameManager.get();
 
         //temporary implementation
         switch (action) {

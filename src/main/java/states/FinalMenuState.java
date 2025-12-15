@@ -10,14 +10,11 @@ import viewer.menu.FinalMenuViewer;
 
 import java.io.IOException;
 
-public class FinalMenuState extends StateWithButtons implements GameState {
+public class FinalMenuState extends StateWithButtons {
     private final FinalMenuViewer finalmenuviewer;
-    //private GUI gui;
-    private Navigator navigator;
 
     public FinalMenuState(GUI gui, Navigator navigator) {
         super(gui, navigator);
-        //this.navigator = navigator;
 
         try {
             this.finalmenuviewer = new FinalMenuViewer(MenuImages.FINAL, new Position(0, 0));
@@ -44,16 +41,12 @@ public class FinalMenuState extends StateWithButtons implements GameState {
     }
 
     @Override
-    public void menu() throws IOException {
-        gui.clear();
+    protected void drawBackground() throws IOException {
         finalmenuviewer.draw(gui);
-        drawButtons();
-        gui.refresh();
     }
 
     @Override
     public void keyPressed(GUI.ACTION action) {
-        //GameManager gameManager = GameManager.get();
 
         //temporary implementation
         switch (action) {
