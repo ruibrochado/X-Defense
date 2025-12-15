@@ -50,7 +50,7 @@ public class ChooseMapMenuState extends StateWithButtons {
         switch (action) {
             case QUIT -> navigator.quit();
             case PLAY -> navigator.startMap(MapNumber.MAP1);
-            case PAUSE  -> navigator.changeState(new PauseMenuState(gui, navigator));
+            case PAUSE  ->  navigator.pushState(new PauseMenuState(gui, navigator));
             case OPTIONS -> navigator.changeState(new OptionsMenuState(gui, navigator));
             case PREGAME-> navigator.changeState(new PreGameMenuState(gui, navigator));
             case GAMEOVER -> navigator.changeState(new GameOverMenuState(gui, navigator));

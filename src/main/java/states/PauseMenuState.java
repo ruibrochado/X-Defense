@@ -28,9 +28,9 @@ public class PauseMenuState extends StateWithButtons {
 
     @Override
     protected void setupButtons() {
-        //resume game -> not working yet
-        Button resumegameBtn = new Button(new Position(40, 17), "RESUME GAME", () -> {
-            navigator.changeState(new OptionsMenuState(gui, navigator));
+        //resume game
+        Button resumegameBtn = new Button(new Position(40, 17), "RESUME LEVEL", () -> {
+            navigator.popState();
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(resumegameBtn);
 
@@ -42,12 +42,13 @@ public class PauseMenuState extends StateWithButtons {
 
         //options
         Button optionsBtn = new Button(new Position(40, 23), "OPTIONS", () -> {
-            navigator.changeState(new OptionsMenuState(gui, navigator));
+            navigator.pushState(new OptionsMenuState(gui, navigator));
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(optionsBtn);
 
         //back to menu
-        Button backtomenuBtn = new Button(new Position(40, 26), "BACK TO MENU", () -> {
+        Button backtomenuBtn = new Button(new Position(40, 26), "MAIN MENU", () -> {
+            navigator.clearHistory();
             navigator.changeState(new MainMenuState(gui, navigator));
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(backtomenuBtn);
@@ -71,8 +72,8 @@ public class PauseMenuState extends StateWithButtons {
         switch (action) {
             case QUIT -> navigator.quit();
             case PLAY -> navigator.startMap(MapNumber.MAP1);
-            case PAUSE  -> navigator.changeState(new PauseMenuState(gui, navigator));
-            case OPTIONS -> navigator.changeState(new OptionsMenuState(gui, navigator));
+            case PAUSE  -> navigator.popState();
+            case OPTIONS -> navigator.pushState(new OptionsMenuState(gui, navigator));
             case PREGAME-> navigator.changeState(new PreGameMenuState(gui, navigator));
             case GAMEOVER -> navigator.changeState(new GameOverMenuState(gui, navigator));
             case WON -> navigator.changeState(new LevelWonMenuState(gui, navigator));

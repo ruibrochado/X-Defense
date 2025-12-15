@@ -7,6 +7,7 @@ import model.Position;
 import model.Tower;
 import model.map.MapNumber;
 import viewer.Color;
+import viewer.game.HudViewer;
 import viewer.game.MapViewer;
 import viewer.game.SpriteViewer;
 import viewer.game.TowerViewer;
@@ -20,14 +21,18 @@ public class MapState extends StateWithButtons {
     private final MapViewer mapViewer;
     private final TowerViewer towerViewer;
     private List<Tower> towers = new ArrayList<>();
-    private final SpriteViewer coinViewer;
-    private int coins=500;
+    private final HudViewer hudViewer;
+
+    private int coins = 500;
+    private int wave = 1;
+    private int baseHp = 100;
+
 
     public MapState(GUI gui, Navigator navigator, MapNumber mapNumber) throws IOException {
         super(gui, navigator);
         this.towerViewer = new TowerViewer();
         this.mapViewer = new MapViewer(mapNumber, new Position(0, 0));
-        this.coinViewer = new SpriteViewer("coin/coin.png", new Position(75,30));
+        this.hudViewer = new HudViewer();
 
         //when everything is created/done, initialize buttons
         initButtons();
@@ -41,16 +46,7 @@ public class MapState extends StateWithButtons {
         }
 
         //desenhar UI
-        coinViewer.draw(gui);
-        gui.drawText(new Position(77, 30), "" + coins, Color.WHITE, Color.BLACK);
-        gui.drawText(new Position(75, 1), "Q quit", Color.RED, Color.BLACK);
-        gui.drawText(new Position(75, 3), "1,2,3 change map", Color.RED, Color.BLACK);
-        gui.drawText(new Position(75, 5), "P play menu", Color.RED, Color.BLACK);
-        gui.drawText(new Position(75, 7), "O options menu", Color.RED, Color.BLACK);
-        gui.drawText(new Position(75, 9), "ESC pause game", Color.RED, Color.BLACK);
-        gui.drawText(new Position(75, 11), "L GameOver menu", Color.RED, Color.BLACK);
-        gui.drawText(new Position(75, 13), "k PreGame menu", Color.RED, Color.BLACK);
-
+        hudViewer.draw(gui, wave, baseHp, coins);
         drawButtons();
     }
 
@@ -68,7 +64,7 @@ public class MapState extends StateWithButtons {
             //temporary implementation
             case QUIT -> navigator.quit();
             case PLAY -> navigator.startMap(MapNumber.MAP1);
-            case PAUSE  -> navigator.changeState(new PauseMenuState(gui, navigator));
+            case PAUSE  ->  navigator.pushState(new PauseMenuState(gui, navigator));
             case OPTIONS -> navigator.changeState(new OptionsMenuState(gui, navigator));
             case PREGAME-> navigator.changeState(new PreGameMenuState(gui, navigator));
             case GAMEOVER -> navigator.changeState(new GameOverMenuState(gui, navigator));
