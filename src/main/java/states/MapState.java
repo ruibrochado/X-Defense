@@ -27,7 +27,7 @@ public class MapState extends StateWithButtons {
         super(gui, navigator);
         this.towerViewer = new TowerViewer();
         this.mapViewer = new MapViewer(mapNumber, new Position(0, 0));
-        this.coinViewer = new SpriteViewer("coin/coin.png", new Position(75,33));
+        this.coinViewer = new SpriteViewer("coin/coin.png", new Position(75,30));
 
         //when everything is created/done, initialize buttons
         initButtons();
@@ -42,7 +42,7 @@ public class MapState extends StateWithButtons {
 
         //desenhar UI
         coinViewer.draw(gui);
-        gui.drawText(new Position(77, 33), "" + coins, Color.WHITE, Color.BLACK);
+        gui.drawText(new Position(77, 30), "" + coins, Color.WHITE, Color.BLACK);
         gui.drawText(new Position(75, 1), "Q quit", Color.RED, Color.BLACK);
         gui.drawText(new Position(75, 3), "1,2,3 change map", Color.RED, Color.BLACK);
         gui.drawText(new Position(75, 5), "P play menu", Color.RED, Color.BLACK);
@@ -106,9 +106,15 @@ public class MapState extends StateWithButtons {
 
     @Override
     protected void setupButtons() {
-        Button towerBtn = new Button(new Position(79, 15), "TOWER", () -> {
+        Button towerBtn = new Button(new Position(78, 15), "TOWER", () -> {
             System.out.println("Modo de colocação: Tower");
         }, Color.BLACK,Color.WHITE);
         buttonManager.addButton(towerBtn);
+
+        //button to start enemy wave
+        Button startBtn = new Button(new Position(78, 33), "START", () -> {
+            //to be implemented
+        }, Color.BLACK,Color.WHITE);
+        buttonManager.addButton(startBtn);
     }
 }
