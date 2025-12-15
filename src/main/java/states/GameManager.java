@@ -1,15 +1,19 @@
 package states;
 
 import gui.GUI;
+import gui.MouseClickListener;
 import model.map.MapNumber;
 
 import java.io.IOException;
+import java.util.ArrayDeque;
+import java.util.Deque;
 
 public class GameManager implements Navigator {
     private static GameManager gameManager;
     private GUI gui;
     private GameState gameState;
     private boolean quitRequest = false;
+    private final Deque<GameState> stack = new ArrayDeque<>();
 
     //cus singleton dp -> otherwise any class can do new GameManager()
     private GameManager(){}
@@ -53,5 +57,33 @@ public class GameManager implements Navigator {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    private void activate(GameState state) {
+        this.gameState = state;
+
+        if (state instanceof MouseClickListener listener) {
+            gui.setMouseClickListener(listener);
+        } else {
+            gui.setMouseClickListener(null);
+        }
+    }
+
+    @Override
+    public void pushState(GameState state) {
+        if (gameState != null) stack.push(gameState);
+        activate(state);
+    }
+
+    @Override
+    public void popState() {
+        if (!stack.isEmpty()) {
+            activate(stack.pop());
+        }
+    }
+
+    @Override
+    public void clearHistory() {
+        stack.clear();
     }
 }

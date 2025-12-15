@@ -33,9 +33,9 @@ public class OptionsMenuState extends StateWithButtons {
 
     @Override
     protected void setupButtons() {
-        //back -> not working yet
+        //back
         Button backBtn = new Button(new Position(43, 29), "BACK", () -> {
-            navigator.quit();
+            navigator.popState();
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(backBtn);
 
@@ -64,7 +64,6 @@ public class OptionsMenuState extends StateWithButtons {
 
             case QUIT -> navigator.quit();
             case PLAY -> navigator.startMap(MapNumber.MAP1);
-            case PAUSE  -> navigator.changeState(new PauseMenuState(gui, navigator));
             case OPTIONS -> navigator.changeState(new OptionsMenuState(gui, navigator));
             case PREGAME-> navigator.changeState(new PreGameMenuState(gui, navigator));
             case GAMEOVER -> navigator.changeState(new GameOverMenuState(gui, navigator));

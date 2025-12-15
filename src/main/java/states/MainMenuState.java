@@ -28,7 +28,7 @@ public class MainMenuState extends StateWithButtons {
         buttonManager.addButton(playBtn);
 
         Button optionsBtn = new Button(new Position(40, 24), "OPTIONS", () -> {
-            navigator.changeState(new OptionsMenuState(gui, navigator));
+            navigator.pushState(new OptionsMenuState(gui, navigator));
         },Color.WHITE, Color.BLACK);
         buttonManager.addButton(optionsBtn);
 
@@ -50,8 +50,7 @@ public class MainMenuState extends StateWithButtons {
         switch (action) {
             case QUIT -> navigator.quit();
             case PLAY -> navigator.startMap(MapNumber.MAP1);
-            case PAUSE  -> navigator.changeState(new PauseMenuState(gui, navigator));
-            case OPTIONS -> navigator.changeState(new OptionsMenuState(gui, navigator));
+            case OPTIONS -> navigator.pushState(new OptionsMenuState(gui, navigator));
             case PREGAME-> navigator.changeState(new PreGameMenuState(gui, navigator));
             case GAMEOVER -> navigator.changeState(new GameOverMenuState(gui, navigator));
             case WON -> navigator.changeState(new LevelWonMenuState(gui, navigator));
