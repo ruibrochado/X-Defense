@@ -8,6 +8,7 @@ import model.Tower;
 import model.map.MapNumber;
 import viewer.Color;
 import viewer.game.MapViewer;
+import viewer.game.SpriteViewer;
 import viewer.game.TowerViewer;
 import viewer.menu.FinalMenuViewer;
 
@@ -16,14 +17,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MapState extends StateWithButtons {
-    private final MapViewer mapviewer;
+    private final MapViewer mapViewer;
     private final TowerViewer towerViewer;
     private List<Tower> towers = new ArrayList<>();
+    private final SpriteViewer coinViewer;
+    private int coins=500;
 
     public MapState(GUI gui, Navigator navigator, MapNumber mapNumber) throws IOException {
         super(gui, navigator);
         this.towerViewer = new TowerViewer();
-        this.mapviewer = new MapViewer(mapNumber, new Position(0, 0));
+        this.mapViewer = new MapViewer(mapNumber, new Position(0, 0));
+        this.coinViewer = new SpriteViewer("coin/coin.png", new Position(75,33));
 
         //when everything is created/done, initialize buttons
         initButtons();
@@ -31,12 +35,14 @@ public class MapState extends StateWithButtons {
 
     @Override
     protected void drawBackground() throws IOException {
-        mapviewer.draw(gui);
+        mapViewer.draw(gui);
         for (Tower tower : towers) {
             towerViewer.draw(gui, tower);
         }
 
         //desenhar UI
+        coinViewer.draw(gui);
+        gui.drawText(new Position(77, 33), "" + coins, Color.WHITE, Color.BLACK);
         gui.drawText(new Position(75, 1), "Q quit", Color.RED, Color.BLACK);
         gui.drawText(new Position(75, 3), "1,2,3 change map", Color.RED, Color.BLACK);
         gui.drawText(new Position(75, 5), "P play menu", Color.RED, Color.BLACK);
@@ -93,7 +99,7 @@ public class MapState extends StateWithButtons {
 
     private void setMapSafe(MapNumber n) {
         try {
-            mapviewer.setMap(n);
+            mapViewer.setMap(n);
         } catch (IOException e) {
         }
     }
