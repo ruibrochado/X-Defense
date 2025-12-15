@@ -24,10 +24,16 @@ public class Game {
     public void run() throws IOException {
         GameManager gamemanager = GameManager.get();
 
+        int fps = 60;
+        int frameTime = 1000 / fps;
+
         while (running) {
+            long startTime = System.currentTimeMillis();
             GameState state = gamemanager.getState();
+            if (state == null) break;
 
             state.menu();
+
             GUI.ACTION action = gui.getNextAction();
             state.keyPressed(action);
 
@@ -35,7 +41,13 @@ public class Game {
                 running = false;
             }
 
-            gui.refresh();
+            long elapsedTime = System.currentTimeMillis() - startTime;
+            long sleepTime = frameTime - elapsedTime;
+
+            try {
+                if (sleepTime > 0) Thread.sleep(sleepTime);
+            } catch (InterruptedException ignored) {
+            }
         }
         gui.close();
     }
