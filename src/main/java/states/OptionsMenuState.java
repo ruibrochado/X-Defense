@@ -55,6 +55,7 @@ public class OptionsMenuState extends StateWithButtons {
     @Override
     protected void drawBackground() throws IOException {
         viewer.draw(gui);
+        viewer.drawVolumeBar(gui, volume);
     }
 
     @Override
