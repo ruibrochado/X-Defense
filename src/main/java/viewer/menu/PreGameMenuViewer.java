@@ -14,7 +14,7 @@ public class PreGameMenuViewer {
     }
 
     public void draw() throws IOException {
-        gui.clear();
+        //gui.clear();
         //main goal
         gui.drawText(new Position(10,5), "MAIN GOAL", Color.WHITE, Color.BLACK);
         gui.drawText(new Position(10,7), "Stop all enemy waves from reaching the end of the path by strategically", Color.WHITE, Color.BLACK);
@@ -25,6 +25,6 @@ public class PreGameMenuViewer {
         gui.drawText(new Position(10,14), "Use the mouse to place and upgrade towers", Color.WHITE, Color.BLACK);
         gui.drawText(new Position(10,15), "ESC - Pause Game", Color.WHITE, Color.BLACK);
         gui.drawText(new Position(10,16), "O - Options Menu (change volume)", Color.WHITE, Color.BLACK);
-        gui.refresh();
+        //gui.refresh();
     }
 }

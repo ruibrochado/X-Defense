@@ -12,12 +12,19 @@ import java.io.IOException;
 public abstract class StateWithButtons implements GameState, MouseClickListener {
     protected final GUI gui;
     protected final ButtonManager buttonManager;
+    protected final Navigator navigator;
 
-    public StateWithButtons(GUI gui) {
+    protected StateWithButtons(GUI gui, Navigator navigator) {
         this.gui = gui;
         this.buttonManager = new ButtonManager();
-        setupButtons();
+        this.navigator = navigator;
+        //setupButtons();
         gui.setMouseClickListener(this);
+    }
+
+    protected final void initButtons() {
+        //buttonManager.clear();
+        setupButtons();
     }
 
     protected abstract void setupButtons();

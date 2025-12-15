@@ -19,14 +19,18 @@ public class MapState extends StateWithButtons {
     private final MapViewer mapviewer;
     private final TowerViewer towerViewer;
     private List<Tower> towers = new ArrayList<>();
-    private Navigator navigator;
+    //private Navigator navigator;
 
     public MapState(GUI gui, Navigator navigator, MapNumber mapNumber) throws IOException {
-        super(gui);
-        this.navigator = navigator;
+        super(gui, navigator);
+        //this.navigator = navigator;
         this.towerViewer = new TowerViewer();
         this.mapviewer = new MapViewer(mapNumber, new Position(0, 0));
+
+        //when everything is created/done, initialize buttons
+        initButtons();
     }
+
 
     @Override
     public void menu() throws IOException {
@@ -35,6 +39,7 @@ public class MapState extends StateWithButtons {
         for (Tower tower : towers) {
             towerViewer.draw(gui, tower);
         }
+
         //desenhar UI
         gui.drawText(new Position(75, 1), "Q quit", Color.RED, Color.BLACK);
         gui.drawText(new Position(75, 3), "1,2,3 change map", Color.RED, Color.BLACK);

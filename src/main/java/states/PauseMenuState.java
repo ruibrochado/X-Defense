@@ -12,16 +12,19 @@ import java.io.IOException;
 
 public class PauseMenuState extends StateWithButtons implements GameState {
     private final PauseMenuViewer viewer;
-    private final Navigator navigator;
+    //private final Navigator navigator;
 
     public PauseMenuState(GUI gui, Navigator navigator) {
-        super(gui);
-        this.navigator = navigator;
+        super(gui, navigator);
+        //this.navigator = navigator;
         try {
             this.viewer = new PauseMenuViewer(MenuImages.PAUSE, new Position(0, 0));
         } catch (IOException e) {
             throw new RuntimeException("Error loading final menu image", e);
         }
+
+        //when everything is created/done, initialize buttons
+        initButtons();
     }
 
     @Override

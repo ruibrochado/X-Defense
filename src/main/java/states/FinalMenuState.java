@@ -16,8 +16,8 @@ public class FinalMenuState extends StateWithButtons implements GameState {
     private Navigator navigator;
 
     public FinalMenuState(GUI gui, Navigator navigator) {
-        super(gui);
-        this.navigator = navigator;
+        super(gui, navigator);
+        //this.navigator = navigator;
 
         try {
             this.finalmenuviewer = new FinalMenuViewer(MenuImages.FINAL, new Position(0, 0));
@@ -25,6 +25,9 @@ public class FinalMenuState extends StateWithButtons implements GameState {
         catch (IOException e) {
             throw new RuntimeException("Error loading final menu image", e);
         }
+
+        //when everything is created/done, initialize buttons
+        initButtons();
     }
 
     @Override

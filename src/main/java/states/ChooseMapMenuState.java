@@ -11,14 +11,17 @@ import java.io.IOException;
 
 public class ChooseMapMenuState extends StateWithButtons implements GameState {
     private final ChooseMapMenuViewer viewer;
-    private GUI gui;
-    private Navigator navigator;
+    //private GUI gui;
+    //private Navigator navigator;
 
     public ChooseMapMenuState(GUI gui, Navigator navigator) {
-        super(gui);
-        this.gui = gui;
-        this.navigator = navigator;
+        super(gui, navigator);
+        //this.gui = gui;
+        //this.navigator = navigator;
         this.viewer = new ChooseMapMenuViewer(gui);
+
+        //when everything is created/done, initialize buttons
+        initButtons();
     }
 
     @Override
@@ -42,8 +45,9 @@ public class ChooseMapMenuState extends StateWithButtons implements GameState {
 
     @Override
     public void menu() throws IOException {
+        gui.clear();
         viewer.draw();
-        buttonManager.drawButtons(gui);
+        drawButtons();
         gui.refresh();
     }
 

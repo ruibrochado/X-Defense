@@ -7,7 +7,7 @@ import javax.sound.sampled.FloatControl;
 
 public class AudioManager {
     private static Clip clip;
-    private static int volume = 77;
+    private static int volume = 75;
 
     public static void main(String[] args){
         PlayMusic(MusicTrack.MUSIC1);

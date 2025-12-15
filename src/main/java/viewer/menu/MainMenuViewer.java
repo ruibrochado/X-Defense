@@ -42,7 +42,7 @@ public class MainMenuViewer {
     }
 
     public void draw() throws IOException {
-        gui.clear();
+        //gui.clear();
 
         if (sprite == null) return;
 

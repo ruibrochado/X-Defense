@@ -13,11 +13,11 @@ import java.io.IOException;
 public class GameOverMenuState extends StateWithButtons implements GameState {
     private final GameOverMenuViewer viewer;
     //private GUI gui;
-    private Navigator navigator;
+    //private Navigator navigator;
 
     public GameOverMenuState(GUI gui, Navigator navigator) {
-        super(gui);
-        this.navigator = navigator;
+        super(gui, navigator);
+        //this.navigator = navigator;
 
         try {
             this.viewer = new GameOverMenuViewer(MenuImages.GAMEOVER, new Position(0, 0));
@@ -25,6 +25,9 @@ public class GameOverMenuState extends StateWithButtons implements GameState {
         catch (IOException e) {
             throw new RuntimeException("Error loading final menu image", e);
         }
+
+        //when everything is created/done, initialize buttons
+        initButtons();
     }
 
     @Override

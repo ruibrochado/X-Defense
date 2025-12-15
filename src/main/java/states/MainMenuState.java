@@ -11,14 +11,17 @@ import java.io.IOException;
 
 public class MainMenuState extends StateWithButtons implements GameState {
     private final MainMenuViewer viewer;
-    private GUI gui;
-    private final Navigator navigator;
+    //private GUI gui;
+    //private final Navigator navigator;
 
     public MainMenuState(GUI gui, Navigator navigator) {
-        super(gui);
-        this.gui = gui;
-        this.navigator = navigator;
+        super(gui, navigator);
+        //this.gui = gui;
+        //this.navigator = navigator;
         this.viewer = new MainMenuViewer(gui);
+
+        //when everything is created/done, initialize buttons
+        initButtons();
     }
 
     @Override
@@ -41,6 +44,7 @@ public class MainMenuState extends StateWithButtons implements GameState {
 
     @Override
     public void menu() throws IOException {
+        gui.clear();
         viewer.draw();
         buttonManager.drawButtons(gui);
         gui.refresh();
