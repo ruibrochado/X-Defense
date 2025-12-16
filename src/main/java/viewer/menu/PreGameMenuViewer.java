@@ -21,10 +21,10 @@ public class PreGameMenuViewer {
         gui.drawText(new Position(10,8), "placing and upgrading towers. Manage your coins wisely to prepare for", Color.WHITE, Color.BLACK);
         gui.drawText(new Position(10,9), "incoming enemy waves", Color.WHITE, Color.BLACK);
         //essential keys
-        gui.drawText(new Position(10,12), "ESSENTIAL KEYS", Color.WHITE, Color.BLACK);
-        gui.drawText(new Position(10,14), "Use the mouse to place and upgrade towers", Color.WHITE, Color.BLACK);
-        gui.drawText(new Position(10,15), "ESC - Pause Game", Color.WHITE, Color.BLACK);
-        gui.drawText(new Position(10,16), "O - Options Menu (change volume)", Color.WHITE, Color.BLACK);
+        gui.drawText(new Position(10,12), "CONTROLS", Color.WHITE, Color.BLACK);
+        gui.drawText(new Position(10,14), "Mouse - Hover to preview a tower’s range. Click to place", Color.WHITE, Color.BLACK);
+        gui.drawText(new Position(10,15), "ESC - Pause the game", Color.WHITE, Color.BLACK);
+        gui.drawText(new Position(10,16), "Pause Menu - Open Options to adjust the volume", Color.WHITE, Color.BLACK);
         //gui.refresh();
     }
 }
