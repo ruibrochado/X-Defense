@@ -117,10 +117,10 @@ public class MapState extends StateWithButtons {
             case MAP3 -> setMapSafe(MapNumber.MAP3);
 
             //temporary implementation
-            case QUIT -> navigator.quit();
+            //case QUIT -> navigator.quit();
             case PLAY -> navigator.startMap(MapNumber.MAP1);
             case PAUSE  ->  navigator.pushState(new PauseMenuState(gui, navigator));
-            case OPTIONS -> navigator.changeState(new OptionsMenuState(gui, navigator));
+            //case OPTIONS -> navigator.changeState(new OptionsMenuState(gui, navigator));
             case PREGAME-> navigator.changeState(new PreGameMenuState(gui, navigator));
             case GAMEOVER -> navigator.changeState(new GameOverMenuState(gui, navigator));
             case FINAL -> navigator.changeState(new FinalMenuState(gui, navigator));
