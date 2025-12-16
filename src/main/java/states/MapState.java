@@ -1,19 +1,20 @@
 package states;
 
+import controller.MapController;
 import gui.Button;
-import gui.ButtonManager;
 import gui.GUI;
-import model.CloseRangeTower;
-import model.Enemy;
 import model.Position;
-import model.Tower;
+import model.game.GameSession;
+import model.map.MapModel;
 import model.map.MapNumber;
+import model.tower.Tower;
+import model.tower.TowerFactory;
+import model.tower.TowerType;
 import viewer.Color;
 import viewer.game.HudViewer;
 import viewer.game.MapViewer;
-import viewer.game.SpriteViewer;
+import viewer.game.RangeOverlayViewer;
 import viewer.game.TowerViewer;
-import viewer.menu.FinalMenuViewer;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -22,25 +23,21 @@ import java.util.List;
 public class MapState extends StateWithButtons {
     private final MapViewer mapViewer;
     private final TowerViewer towerViewer;
-    private final Object towersLock = new Object();
-    private final List<Tower> towers = new ArrayList<>();
     private final HudViewer hudViewer;
-    private static final int MAP_WIDTH = 75;
-    private static final int MAP_HEIGHT = 35;
-    private static final int CLOSE_RANGE_TOWER_RANGE = 2;
-    private boolean placingCloseRange = false;
-    private Position placementPreview = null;
-
-    private int coins = 500;
-    private int wave = 1;
-    private int baseHp = 100;
+    private final GameSession session;
+    private final MapController controller;
+    private final RangeOverlayViewer rangeOverlayViewer;
 
 
     public MapState(GUI gui, Navigator navigator, MapNumber mapNumber) throws IOException {
         super(gui, navigator);
+        MapModel mapModel = new MapModel(mapNumber);
+        this.session = new GameSession(mapModel, new TowerFactory());
+        this.controller = new MapController(session);
+        this.mapViewer = new MapViewer(mapModel, new Position(0, 0));
         this.towerViewer = new TowerViewer();
-        this.mapViewer = new MapViewer(mapNumber, new Position(0, 0));
         this.hudViewer = new HudViewer();
+        this.rangeOverlayViewer = new RangeOverlayViewer();
 
         //when everything is created/done, initialize buttons
         initButtons();
@@ -50,62 +47,38 @@ public class MapState extends StateWithButtons {
     protected void drawBackground() throws IOException {
         mapViewer.draw(gui);
 
-        if (placingCloseRange && placementPreview != null) {
-            drawRangeOverlay(gui, placementPreview, CLOSE_RANGE_TOWER_RANGE);
+        if (controller.getPlacingType() != null && controller.getPreview() != null) {
+            Color overlay = controller.isInvalidBlinkOn() ? Color.RED : Color.GREY;
+            rangeOverlayViewer.draw(gui, session.getMap().getWidth(), session.getMap().getHeight(),
+                    controller.getPreview(), controller.getPlacingType().getRange(), overlay);
+
+            if (controller.isInvalidFlashActive()) {
+                gui.drawChar(controller.getPreview(), 'X', Color.RED);
+            }
         }
 
-        List<Tower> snapshot;
-        synchronized (towersLock) {
-            snapshot = new ArrayList<>(towers);
-        }
-
-        for (Tower tower : snapshot) {
-            towerViewer.draw(gui, tower);
+        List<Tower> towers = session.getTowersSnapshot();
+        for (Tower t : towers) {
+            towerViewer.draw(gui, t);
         }
 
         //draw UI
-        hudViewer.draw(gui, wave, baseHp, coins);
-    }
-
-    private void drawRangeOverlay(GUI gui, Position center, int range) {
-        for (int y = 0; y < MAP_HEIGHT; y++) {
-            for (int x = 0; x < MAP_WIDTH; x++) {
-                Position p = new Position(x, y);
-                if (inRange(center, p, range)) {
-                    gui.drawText(p, " ", Color.BLACK, Color.GREY);
-                }
-            }
-        }
-    }
-
-    private boolean inRange(Position a, Position b, int range) {
-        int dx = Math.abs(a.getX() - b.getX());
-        int dy = Math.abs(a.getY() - b.getY());
-        return dx + dy <= range;
+        hudViewer.draw(gui, session.getWave(), session.getBaseHp(), session.getCoins());
     }
 
     @Override
     public void onMouseClick(Position clickPos) {
-        if (clickPos.getX() >= MAP_WIDTH) {
+        int mapW = session.getMap().getWidth();
+        int mapH = session.getMap().getHeight();
+
+        if (clickPos.getX() >= mapW) {
             buttonManager.handleMouseClick(clickPos);
-            placementPreview = null;
             return;
         }
 
-        if (!placingCloseRange) return;
+        if (clickPos.getY() < 0 || clickPos.getY() >= mapH) return;
 
-        if (clickPos.getY() < 0 || clickPos.getY() >= MAP_HEIGHT) return;
-
-        Position p = new Position(clickPos.getX(), clickPos.getY());
-
-        if (placementPreview == null || !placementPreview.equals(p)) {
-            placementPreview = p;
-            return;
-        }
-
-        placeTower(p);
-
-        placementPreview = null;
+        controller.onMapClick(new Position(clickPos.getX(), clickPos.getY()));
     }
 
 
@@ -128,38 +101,11 @@ public class MapState extends StateWithButtons {
         }
     }
 
-    private boolean placeTower(Position position) {
-        if (isValidTowerPosition(position)) {
-            Tower newTower = new CloseRangeTower(position);
 
-            synchronized (towersLock){
-                towers.add(newTower);
-            }
-
-            System.out.println("Torre colocada em: " + position.getX() + ", " + position.getY());
-            return true;
-        } else {
-            System.out.println("Posição Inválida");
-            return false;
-        }
-    }
-
-    private boolean isValidTowerPosition(Position position) {
-        if (position.getX() <= 0 || position.getX() >= 75 - 1) return false;
-        if (position.getY() <= 0 || position.getY() >= 35 - 1) return false;
-
-        synchronized (towersLock) {
-            for (Tower t : towers) {
-                if (t.getPosition().equals(position)) return false;
-            }
-        }
-
-        return mapViewer.isBuildable(position);
-    }
 
     private void setMapSafe(MapNumber n) {
         try {
-            mapViewer.setMap(n);
+            session.getMap().setMap(n);
         } catch (IOException e) {
         }
     }
@@ -168,17 +114,24 @@ public class MapState extends StateWithButtons {
     protected void setupButtons() {
         //close-range tower button
         Button closerangetowerBtn = new Button(new Position(76, 15), "CLOSE-RANGE", () -> {
-            placingCloseRange = true;
-            placementPreview = null;
+            controller.selectTower(TowerType.CLOSE_RANGE);
             System.out.println("Modo de colocação: Close-range Tower (click to preview, click again to place)");
         }, Color.BLACK, Color.WHITE);
         buttonManager.addButton(closerangetowerBtn);
 
         //long-range tower button
         Button longrangetowerBtn = new Button(new Position(76, 17), "LONG-RANGE", () -> {
+            controller.selectTower(TowerType.LONG_RANGE);
             System.out.println("Modo de colocação: Long-range Tower");
         }, Color.BLACK,Color.WHITE);
         buttonManager.addButton(longrangetowerBtn);
+
+        Button aoetowerBtn = new Button(new Position(76, 19), "AOE", () -> {
+            controller.selectTower(TowerType.AOE);
+            System.out.println("Modo de colocação: AoE Tower");
+        }, Color.BLACK,Color.WHITE);
+        buttonManager.addButton(aoetowerBtn);
+
 
         //button to start enemy wave
         Button startBtn = new Button(new Position(78, 33), "START", () -> {
