@@ -35,4 +35,6 @@ public abstract class Tower extends Element {
         int dy = target.getY() - position.getY();
         return dx * dx + dy * dy <= range * range;
     }
+
+    public int getRange() { return range; }
 }
