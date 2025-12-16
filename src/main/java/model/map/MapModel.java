@@ -16,6 +16,7 @@ public class MapModel {
         setMap(initialMap);
     }
 
+
     public void setMap(MapNumber newMap) throws IOException {
         this.currentMap = newMap;
         this.sprite = loadSprite(newMap.getResourcePath());
@@ -35,8 +36,12 @@ public class MapModel {
                     continue;
                 }
 
-                boolean isBlack = (red == 0 && green == 0 && blue == 0);
-                buildable[y][x] = !isBlack;
+                if (x == 10 && y == 10) {
+                    System.out.printf("RGB=%06X%n", (argb & 0x00FFFFFF));
+                }
+
+                int rgb = argb & 0x00FFFFFF; // 0xRRGGBB
+                buildable[y][x] = !currentMap.getForbiddenRgb().contains(rgb);
             }
         }
     }

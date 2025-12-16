@@ -48,9 +48,13 @@ public class MapState extends StateWithButtons {
         mapViewer.draw(gui);
 
         if (controller.getPlacingType() != null && controller.getPreview() != null) {
+            Color overlay = controller.isInvalidBlinkOn() ? Color.RED : Color.GREY;
             rangeOverlayViewer.draw(gui, session.getMap().getWidth(), session.getMap().getHeight(),
-                    controller.getPreview(), controller.getPlacingType().getRange()
-            );
+                    controller.getPreview(), controller.getPlacingType().getRange(), overlay);
+
+            if (controller.isInvalidFlashActive()) {
+                gui.drawChar(controller.getPreview(), 'X', Color.RED);
+            }
         }
 
         List<Tower> towers = session.getTowersSnapshot();
