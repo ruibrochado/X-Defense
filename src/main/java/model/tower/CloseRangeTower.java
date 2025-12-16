@@ -2,7 +2,6 @@ package model.tower;
 
 import model.Enemy;
 import model.Position;
-
 import java.util.List;
 
 public class CloseRangeTower extends Tower {
