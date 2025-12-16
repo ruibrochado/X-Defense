@@ -3,6 +3,7 @@ package states;
 import gui.Button;
 import gui.ButtonManager;
 import gui.GUI;
+import model.CloseRangeTower;
 import model.Position;
 import model.Tower;
 import model.map.MapNumber;
@@ -79,7 +80,7 @@ public class MapState extends StateWithButtons {
 
     private void placeTower(Position position) {
         if (isValidTowerPosition(position)) {
-            Tower newTower = new Tower(position);
+            Tower newTower = new CloseRangeTower(position);
             towers.add(newTower);
             System.out.println("Torre colocada em: " + position.getX() + ", " + position.getY());
         } else {

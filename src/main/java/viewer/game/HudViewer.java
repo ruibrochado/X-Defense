@@ -14,21 +14,23 @@ public class HudViewer {
     private static final Position COIN_POS      = new Position(82, 3);
     private static final Position COIN_VALUE_POS= new Position(84, 3);
     private final SpriteViewer coinViewer;
+    private final SpriteViewer healthViewer;
 
     public HudViewer() throws IOException {
-        this.coinViewer = new SpriteViewer("coin/coin.png", COIN_POS);
+        this.coinViewer = new SpriteViewer("hud/coin.png", COIN_POS);
+        this.healthViewer = new SpriteViewer("hud/health.png", HEART_POS);
     }
 
     public void draw(GUI gui, int wave, int hp, int coins) {
-        // Wave
+        //wave
         gui.drawText(WAVE_LABEL_POS, "WAVE", Color.WHITE, Color.BLACK);
         gui.drawText(WAVE_VALUE_POS, String.valueOf(wave) + "/3", Color.WHITE, Color.BLACK);
 
-        // Vida
-        gui.drawText(HEART_POS, "❤", Color.RED, Color.BLACK);
+        //health
+        healthViewer.draw(gui);
         gui.drawText(HP_VALUE_POS, String.valueOf(hp), Color.WHITE, Color.BLACK);
 
-        // Coins
+        //coins
         coinViewer.draw(gui);
         gui.drawText(COIN_VALUE_POS, String.valueOf(coins), Color.WHITE, Color.BLACK);
     }

@@ -17,8 +17,26 @@ public class Enemy extends Element {
         this.health = type.getMaxHealth();
     }
 
+    public EnemyType getType() {
+        return type;
+    }
+
+    public int getHealth() {
+        return health;
+    }
+
+    public boolean isAlive() {
+        return health > 0;
+    }
+
+    public void takeDamage(int amount) {
+        if (amount <= 0 || !isAlive()) return;
+
+        health -= amount;
+        if (health < 0) health = 0;
+    }
+
     public Color getColor() {
         return type.getColor();
     }
-
 }
