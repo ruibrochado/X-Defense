@@ -4,6 +4,7 @@ import gui.Button;
 import gui.ButtonManager;
 import gui.GUI;
 import model.CloseRangeTower;
+import model.Enemy;
 import model.Position;
 import model.Tower;
 import model.map.MapNumber;
@@ -23,6 +24,10 @@ public class MapState extends StateWithButtons {
     private final TowerViewer towerViewer;
     private List<Tower> towers = new ArrayList<>();
     private final HudViewer hudViewer;
+    private static final int MAP_WIDTH = 70;
+    private static final int MAP_HEIGHT = 40;
+    private static final int CLOSE_RANGE_TOWER_RANGE = 2;
+    private Tower lastPlacedTower = null;
 
     private int coins = 500;
     private int wave = 1;
@@ -42,14 +47,36 @@ public class MapState extends StateWithButtons {
     @Override
     protected void drawBackground() throws IOException {
         mapViewer.draw(gui);
+        if (lastPlacedTower != null) {
+            drawRangeOverlay(gui, lastPlacedTower.getPosition(), CLOSE_RANGE_TOWER_RANGE);
+        }
+
         for (Tower tower : towers) {
             towerViewer.draw(gui, tower);
         }
 
-        //desenhar UI
+        //draw UI
         hudViewer.draw(gui, wave, baseHp, coins);
         drawButtons();
     }
+
+    private void drawRangeOverlay(GUI gui, Position center, int range) {
+        for (int y = 0; y < MAP_HEIGHT; y++) {
+            for (int x = 0; x < MAP_WIDTH; x++) {
+                Position p = new Position(x, y);
+                if (inRange(center, p, range)) {
+                    gui.drawText(p, " ", Color.BLACK, Color.GREY);
+                }
+            }
+        }
+    }
+
+    private boolean inRange(Position a, Position b, int range) {
+        int dx = Math.abs(a.getX() - b.getX());
+        int dy = Math.abs(a.getY() - b.getY());
+        return dx + dy <= range;
+    }
+
 
     private void handleMouseClick(Position position){
         buttonManager.handleMouseClick(position);
@@ -82,8 +109,12 @@ public class MapState extends StateWithButtons {
         if (isValidTowerPosition(position)) {
             Tower newTower = new CloseRangeTower(position);
             towers.add(newTower);
+            lastPlacedTower = newTower;
+
             System.out.println("Torre colocada em: " + position.getX() + ", " + position.getY());
-        } else {
+        }
+
+        else {
             System.out.println("Posição Inválida");
         }
     }
