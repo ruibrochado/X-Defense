@@ -3,12 +3,15 @@ package model.tower;
 import model.Element;
 import model.Enemy;
 import model.Position;
+import model.tower.strategy.AttackStrategy;
 
-public abstract class Tower extends Element {
+import java.util.List;
+
+public class Tower extends Element {
     protected final TowerType type;
-
     protected int damage;
-    protected double attacksPerSecond;
+    private final double attacksPerSecond;
+    private final AttackStrategy attack;
 
     private double cooldown = 0.0;
 
@@ -17,12 +20,13 @@ public abstract class Tower extends Element {
         this.type = type;
         this.damage = type.getBaseDamage();
         this.attacksPerSecond = type.getBaseAttacksPerSecond();
+        this.attack = type.getAttack();
     }
 
     public TowerType getType() { return type; }
     public int getRange() { return type.getRange(); }
 
-    public void update(double dt, java.util.List<Enemy> enemies) {
+    public void update(double dt,List<Enemy> enemies) {
         cooldown -= dt;
         if (cooldown > 0) return;
 
@@ -30,11 +34,13 @@ public abstract class Tower extends Element {
         if (attacked) cooldown = 1.0 / attacksPerSecond;
     }
 
-    protected abstract boolean tryAttack(java.util.List<Enemy> enemies);
+    private boolean tryAttack(List<Enemy> enemies){
+        List<Enemy> targets = attack.selectTargets(position, getRange(), enemies);
+        if (targets.isEmpty()) return false;
 
-    protected boolean isInRange(Position target) {
-        int dx = target.getX() - position.getX();
-        int dy = target.getY() - position.getY();
-        return dx * dx + dy * dy <= getRange() * getRange();
-    }
+        for (Enemy e : targets) e.takeDamage(damage);
+        return true;
+    };
+
+
 }
