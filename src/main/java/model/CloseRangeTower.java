@@ -4,7 +4,7 @@ import java.util.List;
 
 public class CloseRangeTower extends Tower {
     public CloseRangeTower(Position pos) {
-        super(pos, 2, 4, 2.0); // range, damage, attacks/sec (adjust balance)
+        super(pos, 2, 4, 2.0);
     }
 
     public CloseRangeTower(int x, int y) {
