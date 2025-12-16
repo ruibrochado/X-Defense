@@ -1,24 +1,60 @@
 package model;
+import model.map.LevelOneRoute;
 import viewer.Color;
+
+import java.util.List;
 
 public class Enemy extends Element {
     private final EnemyType type;
-    private int health; //current health
+    private int health; //vida atual
 
-    public Enemy(Position position, EnemyType type) {
-        super(position);
+    //lista completa
+    private List<Position> path;
+    //posição atual (na lista)
+    private int pathIndex;
+
+    public Enemy(EnemyType type) {
+        //Obtém ou cria(se for o primeiro a fazer isto) o caminho completo
+        super(LevelOneRoute.getFullPath().get(0).getX(),
+                LevelOneRoute.getFullPath().get(0).getY());
         this.type = type;
         this.health = type.getMaxHealth();
+
+        this.path = LevelOneRoute.getFullPath();
+        this.pathIndex = 0;
     }
 
-    public Enemy(int x, int y, EnemyType type) {
-        super(x, y);
-        this.type = type;
-        this.health = type.getMaxHealth();
+    public void move() {
+        // verifica se ainda existe mais caminho
+        if (pathIndex < path.size() - 1) {
+            pathIndex++;
+
+            // pega a próxima coordenada
+            Position nextPosition = path.get(pathIndex);
+
+            // atualiza a posição
+            this.setPosition(nextPosition);
+        }
+    }
+
+    public boolean hasReachedEnd() {
+        return pathIndex >= path.size() - 1;
     }
 
     public EnemyType getType() {
         return type;
+    }
+
+    public int getHealth() {
+        return health;
+    }
+
+    public void takeDamage(int damage) {
+        this.health -= damage;
+    }
+
+    public boolean isDead() {
+        return this.health <= 0;
     }
 
 }
