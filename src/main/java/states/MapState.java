@@ -86,30 +86,25 @@ public class MapState extends StateWithButtons {
 
     @Override
     public void onMouseClick(Position clickPos) {
-        // English comment: UI panel click -> let ButtonManager handle it
         if (clickPos.getX() >= MAP_WIDTH) {
             buttonManager.handleMouseClick(clickPos);
-            placementPreview = null; // avoid "stuck" overlay when using UI
+            placementPreview = null;
             return;
         }
 
-        // English comment: map click -> do NOT forward to ButtonManager (prevents it from storing placementPosition)
         if (!placingCloseRange) return;
 
         if (clickPos.getY() < 0 || clickPos.getY() >= MAP_HEIGHT) return;
 
         Position p = new Position(clickPos.getX(), clickPos.getY());
 
-        // 1st click: preview
         if (placementPreview == null || !placementPreview.equals(p)) {
             placementPreview = p;
             return;
         }
 
-        // 2nd click same tile: try to place
         placeTower(p);
 
-        // keep placement mode ON to place multiple towers
         placementPreview = null;
     }
 
@@ -150,7 +145,7 @@ public class MapState extends StateWithButtons {
     }
 
     private boolean isValidTowerPosition(Position position) {
-        if (position.getX() <= 0 || position.getX() >= 75 - 1) return false; // don't allow border
+        if (position.getX() <= 0 || position.getX() >= 75 - 1) return false;
         if (position.getY() <= 0 || position.getY() >= 35 - 1) return false;
 
         synchronized (towersLock) {

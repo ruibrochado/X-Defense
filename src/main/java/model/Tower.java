@@ -15,14 +15,13 @@ public abstract class Tower extends Element {
     }
 
     protected Tower(int x, int y, int range, int damage, double attacksPerSecond) {
-        this(new Position(x,y), range, damage, attacksPerSecond);
+        this(new Position(x, y), range, damage, attacksPerSecond);
     }
 
     public void update(double dt, java.util.List<Enemy> enemies) {
         cooldown -= dt;
         if (cooldown > 0) return;
 
-        // Let subclasses decide how to attack
         boolean attacked = tryAttack(enemies);
 
         if (attacked) cooldown = 1.0 / attacksPerSecond;

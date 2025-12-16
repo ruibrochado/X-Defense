@@ -21,7 +21,7 @@ public class TowerViewer {
         //1-pixel tower -> test
         gui.drawChar(new Position(topleft.getX(), topleft.getY()), 'T', Color.BLACK);
 
-        //9-pixel tower
+        //9-pixel tower -> test
         /*
         int x = topleft.getX();
         int y = topleft.getY();
