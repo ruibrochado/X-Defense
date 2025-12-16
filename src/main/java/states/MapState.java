@@ -22,12 +22,14 @@ import java.util.List;
 public class MapState extends StateWithButtons {
     private final MapViewer mapViewer;
     private final TowerViewer towerViewer;
-    private List<Tower> towers = new ArrayList<>();
+    private final Object towersLock = new Object();
+    private final List<Tower> towers = new ArrayList<>();
     private final HudViewer hudViewer;
-    private static final int MAP_WIDTH = 70;
-    private static final int MAP_HEIGHT = 40;
+    private static final int MAP_WIDTH = 75;
+    private static final int MAP_HEIGHT = 35;
     private static final int CLOSE_RANGE_TOWER_RANGE = 2;
-    private Tower lastPlacedTower = null;
+    private boolean placingCloseRange = false;
+    private Position placementPreview = null;
 
     private int coins = 500;
     private int wave = 1;
@@ -47,17 +49,22 @@ public class MapState extends StateWithButtons {
     @Override
     protected void drawBackground() throws IOException {
         mapViewer.draw(gui);
-        if (lastPlacedTower != null) {
-            drawRangeOverlay(gui, lastPlacedTower.getPosition(), CLOSE_RANGE_TOWER_RANGE);
+
+        if (placingCloseRange && placementPreview != null) {
+            drawRangeOverlay(gui, placementPreview, CLOSE_RANGE_TOWER_RANGE);
         }
 
-        for (Tower tower : towers) {
+        List<Tower> snapshot;
+        synchronized (towersLock) {
+            snapshot = new ArrayList<>(towers);
+        }
+
+        for (Tower tower : snapshot) {
             towerViewer.draw(gui, tower);
         }
 
         //draw UI
         hudViewer.draw(gui, wave, baseHp, coins);
-        drawButtons();
     }
 
     private void drawRangeOverlay(GUI gui, Position center, int range) {
@@ -77,10 +84,35 @@ public class MapState extends StateWithButtons {
         return dx + dy <= range;
     }
 
+    @Override
+    public void onMouseClick(Position clickPos) {
+        // English comment: UI panel click -> let ButtonManager handle it
+        if (clickPos.getX() >= MAP_WIDTH) {
+            buttonManager.handleMouseClick(clickPos);
+            placementPreview = null; // avoid "stuck" overlay when using UI
+            return;
+        }
 
-    private void handleMouseClick(Position position){
-        buttonManager.handleMouseClick(position);
+        // English comment: map click -> do NOT forward to ButtonManager (prevents it from storing placementPosition)
+        if (!placingCloseRange) return;
+
+        if (clickPos.getY() < 0 || clickPos.getY() >= MAP_HEIGHT) return;
+
+        Position p = new Position(clickPos.getX(), clickPos.getY());
+
+        // 1st click: preview
+        if (placementPreview == null || !placementPreview.equals(p)) {
+            placementPreview = p;
+            return;
+        }
+
+        // 2nd click same tile: try to place
+        placeTower(p);
+
+        // keep placement mode ON to place multiple towers
+        placementPreview = null;
     }
+
 
     @Override
     public void keyPressed(GUI.ACTION action) {
@@ -99,32 +131,32 @@ public class MapState extends StateWithButtons {
             case FINAL -> navigator.changeState(new FinalMenuState(gui, navigator));
             case WON -> navigator.changeState(new LevelWonMenuState(gui, navigator));
         }
-        if (buttonManager.hasPlacementPosition()) {
-            Position position = buttonManager.getAndClearPlacementPosition();
-            placeTower(position);
-        }
     }
 
-    private void placeTower(Position position) {
+    private boolean placeTower(Position position) {
         if (isValidTowerPosition(position)) {
             Tower newTower = new CloseRangeTower(position);
-            towers.add(newTower);
-            lastPlacedTower = newTower;
+
+            synchronized (towersLock){
+                towers.add(newTower);
+            }
 
             System.out.println("Torre colocada em: " + position.getX() + ", " + position.getY());
-        }
-
-        else {
+            return true;
+        } else {
             System.out.println("Posição Inválida");
+            return false;
         }
     }
 
     private boolean isValidTowerPosition(Position position) {
-        if (position.getX() <= 0 || position.getX() >= 70 - 1) return false; // don't allow border
-        if (position.getY() <= 0 || position.getY() >= 40 - 1) return false;
+        if (position.getX() <= 0 || position.getX() >= 75 - 1) return false; // don't allow border
+        if (position.getY() <= 0 || position.getY() >= 35 - 1) return false;
 
-        for (Tower t : towers) {
-            if (t.getPosition().equals(position)) return false;
+        synchronized (towersLock) {
+            for (Tower t : towers) {
+                if (t.getPosition().equals(position)) return false;
+            }
         }
 
         return mapViewer.isBuildable(position);
@@ -141,8 +173,10 @@ public class MapState extends StateWithButtons {
     protected void setupButtons() {
         //close-range tower button
         Button closerangetowerBtn = new Button(new Position(76, 15), "CLOSE-RANGE", () -> {
-            System.out.println("Modo de colocação: Close-range Tower");
-        }, Color.BLACK,Color.WHITE);
+            placingCloseRange = true;
+            placementPreview = null;
+            System.out.println("Modo de colocação: Close-range Tower (click to preview, click again to place)");
+        }, Color.BLACK, Color.WHITE);
         buttonManager.addButton(closerangetowerBtn);
 
         //long-range tower button
