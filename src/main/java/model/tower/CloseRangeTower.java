@@ -1,10 +1,13 @@
-package model;
+package model.tower;
+
+import model.Enemy;
+import model.Position;
 
 import java.util.List;
 
 public class CloseRangeTower extends Tower {
     public CloseRangeTower(Position pos) {
-        super(pos, 2, 4, 2.0);
+        super(pos, TowerType.CLOSE_RANGE);
     }
 
     public CloseRangeTower(int x, int y) {

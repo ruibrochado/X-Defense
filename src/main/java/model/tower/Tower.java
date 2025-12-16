@@ -1,4 +1,8 @@
-package model;
+package model.tower;
+
+import model.Element;
+import model.Enemy;
+import model.Position;
 
 public abstract class Tower extends Element {
     protected final TowerType type;

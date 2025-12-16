@@ -1,19 +1,15 @@
 package states;
 
 import gui.Button;
-import gui.ButtonManager;
 import gui.GUI;
-import model.CloseRangeTower;
-import model.Enemy;
+import model.tower.CloseRangeTower;
 import model.Position;
-import model.Tower;
+import model.tower.Tower;
 import model.map.MapNumber;
 import viewer.Color;
 import viewer.game.HudViewer;
 import viewer.game.MapViewer;
-import viewer.game.SpriteViewer;
 import viewer.game.TowerViewer;
-import viewer.menu.FinalMenuViewer;
 
 import java.io.IOException;
 import java.util.ArrayList;
