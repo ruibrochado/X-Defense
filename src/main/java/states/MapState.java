@@ -120,9 +120,14 @@ public class MapState extends StateWithButtons {
     }
 
     private boolean isValidTowerPosition(Position position) {
-        //temporary implementation
-        return position.getX() >= 0 && position.getX() < 70 &&
-                position.getY() >= 0 && position.getY() < 40;
+        if (position.getX() <= 0 || position.getX() >= 70 - 1) return false; // don't allow border
+        if (position.getY() <= 0 || position.getY() >= 40 - 1) return false;
+
+        for (Tower t : towers) {
+            if (t.getPosition().equals(position)) return false;
+        }
+
+        return mapViewer.isBuildable(position);
     }
 
     private void setMapSafe(MapNumber n) {
@@ -134,10 +139,17 @@ public class MapState extends StateWithButtons {
 
     @Override
     protected void setupButtons() {
-        Button towerBtn = new Button(new Position(78, 15), "TOWER", () -> {
-            System.out.println("Modo de colocação: Tower");
+        //close-range tower button
+        Button closerangetowerBtn = new Button(new Position(76, 15), "CLOSE-RANGE", () -> {
+            System.out.println("Modo de colocação: Close-range Tower");
         }, Color.BLACK,Color.WHITE);
-        buttonManager.addButton(towerBtn);
+        buttonManager.addButton(closerangetowerBtn);
+
+        //long-range tower button
+        Button longrangetowerBtn = new Button(new Position(76, 17), "LONG-RANGE", () -> {
+            System.out.println("Modo de colocação: Long-range Tower");
+        }, Color.BLACK,Color.WHITE);
+        buttonManager.addButton(longrangetowerBtn);
 
         //button to start enemy wave
         Button startBtn = new Button(new Position(78, 33), "START", () -> {
