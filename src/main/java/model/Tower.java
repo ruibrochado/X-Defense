@@ -1,29 +1,28 @@
 package model;
 
 public abstract class Tower extends Element {
-    protected final int range;
-    protected final int damage;
-    protected final double attacksPerSecond;
+    protected final TowerType type;
+
+    protected int damage;
+    protected double attacksPerSecond;
 
     private double cooldown = 0.0;
 
-    protected Tower(Position pos, int range, int damage, double attacksPerSecond) {
+    protected Tower(Position pos, TowerType type) {
         super(pos);
-        this.range = range;
-        this.damage = damage;
-        this.attacksPerSecond = attacksPerSecond;
+        this.type = type;
+        this.damage = type.getBaseDamage();
+        this.attacksPerSecond = type.getBaseAttacksPerSecond();
     }
 
-    protected Tower(int x, int y, int range, int damage, double attacksPerSecond) {
-        this(new Position(x, y), range, damage, attacksPerSecond);
-    }
+    public TowerType getType() { return type; }
+    public int getRange() { return type.getRange(); }
 
     public void update(double dt, java.util.List<Enemy> enemies) {
         cooldown -= dt;
         if (cooldown > 0) return;
 
         boolean attacked = tryAttack(enemies);
-
         if (attacked) cooldown = 1.0 / attacksPerSecond;
     }
 
@@ -32,8 +31,6 @@ public abstract class Tower extends Element {
     protected boolean isInRange(Position target) {
         int dx = target.getX() - position.getX();
         int dy = target.getY() - position.getY();
-        return dx * dx + dy * dy <= range * range;
+        return dx * dx + dy * dy <= getRange() * getRange();
     }
-
-    public int getRange() { return range; }
 }
