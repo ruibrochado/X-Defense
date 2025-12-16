@@ -3,8 +3,10 @@ package states;
 import gui.Button;
 import gui.ButtonManager;
 import gui.GUI;
+import model.Arena;
 import model.Position;
 import model.Tower;
+import model.WaveManager;
 import model.map.MapNumber;
 import viewer.Color;
 import viewer.game.HudViewer;
@@ -22,6 +24,8 @@ public class MapState extends StateWithButtons {
     private final TowerViewer towerViewer;
     private List<Tower> towers = new ArrayList<>();
     private final HudViewer hudViewer;
+    private final Arena arena;
+    private final WaveManager waveManager;
 
     private int coins = 500;
     private int wave = 1;
@@ -30,12 +34,31 @@ public class MapState extends StateWithButtons {
 
     public MapState(GUI gui, Navigator navigator, MapNumber mapNumber) throws IOException {
         super(gui, navigator);
+        this.arena = new Arena(70,40);
+        this.waveManager = new WaveManager(arena);
+
         this.towerViewer = new TowerViewer();
         this.mapViewer = new MapViewer(mapNumber, new Position(0, 0));
         this.hudViewer = new HudViewer();
 
         //when everything is created/done, initialize buttons
         initButtons();
+    }
+
+    @Override
+    public void step(long time) {
+        waveManager.update();
+
+        arena.update(time);
+
+        int damage = arena.getDamageTakenThisFrame();
+
+        if (damage > 0) {
+            this.baseHp -= damage;
+            if (this.baseHp <= 0){
+                navigator.changeState(new GameOverMenuState(gui,navigator));
+            }
+        }
     }
 
     @Override
@@ -107,9 +130,17 @@ public class MapState extends StateWithButtons {
         }, Color.BLACK,Color.WHITE);
         buttonManager.addButton(towerBtn);
 
-        //button to start enemy wave
+        //botao para começar a wave
         Button startBtn = new Button(new Position(78, 33), "START", () -> {
-            //to be implemented
+            // só deixa se já tiver acabado a wave anterior
+            if (!waveManager.isWaveActive()) {
+                waveManager.startNextWave();
+
+                // atualiza a variavel local wave
+                this.wave = waveManager.getCurrentWaveNumber();
+            } else {
+                System.out.println("Espere a wave acabar!");
+            }
         }, Color.BLACK,Color.WHITE);
         buttonManager.addButton(startBtn);
     }

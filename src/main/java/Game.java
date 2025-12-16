@@ -32,6 +32,8 @@ public class Game {
             GameState state = gamemanager.getState();
             if (state == null) break;
 
+            state.step(startTime);
+
             state.menu();
 
             GUI.ACTION action = gui.getNextAction();
