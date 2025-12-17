@@ -30,9 +30,6 @@ public class MapState extends StateWithButtons {
     private final HudViewer hudViewer;
     private final EnemyViewer enemyViewer;
 
-    private int coins = 500;
-    private int wave = 1;
-    private int baseHp = 100;
     private final GameSession session;
     private final MapController controller;
     private final RangeOverlayViewer rangeOverlayViewer;
@@ -90,7 +87,7 @@ public class MapState extends StateWithButtons {
             enemyViewer.draw(gui, enemy);
         }
 
-        //desenhar UI
+        //draw UI
         hudViewer.draw(gui, session.getWave(), session.getTotalWaves(), session.getBaseHp(), session.getCoins());
     }
 
@@ -108,7 +105,6 @@ public class MapState extends StateWithButtons {
 
         controller.onMapClick(new Position(clickPos.getX(), clickPos.getY()));
     }
-
 
     @Override
     public void keyPressed(GUI.ACTION action) {
@@ -128,8 +124,6 @@ public class MapState extends StateWithButtons {
             case WON -> navigator.changeState(new LevelWonMenuState(gui, navigator));
         }
     }
-
-
 
     private void setMapSafe(MapNumber n) {
         try {
@@ -160,8 +154,7 @@ public class MapState extends StateWithButtons {
         }, Color.BLACK,Color.WHITE);
         buttonManager.addButton(aoetowerBtn);
 
-
-        //botao para começar a wave
+        //start wave button
         Button startBtn = new Button(new Position(78, 33), "START", () -> {
             controller.startWave();
         }, Color.BLACK,Color.WHITE);
