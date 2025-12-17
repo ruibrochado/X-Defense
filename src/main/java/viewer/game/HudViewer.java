@@ -21,10 +21,10 @@ public class HudViewer {
         this.healthViewer = new SpriteViewer("hud/health.png", HEART_POS);
     }
 
-    public void draw(GUI gui, int wave, int hp, int coins) {
+    public void draw(GUI gui, int wave,int totalWaves, int hp, int coins) {
         //wave
         gui.drawText(WAVE_LABEL_POS, "WAVE", Color.WHITE, Color.BLACK);
-        gui.drawText(WAVE_VALUE_POS, String.valueOf(wave) + "/3", Color.WHITE, Color.BLACK);
+        gui.drawText(WAVE_VALUE_POS, wave + "/" + totalWaves, Color.WHITE, Color.BLACK);
 
         //health
         healthViewer.draw(gui);

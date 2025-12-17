@@ -1,6 +1,9 @@
 package model;
 
+import model.enemy.Enemy;
+
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Arena {
@@ -16,20 +19,25 @@ public class Arena {
         this.enemies = new ArrayList<>();
     }
 
-    public int getDamageTakenThisFrame() {
-        return damageTakenThisFrame;
+    public void addEnemy(Enemy enemy) {
+        if (enemy != null) enemies.add(enemy);
     }
 
-    public int getCoinsEarnedThisFrame() {return coinsEarnedThisFrame;}
+    public List<Enemy> getEnemiesSnapshot() {
+        return Collections.unmodifiableList(enemies);
+    }
 
-    public void update(long time) {
+    public boolean hasEnemiesOnField() { return !enemies.isEmpty();}
+
+    public void moveEnemies(long time_ms) {
+        for (Enemy enemy : enemies) {
+            enemy.move(time_ms);
+        }
+    }
+
+    public void  cleanupAndComputeFrameResult(){
         damageTakenThisFrame = 0; // dá "reset" ao contador de dano do frame
         coinsEarnedThisFrame = 0; // dá "reset" ao contador de moedas do frame
-
-        // mover Inimigos
-        for (Enemy enemy : enemies) {
-            enemy.move(time);
-        }
 
         // remove se o inimigo:
         enemies.removeIf(enemy -> {
@@ -48,11 +56,7 @@ public class Arena {
         });
     }
 
-    public void addEnemy(Enemy enemy) {
-        enemies.add(enemy);
-    }
+    public int getDamageTakenThisFrame() { return damageTakenThisFrame;}
 
-    public List<Enemy> getEnemies() {
-        return enemies;
-    }
+    public int getCoinsEarnedThisFrame() { return coinsEarnedThisFrame;}
 }

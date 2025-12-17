@@ -54,4 +54,8 @@ public class MapController {
         long phase = (System.currentTimeMillis() / BLINK_PERIOD_MS) % 2;
         return phase == 0;
     }
+
+    public boolean startWave() {
+        return session.startNextWave();
+    }
 }
