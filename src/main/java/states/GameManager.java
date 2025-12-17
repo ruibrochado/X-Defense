@@ -46,8 +46,8 @@ public class GameManager implements Navigator {
 
     //im not sure about this function -> revise!!!
     @Override
-    public void changeState(GameState gameState) {
-        this.gameState = gameState;
+    public void changeState(GameState state) {
+        activate(state);
     }
 
     @Override

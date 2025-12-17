@@ -45,10 +45,6 @@ public class Enemy extends Element {
         }
     }
 
-    public boolean hasReachedEnd() {
-        return pathIndex >= path.size() - 1;
-    }
-
     public EnemyType getType() {
         return type;
     }
@@ -57,12 +53,19 @@ public class Enemy extends Element {
         return health;
     }
 
-    public void takeDamage(int damage) {
-        this.health -= damage;
+    public boolean isAlive() {
+        return health > 0;
     }
 
-    public boolean isDead() {
-        return this.health <= 0;
+    public void takeDamage(int amount) {
+        if (amount <= 0 || !isAlive()) return;
+
+        health -= amount;
+        if (health < 0) health = 0;
+    }
+
+    public boolean hasReachedEnd() {
+        return pathIndex >= path.size() - 1;
     }
 
 }
