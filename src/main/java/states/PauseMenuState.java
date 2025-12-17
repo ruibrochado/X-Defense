@@ -30,32 +30,25 @@ public class PauseMenuState extends StateWithButtons implements MouseClickListen
     @Override
     protected void setupButtons() {
         //resume game
-        Button resumegameBtn = new Button(new Position(40, 17), "RESUME LEVEL", () -> {
+        Button resumegameBtn = new Button(new Position(40, 18), "RESUME LEVEL", () -> {
             navigator.popState();
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(resumegameBtn);
 
-        //restart level -> not working yet
-        Button restartlevelBtn = new Button(new Position(40, 20), "RESTART LEVEL", () -> {
-            navigator.changeState(new OptionsMenuState(gui, navigator));
+        //change map
+        Button changemapBtn = new Button(new Position(40, 21), "RESTART/CHANGE MAP", () -> {
+            navigator.changeState(new ChooseMapMenuState(gui, navigator));
         }, Color.WHITE, Color.BLACK);
-        buttonManager.addButton(restartlevelBtn);
+        buttonManager.addButton(changemapBtn);
 
         //options
-        Button optionsBtn = new Button(new Position(40, 23), "OPTIONS", () -> {
+        Button optionsBtn = new Button(new Position(40, 24), "OPTIONS", () -> {
             navigator.pushState(new OptionsMenuState(gui, navigator));
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(optionsBtn);
 
-        //back to menu
-        Button backtomenuBtn = new Button(new Position(40, 26), "MAIN MENU", () -> {
-            navigator.clearHistory();
-            navigator.changeState(new MainMenuState(gui, navigator));
-        }, Color.WHITE, Color.BLACK);
-        buttonManager.addButton(backtomenuBtn);
-
         //exit game
-        Button exitgameBtn = new Button(new Position(40, 29), "EXIT GAME", () -> {
+        Button exitgameBtn = new Button(new Position(40, 27), "EXIT GAME", () -> {
             navigator.quit();
         },Color.WHITE, Color.BLACK);
         buttonManager.addButton(exitgameBtn);
