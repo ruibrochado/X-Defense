@@ -44,10 +44,10 @@ public class MapState extends StateWithButtons {
     public MapState(GUI gui, Navigator navigator, MapNumber mapNumber) throws IOException {
         super(gui, navigator);
         this.arena = new Arena(70,40);
-        this.waveManager = new WaveManager(arena);
         this.enemyViewer = new EnemyViewer();
 
         MapModel mapModel = new MapModel(mapNumber);
+        this.waveManager = new WaveManager(arena,mapModel.getCurrentRoute());
         this.session = new GameSession(mapModel, new TowerFactory());
         this.controller = new MapController(session);
         this.mapViewer = new MapViewer(mapModel, new Position(0, 0));

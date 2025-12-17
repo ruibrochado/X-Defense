@@ -14,10 +14,12 @@ public class WaveManager {
     private final Queue<EnemyType> spawnQueue;
     private int timeSinceLastSpawn;
     private final int SPAWN_INTERVAL = 1000; // 1 segundo (1000ms) entre inimigos
+    private final List<Position> currentPath;
 
-    public WaveManager(Arena arena) {
+    public WaveManager(Arena arena, List<Position> path) {
         this.arena = arena;
         this.timeSinceLastSpawn = 0;
+        this.currentPath = path;
 
         this.waves = new ArrayList<>();
         this.spawnQueue = new LinkedList<>();
@@ -72,9 +74,9 @@ public class WaveManager {
     private void spawnEnemy() {
         if(spawnQueue.isEmpty()) return;
 
-        //poll dá return no primeiro membro da poll
+        //poll returns first member of the queue
         EnemyType type = spawnQueue.poll();
-        Enemy newEnemy = new Enemy(type);
+        Enemy newEnemy = new Enemy(type,currentPath);
         // adiciona inimigo à arena
         arena.addEnemy(newEnemy);
     }
