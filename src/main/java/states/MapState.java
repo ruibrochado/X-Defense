@@ -3,7 +3,10 @@ package states;
 import controller.MapController;
 import gui.Button;
 import gui.GUI;
+import model.Arena;
 import model.Position;
+import model.tower.Tower;
+import model.WaveManager;
 import model.game.GameSession;
 import model.map.MapModel;
 import model.map.MapNumber;
@@ -11,6 +14,8 @@ import model.tower.Tower;
 import model.tower.TowerFactory;
 import model.tower.TowerType;
 import viewer.Color;
+import viewer.game.*;
+import viewer.menu.FinalMenuViewer;
 import viewer.game.HudViewer;
 import viewer.game.MapViewer;
 import viewer.game.RangeOverlayViewer;
@@ -24,6 +29,13 @@ public class MapState extends StateWithButtons {
     private final MapViewer mapViewer;
     private final TowerViewer towerViewer;
     private final HudViewer hudViewer;
+    private final Arena arena;
+    private final WaveManager waveManager;
+    private final EnemyViewer enemyViewer;
+
+    private int coins = 500;
+    private int wave = 1;
+    private int baseHp = 100;
     private final GameSession session;
     private final MapController controller;
     private final RangeOverlayViewer rangeOverlayViewer;
@@ -31,6 +43,10 @@ public class MapState extends StateWithButtons {
 
     public MapState(GUI gui, Navigator navigator, MapNumber mapNumber) throws IOException {
         super(gui, navigator);
+        this.arena = new Arena(70,40);
+        this.waveManager = new WaveManager(arena);
+        this.enemyViewer = new EnemyViewer();
+
         MapModel mapModel = new MapModel(mapNumber);
         this.session = new GameSession(mapModel, new TowerFactory());
         this.controller = new MapController(session);
@@ -41,6 +57,34 @@ public class MapState extends StateWithButtons {
 
         //when everything is created/done, initialize buttons
         initButtons();
+    }
+
+    @Override
+    public void step(long time) {
+        waveManager.update();
+
+        arena.update(time);
+
+        int damage = arena.getDamageTakenThisFrame();
+
+        //adicionar dano recebido (inimigos chegaram ao fim)
+        if (damage > 0) {
+            this.baseHp -= damage;
+            if (this.baseHp <= 0){
+                navigator.changeState(new GameOverMenuState(gui,navigator));
+            }
+        }
+
+        //adicionar moedas
+        int earned = arena.getCoinsEarnedThisFrame();
+        this.coins += earned;
+
+        //se não existirem mais waves e esta tiver acabado -> vitória
+        if (!waveManager.isWaveActive()){
+            if (!waveManager.hasNextWave()){
+                navigator.changeState(new LevelWonMenuState(gui, navigator));
+            }
+        }
     }
 
     @Override
@@ -62,8 +106,15 @@ public class MapState extends StateWithButtons {
             towerViewer.draw(gui, t);
         }
 
-        //draw UI
-        hudViewer.draw(gui, session.getWave(), session.getBaseHp(), session.getCoins());
+        for (model.Enemy enemy : arena.getEnemies()) {
+            enemyViewer.draw(gui, enemy);
+        }
+
+        //desenhar UI
+        hudViewer.draw(gui, wave, baseHp, session.getCoins());
+        drawButtons();
+        //tirar pq é repetido
+        //hudViewer.draw(gui, session.getWave(), session.getBaseHp(), session.getCoins());
     }
 
     @Override
@@ -133,9 +184,17 @@ public class MapState extends StateWithButtons {
         buttonManager.addButton(aoetowerBtn);
 
 
-        //button to start enemy wave
+        //botao para começar a wave
         Button startBtn = new Button(new Position(78, 33), "START", () -> {
-            //to be implemented
+            // só deixa se já tiver acabado a wave anterior
+            if (!waveManager.isWaveActive()) {
+                waveManager.startNextWave();
+
+                // atualiza a variavel local wave
+                this.wave = waveManager.getCurrentWaveNumber();
+            } else {
+                System.out.println("Espere a wave acabar!");
+            }
         }, Color.BLACK,Color.WHITE);
         buttonManager.addButton(startBtn);
     }

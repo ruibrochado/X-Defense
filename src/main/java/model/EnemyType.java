@@ -3,24 +3,26 @@ package model;
 import viewer.Color;
 
 public enum EnemyType {
-    RED(Color.RED, 1, 5), // Color, speed, health
-    BLUE(Color.BLUE, 1, 10),
-    GREEN(Color.GREEN, 2, 20);
-    private final Color color;
+    RED(1, 1, 5), // Color, speed, health
+    BLUE(2, 2, 10),
+    GREEN(4, 4, 20),
+    YELLOW(6, 4, 20);
     private final int speed;
     private final int maxHealth;
-    //private final int reward;
+    private final int reward;
 
-    EnemyType(Color color, int speed, int maxHealth) {
-        this.color = color;
+    EnemyType(int speed, int maxHealth, int reward) {
         this.speed = speed;
         this.maxHealth = maxHealth;
-        //this.reward = reward;
+        this.reward = reward;
     }
 
     // Getters
-    public Color getColor() { return color; }
     public int getSpeed() { return speed; }
     public int getMaxHealth() { return maxHealth; }
-    //public int getReward() { return reward; }
+    public int getReward() { return reward; }
+
+    public int getMoveDelay() {
+        return 100 / speed;
+    }
 }
