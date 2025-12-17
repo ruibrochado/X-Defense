@@ -1,67 +1,85 @@
 package model;
 
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Queue;
+
 public class WaveManager {
     private final Arena arena;
 
     // configurações da wave
-    private int currentWave = 0;
-    private int enemiesToSpawn;   // quantos faltam nascer nesta onda
+    private int currentWave = -1;
+    private final List<Wave> waves;
+    private final Queue<EnemyType> spawnQueue;
     private int timeSinceLastSpawn;
     private final int SPAWN_INTERVAL = 1000; // 1 segundo (1000ms) entre inimigos
 
     public WaveManager(Arena arena) {
         this.arena = arena;
-        this.enemiesToSpawn = 0;
         this.timeSinceLastSpawn = 0;
+
+        this.waves = new ArrayList<>();
+        this.spawnQueue = new LinkedList<>();
+
+        initWaves();
+    }
+
+    private void initWaves(){
+        this.waves.add(new Wave()
+                .addEnemy(EnemyType.RED,5));
+        this.waves.add(new Wave()
+                .addEnemy(EnemyType.BLUE,5));
+        this.waves.add(new Wave()
+                .addEnemy(EnemyType.GREEN,5)
+                .addEnemy(EnemyType.GREEN,5));
     }
 
     public void startNextWave() {
-        currentWave++; // passa para a próxima wave
+        if(currentWave + 1 <waves.size()){
+            currentWave++; // passa para a próxima wave
 
-        // cada wave tem 5 inimigos mais que a outra
-        int enemiesInThisWave = currentWave * 5;
+            Wave wave = waves.get(currentWave);
+            spawnQueue.addAll(wave.getEnemyList());
 
-        // Chama o startWave
-        startWave(enemiesInThisWave);
+            timeSinceLastSpawn = SPAWN_INTERVAL;
 
-        System.out.println("Wave " + currentWave + " começou");
+            System.out.println("Wave " + (currentWave+1) + " começou");
+        }
     }
 
     public int getCurrentWaveNumber() {
-        return currentWave;
+        return currentWave+1;
     }
 
-    // começa uma wave com numberofEnemies inimigos
-    public void startWave(int numberOfEnemies) {
-        this.enemiesToSpawn = numberOfEnemies;
-        this.timeSinceLastSpawn = SPAWN_INTERVAL; // Para spawnar o primeiro imediatamente
+    public boolean hasNextWave(){
+        return currentWave +1 < waves.size();
     }
 
     public void update() {
         // se não há inimigos para spawnar não faz nada
-        if (enemiesToSpawn <= 0) return;
+        if (spawnQueue.isEmpty()) return;
 
-        // Simulação de tempo (assumindo que o jogo roda a ~60fps ou updates fixos)
-        // Se o seu loop passa o deltaTime, use-o aqui.
-        // Se for fixo, podemos somar uma constante, ex: 1000/FPS (approx 16ms ou 33ms)
-        timeSinceLastSpawn += 33; // Assumindo ~30 updates por segundo
+        // assumir 30 fps todo confirmar com pacheco
+        timeSinceLastSpawn += 33;
 
         if (timeSinceLastSpawn >= SPAWN_INTERVAL) {
             spawnEnemy();
             timeSinceLastSpawn = 0;
-            enemiesToSpawn--;
         }
     }
 
     private void spawnEnemy() {
+        if(spawnQueue.isEmpty()) return;
 
-        Enemy newEnemy = new Enemy(EnemyType.RED);
-
+        //poll dá return no primeiro membro da poll
+        EnemyType type = spawnQueue.poll();
+        Enemy newEnemy = new Enemy(type);
         // adiciona inimigo à arena
         arena.addEnemy(newEnemy);
     }
 
     public boolean isWaveActive() {
-        return enemiesToSpawn > 0;
+        return !spawnQueue.isEmpty() || !arena.getEnemies().isEmpty();
     }
 }

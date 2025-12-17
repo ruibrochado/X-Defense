@@ -16,6 +16,6 @@ public class EnemyViewer {
             default:    color = Color.BLACK; break;
         }
 
-        gui.drawChar(enemy.getPosition(), 'X', color);
+        gui.drawText(enemy.getPosition(), "X", color, Color.BLACK);
     }
 }

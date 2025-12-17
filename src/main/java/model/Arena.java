@@ -8,6 +8,7 @@ public class Arena {
     private final int height;
     private List<Enemy> enemies;
     private int damageTakenThisFrame = 0;
+    private int coinsEarnedThisFrame = 0;
 
     public Arena(int width, int height) {
         this.width = width;
@@ -19,12 +20,15 @@ public class Arena {
         return damageTakenThisFrame;
     }
 
+    public int getCoinsEarnedThisFrame() {return coinsEarnedThisFrame;}
+
     public void update(long time) {
         damageTakenThisFrame = 0; // dá "reset" ao contador de dano do frame
+        coinsEarnedThisFrame = 0; // dá "reset" ao contador de moedas do frame
 
         // mover Inimigos
         for (Enemy enemy : enemies) {
-            enemy.move();
+            enemy.move(time);
         }
 
         // remove se o inimigo:
@@ -36,7 +40,8 @@ public class Arena {
             }
             //já morreu
             if (enemy.isDead()) {
-                // todo adicionar coins quando matar inimigo
+                //adicionar moedas
+                coinsEarnedThisFrame += enemy.getType().getReward();
                 return true; //remove da lista
             }
             return false; // mantém inimigo

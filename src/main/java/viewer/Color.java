@@ -9,7 +9,7 @@ public enum Color {
     GREEN(TextColor.Factory.fromString("#00FF00")),
     BLUE(TextColor.Factory.fromString("#0000FF")),
     BLUE1(TextColor.Factory.fromString("#464998")),
-    YELLOW(TextColor.Factory.fromString("#F7DA48git")),
+    YELLOW(TextColor.Factory.fromString("#F7DA48")),
     ;
 
     private final TextColor textColor;

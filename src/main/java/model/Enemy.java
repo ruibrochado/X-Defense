@@ -8,6 +8,9 @@ public class Enemy extends Element {
     private final EnemyType type;
     private int health; //vida atual
 
+    //controlo de tempo
+    private long lastMoveTime = 0;
+    private final int moveDelay;
     //lista completa
     private List<Position> path;
     //posição atual (na lista)
@@ -20,20 +23,25 @@ public class Enemy extends Element {
         this.type = type;
         this.health = type.getMaxHealth();
 
+        this.moveDelay = type.getMoveDelay();
         this.path = LevelOneRoute.getFullPath();
         this.pathIndex = 0;
     }
 
-    public void move() {
-        // verifica se ainda existe mais caminho
-        if (pathIndex < path.size() - 1) {
-            pathIndex++;
+    public void move(long currentTime) {
+        //verificar se já passou tempo suficiente para se mexer
+        if ( currentTime - lastMoveTime >= moveDelay){
+            // verifica se ainda existe mais caminho
+            if (pathIndex < path.size() - 1) {
+                pathIndex++;
 
-            // pega a próxima coordenada
-            Position nextPosition = path.get(pathIndex);
+                // pega a próxima coordenada
+                Position nextPosition = path.get(pathIndex);
 
-            // atualiza a posição
-            this.setPosition(nextPosition);
+                // atualiza a posição
+                this.setPosition(nextPosition);
+            }
+            this.lastMoveTime = currentTime;
         }
     }
 

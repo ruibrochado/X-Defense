@@ -27,7 +27,7 @@ public class Game {
         int fps = 60;
         int frameTime = 1000 / fps;
 
-        while (running) {
+        while (running) { try {
             long startTime = System.currentTimeMillis();
             GameState state = gamemanager.getState();
             if (state == null) break;
@@ -50,6 +50,13 @@ public class Game {
                 if (sleepTime > 0) Thread.sleep(sleepTime);
             } catch (InterruptedException ignored) {
             }
+        }
+        //ajudar no debug
+            catch (Exception e){
+            System.err.println("CRASH DETECTED:");
+            e.printStackTrace();
+            running = false;
+        }
         }
         gui.close();
     }

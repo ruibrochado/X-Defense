@@ -4,9 +4,9 @@ import viewer.Color;
 
 public enum EnemyType {
     RED(1, 1, 5), // Color, speed, health
-    BLUE(1, 2, 10),
-    GREEN(1, 4, 20),
-    YELLOW(1, 4, 20);
+    BLUE(2, 2, 10),
+    GREEN(4, 4, 20),
+    YELLOW(6, 4, 20);
     private final int speed;
     private final int maxHealth;
     private final int reward;
@@ -21,4 +21,8 @@ public enum EnemyType {
     public int getSpeed() { return speed; }
     public int getMaxHealth() { return maxHealth; }
     public int getReward() { return reward; }
+
+    public int getMoveDelay() {
+        return 100 / speed;
+    }
 }

@@ -9,10 +9,7 @@ import model.Tower;
 import model.WaveManager;
 import model.map.MapNumber;
 import viewer.Color;
-import viewer.game.HudViewer;
-import viewer.game.MapViewer;
-import viewer.game.SpriteViewer;
-import viewer.game.TowerViewer;
+import viewer.game.*;
 import viewer.menu.FinalMenuViewer;
 
 import java.io.IOException;
@@ -26,6 +23,7 @@ public class MapState extends StateWithButtons {
     private final HudViewer hudViewer;
     private final Arena arena;
     private final WaveManager waveManager;
+    private final EnemyViewer enemyViewer;
 
     private int coins = 500;
     private int wave = 1;
@@ -36,6 +34,7 @@ public class MapState extends StateWithButtons {
         super(gui, navigator);
         this.arena = new Arena(70,40);
         this.waveManager = new WaveManager(arena);
+        this.enemyViewer = new EnemyViewer();
 
         this.towerViewer = new TowerViewer();
         this.mapViewer = new MapViewer(mapNumber, new Position(0, 0));
@@ -53,10 +52,22 @@ public class MapState extends StateWithButtons {
 
         int damage = arena.getDamageTakenThisFrame();
 
+        //adicionar dano recebido (inimigos chegaram ao fim)
         if (damage > 0) {
             this.baseHp -= damage;
             if (this.baseHp <= 0){
                 navigator.changeState(new GameOverMenuState(gui,navigator));
+            }
+        }
+
+        //adicionar moedas
+        int earned = arena.getCoinsEarnedThisFrame();
+        this.coins += earned;
+
+        //se não existirem mais waves e esta tiver acabado -> vitória
+        if (!waveManager.isWaveActive()){
+            if (!waveManager.hasNextWave()){
+                navigator.changeState(new LevelWonMenuState(gui, navigator));
             }
         }
     }
@@ -66,6 +77,10 @@ public class MapState extends StateWithButtons {
         mapViewer.draw(gui);
         for (Tower tower : towers) {
             towerViewer.draw(gui, tower);
+        }
+
+        for (model.Enemy enemy : arena.getEnemies()) {
+            enemyViewer.draw(gui, enemy);
         }
 
         //desenhar UI
