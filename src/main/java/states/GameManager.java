@@ -59,11 +59,12 @@ public class GameManager implements Navigator {
         }
     }
 
-    private void activate(GameState state) {
-        this.gameState = state;
+    private void activate(GameState next) {
+        this.gameState = next;
 
-        if (state instanceof MouseClickListener listener) {
-            gui.setMouseClickListener(listener);
+        //only the active state receives mouse clicks
+        if (next instanceof MouseClickListener) {
+            gui.setMouseClickListener((MouseClickListener) next);
         } else {
             gui.setMouseClickListener(null);
         }

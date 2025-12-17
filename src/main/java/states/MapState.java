@@ -44,8 +44,18 @@ public class MapState extends StateWithButtons {
 
     @Override
     public void step(long time) {
-        FrameResult r = session.update(time);
+        GUI.ACTION action = GUI.ACTION.NONE;
+        try {
+            action = gui.getNextAction();
+        } catch (IOException e) {
+            // Ignore input errors for this tick
+        }
 
+        if (action == GUI.ACTION.PAUSE) {
+            navigator.pushState(new PauseMenuState(gui, navigator));
+        }
+
+        FrameResult r = session.update(time);
         if (r.baseDestroyed) {
             navigator.changeState(new GameOverMenuState(gui, navigator));
             return;
@@ -92,6 +102,8 @@ public class MapState extends StateWithButtons {
             return;
         }
 
+        //ignore clicks outside the map bounds
+        if (clickPos.getX() < 0) return;
         if (clickPos.getY() < 0 || clickPos.getY() >= mapH) return;
 
         controller.onMapClick(new Position(clickPos.getX(), clickPos.getY()));
