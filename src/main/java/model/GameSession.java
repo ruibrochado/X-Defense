@@ -43,7 +43,6 @@ public class GameSession {
     public int getTotalWaves() { return waveManager.getTotalWaves(); }
     public int getBaseHp() { return baseHp; }
 
-
     public List<Tower> getTowersSnapshot() {
         return Collections.unmodifiableList(new ArrayList<>(towers));
     }

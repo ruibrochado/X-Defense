@@ -1,8 +1,8 @@
 package ModelTest;
 
 import model.CloseRangeTower;
-import model.Enemy;
-import model.EnemyType;
+import model.enemy.Enemy;
+import model.enemy.EnemyType;
 import model.Position;
 import org.junit.jupiter.api.Test;
 
