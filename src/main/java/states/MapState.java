@@ -115,7 +115,7 @@ public class MapState extends StateWithButtons {
 
         //desenhar UI
         //hudViewer.draw(gui, wave, baseHp, session.getCoins());
-        drawButtons();
+        //drawButtons();
         //tirar pq é repetido
         hudViewer.draw(gui, session.getWave(), session.getBaseHp(), session.getCoins());
     }
@@ -126,7 +126,7 @@ public class MapState extends StateWithButtons {
         int mapH = session.getMap().getHeight();
 
         if (clickPos.getX() >= mapW) {
-            buttonManager.handleMouseClick(clickPos);
+            super.onMouseClick(clickPos);
             return;
         }
 

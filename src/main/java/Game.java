@@ -34,7 +34,7 @@ public class Game {
 
             state.step(startTime);
 
-            state.menu();
+            state.render();
 
             GUI.ACTION action = gui.getNextAction();
             state.keyPressed(action);
