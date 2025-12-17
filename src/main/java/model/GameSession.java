@@ -32,7 +32,7 @@ public class GameSession {
         this.map = map;
         this.towerFactory = towerFactory;
         this.arena = new Arena(arenaWidth, arenaHeight);
-        this.waveManager = new WaveManager(arena);
+        this.waveManager = new WaveManager(arena, map.getPathStrategy());
     }
 
     public MapModel getMap() { return map; }

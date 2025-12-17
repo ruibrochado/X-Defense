@@ -2,6 +2,7 @@ package model;
 
 import model.enemy.Enemy;
 import model.enemy.EnemyType;
+import model.map.route.strategy.PathStrategy;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -10,16 +11,17 @@ import java.util.Queue;
 
 public class WaveManager {
     private final Arena arena;
+    private final PathStrategy pathStrategy;
 
-    // configurações da wave
     private int currentWave = -1;
     private final List<Wave> waves;
     private final Queue<EnemyType> spawnQueue;
-    private long timeSinceLastSpawn = 0;
-    private final long SPAWN_INTERVAL = 1000; // 1 segundo (1000ms) entre inimigos
+    private double timeSinceLastSpawn = 0;
+    private final long SPAWN_INTERVAL = 1000;
 
-    public WaveManager(Arena arena) {
+    public WaveManager(Arena arena, PathStrategy strategy) {
         this.arena = arena;
+        this.pathStrategy = strategy;
         this.waves = new ArrayList<>();
         this.spawnQueue = new LinkedList<>();
 
@@ -32,8 +34,9 @@ public class WaveManager {
         this.waves.add(new Wave().addEnemy(EnemyType.GREEN,5).addEnemy(EnemyType.YELLOW,5));
     }
 
-    public boolean canStartNextWave() {return hasNextWave() && !isWaveActive();}
-
+    public boolean canStartNextWave() {
+        return hasNextWave() && !isWaveActive();
+    }
 
     public boolean startNextWave() {
         if (!canStartNextWave()) {
@@ -41,7 +44,7 @@ public class WaveManager {
             return false;
         }
 
-        currentWave++; // passa para a próxima wave
+        currentWave++;
         spawnQueue.clear();
         spawnQueue.addAll(waves.get(currentWave).getEnemyList());
 
@@ -52,10 +55,8 @@ public class WaveManager {
     }
 
     public void update(double t_ms) {
-        // se não há inimigos para spawnar não faz nada
         if (spawnQueue.isEmpty()) return;
 
-        // assumir 30 fps todo confirmar com pacheco
         timeSinceLastSpawn += t_ms;
 
         while (timeSinceLastSpawn >= SPAWN_INTERVAL && !spawnQueue.isEmpty()) {
@@ -63,10 +64,12 @@ public class WaveManager {
             timeSinceLastSpawn -= SPAWN_INTERVAL;
         }
     }
+
     private void spawnOne() {
         EnemyType type = spawnQueue.poll();
         if (type == null) return;
-        arena.addEnemy(new Enemy(type));
+
+        arena.addEnemy(new Enemy(type, pathStrategy.getPath()));
     }
 
     public boolean isWaveActive() {

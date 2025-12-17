@@ -2,6 +2,7 @@ package states;
 
 import gui.Button;
 import gui.GUI;
+import gui.MouseClickListener;
 import model.Position;
 import model.map.MapNumber;
 import viewer.Color;
@@ -10,7 +11,7 @@ import viewer.menu.PauseMenuViewer;
 
 import java.io.IOException;
 
-public class PauseMenuState extends StateWithButtons {
+public class PauseMenuState extends StateWithButtons implements MouseClickListener {
     private final PauseMenuViewer viewer;
 
     public PauseMenuState(GUI gui, Navigator navigator) {
@@ -64,6 +65,13 @@ public class PauseMenuState extends StateWithButtons {
     protected void drawBackground() throws IOException {
         viewer.draw(gui);
     }
+
+    /*
+    @Override
+    public void onMouseClick(Position mousePosition) {
+        handleButtonsClick(mousePosition);
+    }
+    */
 
     @Override
     public void keyPressed(GUI.ACTION action) {

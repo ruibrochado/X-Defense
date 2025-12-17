@@ -1,25 +1,48 @@
 package model.map;
 
 import model.Position;
+import model.map.route.LevelOneRoute;
+import model.map.route.LevelThreeRoute;
+import model.map.route.LevelTwoRoute;
+import model.map.route.strategy.FixedPathStrategy;
+import model.map.route.strategy.MapThreeStrategy;
+import model.map.route.strategy.PathStrategy;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.List;
 
 public class MapModel {
     private MapNumber currentMap;
     private BufferedImage sprite;
     private boolean[][] buildable;
+    private PathStrategy pathStrategy;
 
     public MapModel(MapNumber initialMap) throws IOException {
         setMap(initialMap);
     }
 
+    public PathStrategy getPathStrategy(){
+        return pathStrategy;
+    }
 
     public void setMap(MapNumber newMap) throws IOException {
         this.currentMap = newMap;
         this.sprite = loadSprite(newMap.getResourcePath());
+
+        switch (newMap) {
+            case MAP1 :
+                this.pathStrategy = new FixedPathStrategy(new LevelOneRoute().getFullPath());
+                break;
+            case MAP2 :
+                this.pathStrategy = new FixedPathStrategy(new LevelTwoRoute().getFullPath());
+                break;
+            case MAP3 :
+                this.pathStrategy = new MapThreeStrategy();
+                break;
+        }
 
         buildable = new boolean[sprite.getHeight()][sprite.getWidth()];
         for (int y = 0; y < sprite.getHeight(); y++) {

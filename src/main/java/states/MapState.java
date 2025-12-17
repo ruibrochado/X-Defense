@@ -3,18 +3,23 @@ package states;
 import controller.MapController;
 import gui.Button;
 import gui.GUI;
+import model.Arena;
 import model.FrameResult;
 import model.Position;
 import model.enemy.Enemy;
+import model.tower.Tower;
 import model.GameSession;
 import model.map.MapModel;
 import model.map.MapNumber;
-import model.tower.Tower;
 import model.tower.TowerFactory;
 import model.tower.TowerType;
 import model.tower.upgrade.UpgradeType;
 import viewer.Color;
 import viewer.game.*;
+import viewer.game.HudViewer;
+import viewer.game.MapViewer;
+import viewer.game.RangeOverlayViewer;
+import viewer.game.TowerViewer;
 
 import java.io.IOException;
 import java.util.List;
@@ -44,12 +49,22 @@ public class MapState extends StateWithButtons {
         this.hudViewer = new HudViewer();
         this.rangeOverlayViewer = new RangeOverlayViewer();
 
-        //when everything is created/done, initialize buttons
         initButtons();
     }
 
     @Override
     public void step(long time) {
+        GUI.ACTION action = GUI.ACTION.NONE;
+        try {
+            action = gui.getNextAction();
+        } catch (IOException e) {
+            // Ignore input errors for this tick
+        }
+
+        if (action == GUI.ACTION.PAUSE) {
+            navigator.pushState(new PauseMenuState(gui, navigator));
+        }
+
         FrameResult r = session.update(time);
 
         if (r.baseDestroyed) {
@@ -65,7 +80,7 @@ public class MapState extends StateWithButtons {
     @Override
     protected void drawBackground() throws IOException {
         mapViewer.draw(gui);
-        drawSelectedTowerOverlay();
+
         if (controller.getPlacingType() != null && controller.getPreview() != null) {
             Color overlay = controller.isInvalidBlinkOn() ? Color.RED : Color.GREY;
             rangeOverlayViewer.draw(gui, session.getMap().getWidth(), session.getMap().getHeight(),
@@ -117,6 +132,8 @@ public class MapState extends StateWithButtons {
             return;
         }
 
+        //ignore clicks outside the map bounds
+        if (clickPos.getX() < 0) return;
         if (clickPos.getY() < 0 || clickPos.getY() >= mapH) return;
 
         controller.onMapClick(new Position(clickPos.getX(), clickPos.getY()));
@@ -128,10 +145,6 @@ public class MapState extends StateWithButtons {
             case MAP1 -> setMapSafe(MapNumber.MAP1);
             case MAP2 -> setMapSafe(MapNumber.MAP2);
             case MAP3 -> setMapSafe(MapNumber.MAP3);
-            case CANCELTower -> controller.cancelTower();
-
-            //temporary implementation
-            //case QUIT -> navigator.quit();
             case PLAY -> navigator.startMap(MapNumber.MAP1);
             case PAUSE  ->  navigator.pushState(new PauseMenuState(gui, navigator));
             //case OPTIONS -> navigator.changeState(new OptionsMenuState(gui, navigator));
@@ -151,14 +164,12 @@ public class MapState extends StateWithButtons {
 
     @Override
     protected void setupButtons() {
-        //close-range tower button
-        Button closerangetowerBtn = new Button(new Position(75, 7), "CLOSE-RANGE", () -> {
+        Button closerangetowerBtn = new Button(new Position(76, 15), "CLOSE-RANGE", () -> {
             controller.selectTower(TowerType.CLOSE_RANGE);
             System.out.println("Modo de colocação: Close-range Tower (click to preview, click again to place)");
         }, Color.BLACK, Color.WHITE);
         buttonManager.addButton(closerangetowerBtn);
 
-        //long-range tower button
         Button longrangetowerBtn = new Button(new Position(75, 11), "LONG-RANGE ", () -> {
             controller.selectTower(TowerType.LONG_RANGE);
             System.out.println("Modo de colocação: Long-range Tower");
