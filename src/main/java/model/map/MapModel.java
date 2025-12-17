@@ -4,6 +4,9 @@ import model.Position;
 import model.map.route.LevelOneRoute;
 import model.map.route.LevelThreeRoute;
 import model.map.route.LevelTwoRoute;
+import model.map.route.strategy.FixedPathStrategy;
+import model.map.route.strategy.MapThreeStrategy;
+import model.map.route.strategy.PathStrategy;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -15,14 +18,14 @@ public class MapModel {
     private MapNumber currentMap;
     private BufferedImage sprite;
     private boolean[][] buildable;
-    private List<Position> currentRoute;
+    private PathStrategy pathStrategy;
 
     public MapModel(MapNumber initialMap) throws IOException {
         setMap(initialMap);
     }
 
-    public List<Position> getCurrentRoute(){
-        return currentRoute;
+    public PathStrategy getPathStrategy(){
+        return pathStrategy;
     }
 
     public void setMap(MapNumber newMap) throws IOException {
@@ -31,13 +34,13 @@ public class MapModel {
 
         switch (newMap) {
             case MAP1 :
-                this.currentRoute = new LevelOneRoute().getFullPath();
+                this.pathStrategy = new FixedPathStrategy(new LevelOneRoute().getFullPath());
                 break;
             case MAP2 :
-                this.currentRoute = new LevelTwoRoute().getFullPath();
+                this.pathStrategy = new FixedPathStrategy(new LevelTwoRoute().getFullPath());
                 break;
             case MAP3 :
-                this.currentRoute = new LevelThreeRoute().getFullPath();
+                this.pathStrategy = new MapThreeStrategy();
                 break;
         }
 
