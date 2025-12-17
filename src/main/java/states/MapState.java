@@ -98,7 +98,7 @@ public class MapState extends StateWithButtons {
 
         String msg = controller.getUiMessage();
         if (msg != null) {
-            gui.drawText(new Position(77,30), msg, Color.RED, Color.BLACK);
+            gui.drawText(new Position(78,30), msg, Color.RED, Color.BLACK);
         }
 
         updateStartButton();
