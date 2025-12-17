@@ -160,6 +160,17 @@ public class LanternaGUI implements GUI {
 
     @Override
     public void drawChar(Position position, char c, Color color) {
+        TextColor bg = null;
+        try {
+            TextCharacter back = screen.getBackCharacter(
+                    new TerminalPosition(position.getX(), position.getY())
+            );
+            if (back != null) bg = back.getBackgroundColor();
+        } catch (Exception ignored) {
+        }
+
+        if (bg != null) graphics.setBackgroundColor(bg);
+
         graphics.setForegroundColor(color.toTextColor());
         graphics.putString(position.getX(), position.getY(), String.valueOf(c));
     }
