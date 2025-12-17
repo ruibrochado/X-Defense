@@ -1,4 +1,4 @@
-package model.tower.upgrades;
+package model.tower.upgrade;
 
 public interface TowerUpgradePolicy {
     int maxLevel();

@@ -1,6 +1,6 @@
-package model.tower.upgrades;
+package model.tower.upgrade;
 
-public class CloseRangeUpgradePolicy {
+public class CloseRangeUpgradePolicy implements TowerUpgradePolicy {
     private static final int MAX = 3;
 
     private static final double[] DMG_MUL = {1.00, 1.35, 1.70, 2.10};

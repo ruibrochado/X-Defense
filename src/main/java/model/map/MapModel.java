@@ -36,10 +36,6 @@ public class MapModel {
                     continue;
                 }
 
-                if (x == 10 && y == 10) {
-                    System.out.printf("RGB=%06X%n", (argb & 0x00FFFFFF));
-                }
-
                 int rgb = argb & 0x00FFFFFF; // 0xRRGGBB
                 buildable[y][x] = !currentMap.getForbiddenRgb().contains(rgb);
             }

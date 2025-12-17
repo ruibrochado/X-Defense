@@ -224,6 +224,8 @@ public class LanternaGUI implements GUI {
                     return ACTION.LEFTVOLUME; //temporary implementation
                 case '5':
                     return ACTION.RIGHTVOLUME; //temporary implementation
+                case 'x':
+                    return ACTION.CANCELTower;
                 default:
                     break;
             }

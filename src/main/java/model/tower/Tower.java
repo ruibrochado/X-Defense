@@ -4,7 +4,7 @@ import model.Element;
 import model.enemy.Enemy;
 import model.Position;
 import model.tower.strategy.AttackStrategy;
-import model.tower.upgrades.UpgradeType;
+import model.tower.upgrade.UpgradeType;
 
 import java.util.List;
 

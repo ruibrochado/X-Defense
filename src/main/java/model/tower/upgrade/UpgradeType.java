@@ -1,4 +1,4 @@
-package model.tower.upgrades;
+package model.tower.upgrade;
 
 public enum UpgradeType {
     DAMAGE,

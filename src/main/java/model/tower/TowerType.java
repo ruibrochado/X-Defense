@@ -1,9 +1,9 @@
 package model.tower;
 
-import model.tower.upgrades.AoeUpgradePolicy;
-import model.tower.upgrades.CloseRangeUpgradePolicy;
-import model.tower.upgrades.LongRangeUpgradePolicy;
-import model.tower.upgrades.TowerUpgradePolicy;
+import model.tower.upgrade.AoeUpgradePolicy;
+import model.tower.upgrade.CloseRangeUpgradePolicy;
+import model.tower.upgrade.LongRangeUpgradePolicy;
+import model.tower.upgrade.TowerUpgradePolicy;
 import viewer.Color;
 import model.tower.strategy.*;
 

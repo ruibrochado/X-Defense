@@ -1,4 +1,4 @@
-package model.game;
+package model;
 
 import model.*;
 import model.enemy.Enemy;
@@ -6,7 +6,7 @@ import model.map.MapModel;
 import model.tower.Tower;
 import model.tower.TowerFactory;
 import model.tower.TowerType;
-import model.tower.upgrades.UpgradeType;
+import model.tower.upgrade.UpgradeType;
 
 import java.util.ArrayList;
 import java.util.Collections;

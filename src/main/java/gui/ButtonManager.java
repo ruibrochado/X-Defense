@@ -45,7 +45,8 @@ public class ButtonManager {
             }
         }
         if (activeButton != null) {
-            placementPosition = clickPos;
+            activeButton.setActive(false);
+            activeButton = null;
         }
     }
 
