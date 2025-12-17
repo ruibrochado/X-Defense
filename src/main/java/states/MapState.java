@@ -5,7 +5,6 @@ import gui.Button;
 import gui.GUI;
 import model.Arena;
 import model.Position;
-import model.tower.Tower;
 import model.WaveManager;
 import model.game.GameSession;
 import model.map.MapModel;
@@ -33,9 +32,9 @@ public class MapState extends StateWithButtons {
     private final WaveManager waveManager;
     private final EnemyViewer enemyViewer;
 
-    private int coins = 500;
-    private int wave = 1;
-    private int baseHp = 100;
+    //private int coins = 500;
+    //private int wave = 1;
+    //private int baseHp = 100;
     private final GameSession session;
     private final MapController controller;
     private final RangeOverlayViewer rangeOverlayViewer;
@@ -69,15 +68,19 @@ public class MapState extends StateWithButtons {
 
         //adicionar dano recebido (inimigos chegaram ao fim)
         if (damage > 0) {
-            this.baseHp -= damage;
-            if (this.baseHp <= 0){
+            session.applyDamage(damage);
+            //this.baseHp -= damage;
+            //if (this.baseHp <= 0){
+            if (session.isGameOver()) {
                 navigator.changeState(new GameOverMenuState(gui,navigator));
+                return;
             }
         }
 
         //adicionar moedas
         int earned = arena.getCoinsEarnedThisFrame();
-        this.coins += earned;
+        //this.coins += earned;
+        session.addCoins(earned);
 
         //se não existirem mais waves e esta tiver acabado -> vitória
         if (!waveManager.isWaveActive()){
@@ -111,10 +114,10 @@ public class MapState extends StateWithButtons {
         }
 
         //desenhar UI
-        hudViewer.draw(gui, wave, baseHp, session.getCoins());
+        //hudViewer.draw(gui, wave, baseHp, session.getCoins());
         drawButtons();
         //tirar pq é repetido
-        //hudViewer.draw(gui, session.getWave(), session.getBaseHp(), session.getCoins());
+        hudViewer.draw(gui, session.getWave(), session.getBaseHp(), session.getCoins());
     }
 
     @Override
@@ -152,12 +155,11 @@ public class MapState extends StateWithButtons {
         }
     }
 
-
-
     private void setMapSafe(MapNumber n) {
         try {
             session.getMap().setMap(n);
         } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 
@@ -189,9 +191,9 @@ public class MapState extends StateWithButtons {
             // só deixa se já tiver acabado a wave anterior
             if (!waveManager.isWaveActive()) {
                 waveManager.startNextWave();
-
+                session.setWave(waveManager.getCurrentWaveNumber());
                 // atualiza a variavel local wave
-                this.wave = waveManager.getCurrentWaveNumber();
+                //this.wave = waveManager.getCurrentWaveNumber();
             } else {
                 System.out.println("Espere a wave acabar!");
             }

@@ -31,6 +31,22 @@ public class GameSession {
     public int getWave() { return wave; }
     public int getBaseHp() { return baseHp; }
 
+    public void addCoins(int amount){
+        if (amount > 0) coins += amount;
+    }
+
+    public void applyDamage(int damage){
+        if (damage > 0) baseHp -= damage;
+    }
+
+    public void setWave(int waveNumber){
+        if (waveNumber >= 1) this.wave = waveNumber;
+    }
+
+    public boolean isGameOver() {
+        return baseHp<=0;
+    }
+
     public List<Tower> getTowersSnapshot() {
         return Collections.unmodifiableList(new ArrayList<>(towers));
     }

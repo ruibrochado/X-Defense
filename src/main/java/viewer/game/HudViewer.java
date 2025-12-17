@@ -33,5 +33,7 @@ public class HudViewer {
         //coins
         coinViewer.draw(gui);
         gui.drawText(COIN_VALUE_POS, String.valueOf(coins), Color.WHITE, Color.BLACK);
+
+        //gui.drawText(new Position(75, 5), "--------------", Color.WHITE, Color.BLACK);
     }
 }
