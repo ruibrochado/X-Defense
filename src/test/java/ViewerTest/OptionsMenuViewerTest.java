@@ -1,25 +1,38 @@
 import gui.GUI;
 import model.Position;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
-import viewer.Color;
-import viewer.menu.OptionsMenuViewer;
-import java.io.IOException;
+
+import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
+import viewer.Color;
+import viewer.MenuImages;
+import viewer.menu.OptionsMenuViewer;
+
+import java.io.IOException;
+
 public class OptionsMenuViewerTest {
+
     @Test
-    public void testOptionsMenu() throws IOException {
-        GUI gui = Mockito.mock(GUI.class);
-        OptionsMenuViewer viewer = new OptionsMenuViewer(gui);
-        viewer.draw();
+    public void testDrawRendersPixels() throws IOException {
+        GUI gui = mock(GUI.class);
 
-        verify(gui).clear();
+        OptionsMenuViewer viewer = new OptionsMenuViewer(MenuImages.OPTIONS, new Position(0, 0));
+        viewer.draw(gui);
 
-        verify(gui).drawText(any(Position.class), eq("OPTIONS"), eq(Color.WHITE), eq(Color.BLACK));
+        verify(gui, atLeastOnce()).drawPixel(any(Position.class), anyInt(), anyInt(), anyInt());
+        verify(gui, never()).clear();
+        verify(gui, never()).refresh();
+    }
 
-        verify(gui, times(1)).drawText(any(Position.class), anyString(), any(Color.class), any(Color.class));
+    @Test
+    public void testDrawVolumeBarDrawsText() throws IOException {
+        GUI gui = mock(GUI.class);
 
-        verify(gui).refresh();
+        OptionsMenuViewer viewer = new OptionsMenuViewer(MenuImages.OPTIONS, new Position(0, 0));
+        viewer.drawVolumeBar(gui, 50);
+
+        verify(gui).drawText(eq(new Position(43, 18)), eq("MUSIC"), eq(Color.WHITE), eq(Color.BLACK));
+        verify(gui).drawText(eq(new Position(35, 20)), contains("50%"), eq(Color.WHITE), eq(Color.BLACK));
     }
 }

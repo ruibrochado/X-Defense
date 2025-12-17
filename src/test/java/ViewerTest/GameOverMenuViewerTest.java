@@ -1,8 +1,7 @@
 import gui.GUI;
 import model.Position;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
-import viewer.Color;
+import viewer.MenuImages;
 import viewer.menu.GameOverMenuViewer;
 
 import java.io.IOException;
@@ -13,17 +12,14 @@ import static org.mockito.Mockito.*;
 public class GameOverMenuViewerTest {
 
     @Test
-    public void testGameOverMenu() throws IOException {
-        GUI gui = Mockito.mock(GUI.class);
-        GameOverMenuViewer viewer = new GameOverMenuViewer(gui);
-        viewer.draw();
+    public void testGameOverMenuDrawRendersPixels() throws IOException {
+        GUI gui = mock(GUI.class);
 
-        verify(gui).clear();
+        GameOverMenuViewer viewer = new GameOverMenuViewer(MenuImages.GAMEOVER, new Position(0, 0));
+        viewer.draw(gui);
 
-        verify(gui).drawText(any(Position.class), eq("GAME OVER"), eq(Color.RED), eq(Color.BLACK));
-
-        verify(gui, times(1)).drawText(any(Position.class), anyString(), any(Color.class), any(Color.class));
-
-        verify(gui).refresh();
+        verify(gui, atLeastOnce()).drawPixel(any(Position.class), anyInt(), anyInt(), anyInt());
+        verify(gui, never()).clear();
+        verify(gui, never()).refresh();
     }
 }

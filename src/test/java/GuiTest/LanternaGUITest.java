@@ -124,11 +124,11 @@ public class LanternaGUITest {
         when(threeKey.getKeyType()).thenReturn(KeyType.Character);
         when(threeKey.getCharacter()).thenReturn('3');
 
-        KeyStroke uKey = mock(KeyStroke.class);
-        when(uKey.getKeyType()).thenReturn(KeyType.Character);
-        when(uKey.getCharacter()).thenReturn('x');
+        KeyStroke xKey = mock(KeyStroke.class);
+        when(xKey.getKeyType()).thenReturn(KeyType.Character);
+        when(xKey.getCharacter()).thenReturn('x');
 
-        when(screen.readInput())
+        when(screen.pollInput())
                 .thenReturn(escape)
                 .thenReturn(eof)
                 .thenReturn(qKey)
@@ -137,7 +137,7 @@ public class LanternaGUITest {
                 .thenReturn(oneKey)
                 .thenReturn(twoKey)
                 .thenReturn(threeKey)
-                .thenReturn(uKey)
+                .thenReturn(xKey)
                 .thenReturn(null);
 
         assertEquals(GUI.ACTION.PAUSE, gui.getNextAction());
@@ -148,14 +148,9 @@ public class LanternaGUITest {
         assertEquals(GUI.ACTION.MAP1, gui.getNextAction());
         assertEquals(GUI.ACTION.MAP2, gui.getNextAction());
         assertEquals(GUI.ACTION.MAP3, gui.getNextAction());
+        assertEquals(GUI.ACTION.CANCELTower, gui.getNextAction());
         assertEquals(GUI.ACTION.NONE, gui.getNextAction());
-        assertEquals(GUI.ACTION.QUIT, gui.getNextAction());
 
-        verify(screen, times(10)).readInput();
+        verify(screen, times(10)).pollInput();
     }
-
-
-
-
-
 }

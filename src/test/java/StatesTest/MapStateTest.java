@@ -1,63 +1,60 @@
 package states;
+
 import gui.GUI;
+import model.GameSession;
 import model.Position;
-import model.Tower;
 import model.map.MapNumber;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
-import viewer.Color;
-import viewer.game.MapViewer;
+
 import java.io.IOException;
 import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-import java.util.List;
-import static org.junit.jupiter.api.Assertions.*;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 public class MapStateTest {
 
     @Test
-    public void testDraw() throws IOException {
-        GUI gui = Mockito.mock(GUI.class);
-        MapViewer mapViewer = Mockito.mock(MapViewer.class);
-        MapState state = new MapState(gui, mapViewer);
-        state.menu();
+    public void testRenderCallsClearRefreshAndDrawsButtons() throws IOException {
+        GUI gui = mock(GUI.class);
+        Navigator navigator = mock(Navigator.class);
 
-        verify(gui).clear();
+        MapState state = new MapState(gui, navigator, MapNumber.MAP1);
 
-        verify(mapViewer).draw(gui);
+        state.render();
 
-        verify(gui).drawText(any(Position.class), eq("Q quit"),           eq(Color.RED), eq(Color.BLACK));
-        verify(gui).drawText(any(Position.class), eq("1,2,3 change map"), eq(Color.RED), eq(Color.BLACK));
-        verify(gui).drawText(any(Position.class), eq("P play menu"),      eq(Color.RED), eq(Color.BLACK));
-        verify(gui).drawText(any(Position.class), eq("O options menu"),   eq(Color.RED), eq(Color.BLACK));
-        verify(gui).drawText(any(Position.class), eq("ESC pause game"),   eq(Color.RED), eq(Color.BLACK));
-        verify(gui).drawText(any(Position.class), eq("L GameOver menu"),  eq(Color.RED), eq(Color.BLACK));
-        verify(gui).drawText(any(Position.class), eq("k PreGame menu"),   eq(Color.RED), eq(Color.BLACK));
+        verify(gui, times(1)).clear();
 
-        verify(gui, times(7)).drawText(any(Position.class), anyString(), any(Color.class), any(Color.class));
+        verify(gui).drawButton(any(Position.class), eq("CLOSE-RANGE"), anyBoolean(), any(), any());
+        verify(gui).drawButton(any(Position.class), eq("LONG-RANGE "), anyBoolean(), any(), any());
+        verify(gui).drawButton(any(Position.class), eq("    AOE    "), anyBoolean(), any(), any());
+        verify(gui).drawButton(any(Position.class), eq("START"), anyBoolean(), any(), any());
 
-        verify(gui).drawButton(any(Position.class), eq("TOWER"), anyBoolean(), any(Color.class), any(Color.class));
-
-        verify(gui).refresh();
+        verify(gui, times(1)).refresh();
     }
 
     @Test
-    public void testChangeCurrentMap() throws IOException {
-        GUI gui = Mockito.mock(GUI.class);
-        MapViewer mapViewer = Mockito.mock(MapViewer.class);
+    public void testChangeCurrentMap() throws Exception {
+        GUI gui = mock(GUI.class);
+        Navigator navigator = mock(Navigator.class);
 
-        MapState state = new MapState(gui, mapViewer);
+        MapState state = new MapState(gui, navigator, MapNumber.MAP1);
 
-        state.keyPressed(GUI.ACTION.MAP1);
+        GameSession session = getSession(state);
+        assertEquals(MapNumber.MAP1, session.getMap().getCurrentMap());
+
         state.keyPressed(GUI.ACTION.MAP2);
-        state.keyPressed(GUI.ACTION.MAP3);
+        assertEquals(MapNumber.MAP2, session.getMap().getCurrentMap());
 
-        verify(mapViewer).setMap(MapNumber.MAP1);
-        verify(mapViewer).setMap(MapNumber.MAP2);
-        verify(mapViewer).setMap(MapNumber.MAP3);
+        state.keyPressed(GUI.ACTION.MAP3);
+        assertEquals(MapNumber.MAP3, session.getMap().getCurrentMap());
     }
 
+    private static GameSession getSession(MapState state) throws Exception {
+        Field f = MapState.class.getDeclaredField("session");
+        f.setAccessible(true);
+        return (GameSession) f.get(state);
+    }
 }
 

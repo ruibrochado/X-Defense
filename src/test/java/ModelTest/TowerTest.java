@@ -1,14 +1,20 @@
 import model.Position;
-import model.Tower;
+import model.tower.Tower;
+import model.tower.TowerFactory;
+import model.tower.TowerType;
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class TowerTest {
+
     @Test
-    public void SamePositionTest() {
+    public void samePositionTest() {
         Position position = new Position(1, 2);
-        Tower tower1 = new Tower(1, 2);
-        Tower tower2 = new Tower(position);
+
+        TowerFactory factory = new TowerFactory();
+        Tower tower1 = factory.create(TowerType.CLOSE_RANGE, new Position(1, 2));
+        Tower tower2 = factory.create(TowerType.CLOSE_RANGE, position);
 
         assertEquals(tower1.getPosition().getX(), tower2.getPosition().getX());
         assertEquals(tower1.getPosition().getY(), tower2.getPosition().getY());

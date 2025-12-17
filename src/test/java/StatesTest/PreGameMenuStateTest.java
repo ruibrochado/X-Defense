@@ -1,87 +1,78 @@
 package states;
 
 import gui.GUI;
+import model.map.MapNumber;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
-import java.lang.reflect.Field;
-import static org.junit.jupiter.api.Assertions.*;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.mockito.ArgumentMatchers.isA;
+import static org.mockito.Mockito.*;
 
 public class PreGameMenuStateTest {
 
     private GUI gui;
-    private GameManager gameManager;
+    private Navigator navigator;
 
     @BeforeEach
-    public void setUp() throws Exception {
-        Field instanceField = GameManager.class.getDeclaredField("gameManager");
-        instanceField.setAccessible(true);
-        instanceField.set(null, null);
-
-        gui = Mockito.mock(GUI.class);
-        gameManager = GameManager.get();
-        gameManager.init(gui);
+    public void setUp() {
+        gui = mock(GUI.class);
+        navigator = mock(Navigator.class);
     }
 
-
     @Test
-    public void keyPressedQuitStopsGame() {
-        PreGameMenuState state = new PreGameMenuState(gui);
-        gameManager.changeState(state);
+    public void keyPressedQuitCallsNavigatorQuit() {
+        PreGameMenuState state = new PreGameMenuState(gui, navigator);
 
         state.keyPressed(GUI.ACTION.QUIT);
 
-        assertFalse(gameManager.isRunning());
+        verify(navigator, times(1)).quit();
+        verifyNoMoreInteractions(navigator);
     }
 
     @Test
-    public void keyPressedPauseChangesToPauseMenuState() {
-        PreGameMenuState state = new PreGameMenuState(gui);
-        gameManager.changeState(state);
+    public void keyPressedPauseDoesNothing() {
+        PreGameMenuState state = new PreGameMenuState(gui, navigator);
 
         state.keyPressed(GUI.ACTION.PAUSE);
 
-        assertTrue(gameManager.getState() instanceof PauseMenuState);
+        verifyNoInteractions(navigator);
     }
 
     @Test
     public void keyPressedOptionsChangesToOptionsMenuState() {
-        PreGameMenuState state = new PreGameMenuState(gui);
-        gameManager.changeState(state);
+        PreGameMenuState state = new PreGameMenuState(gui, navigator);
 
-        state.keyPressed(GUI.ACTION.OPTIONS);
+        assertDoesNotThrow(() -> state.keyPressed(GUI.ACTION.OPTIONS));
 
-        assertTrue(gameManager.getState() instanceof OptionsMenuState);
+        verify(navigator, times(1)).changeState(isA(OptionsMenuState.class));
     }
 
     @Test
     public void keyPressedPreGameChangesToPreGameMenuState() {
-        PreGameMenuState state = new PreGameMenuState(gui);
-        gameManager.changeState(state);
+        PreGameMenuState state = new PreGameMenuState(gui, navigator);
 
-        state.keyPressed(GUI.ACTION.PREGAME);
+        assertDoesNotThrow(() -> state.keyPressed(GUI.ACTION.PREGAME));
 
-        assertTrue(gameManager.getState() instanceof PreGameMenuState);
+        verify(navigator, times(1)).changeState(isA(PreGameMenuState.class));
     }
 
     @Test
     public void keyPressedGameOverChangesToGameOverMenuState() {
-        PreGameMenuState state = new PreGameMenuState(gui);
-        gameManager.changeState(state);
+        PreGameMenuState state = new PreGameMenuState(gui, navigator);
 
-        state.keyPressed(GUI.ACTION.GAMEOVER);
+        assertDoesNotThrow(() -> state.keyPressed(GUI.ACTION.GAMEOVER));
 
-        assertTrue(gameManager.getState() instanceof GameOverMenuState);
+        verify(navigator, times(1)).changeState(isA(GameOverMenuState.class));
     }
 
     @Test
-    public void keyPressedPlayStartsMapAndChangesToMapState() {
-        PreGameMenuState state = new PreGameMenuState(gui);
-        gameManager.changeState(state);
+    public void keyPressedPlayStartsMap1() {
+        PreGameMenuState state = new PreGameMenuState(gui, navigator);
 
         state.keyPressed(GUI.ACTION.PLAY);
 
-        assertTrue(gameManager.getState() instanceof MapState);
+        verify(navigator, times(1)).startMap(MapNumber.MAP1);
+        verifyNoMoreInteractions(navigator);
     }
 }
