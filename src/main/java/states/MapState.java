@@ -54,16 +54,6 @@ public class MapState extends StateWithButtons {
 
     @Override
     public void step(long time) {
-        GUI.ACTION action = GUI.ACTION.NONE;
-        try {
-            action = gui.getNextAction();
-        } catch (IOException e) {
-            // Ignore input errors for this tick
-        }
-
-        if (action == GUI.ACTION.PAUSE) {
-            navigator.pushState(new PauseMenuState(gui, navigator));
-        }
 
         FrameResult r = session.update(time);
 
@@ -145,6 +135,7 @@ public class MapState extends StateWithButtons {
             case MAP1 -> setMapSafe(MapNumber.MAP1);
             case MAP2 -> setMapSafe(MapNumber.MAP2);
             case MAP3 -> setMapSafe(MapNumber.MAP3);
+            case CANCELTower -> controller.cancelTower();
             case PLAY -> navigator.startMap(MapNumber.MAP1);
             case PAUSE  ->  navigator.pushState(new PauseMenuState(gui, navigator));
             //case OPTIONS -> navigator.changeState(new OptionsMenuState(gui, navigator));
@@ -164,7 +155,7 @@ public class MapState extends StateWithButtons {
 
     @Override
     protected void setupButtons() {
-        Button closerangetowerBtn = new Button(new Position(76, 15), "CLOSE-RANGE", () -> {
+        Button closerangetowerBtn = new Button(new Position(75, 7), "CLOSE-RANGE", () -> {
             controller.selectTower(TowerType.CLOSE_RANGE);
             System.out.println("Modo de colocação: Close-range Tower (click to preview, click again to place)");
         }, Color.BLACK, Color.WHITE);
