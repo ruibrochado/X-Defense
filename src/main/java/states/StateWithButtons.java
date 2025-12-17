@@ -19,7 +19,7 @@ public abstract class StateWithButtons implements GameState, MouseClickListener 
         this.buttonManager = new ButtonManager();
         this.navigator = navigator;
         //setupButtons();
-        gui.setMouseClickListener(this);
+        //gui.setMouseClickListener(this);
     }
 
     //check this!!!
