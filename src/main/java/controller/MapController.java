@@ -1,7 +1,7 @@
 package controller;
 
 import model.Position;
-import model.game.GameSession;
+import model.GameSession;
 import model.tower.TowerType;
 
 public class MapController {

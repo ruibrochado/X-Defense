@@ -3,23 +3,17 @@ package states;
 import controller.MapController;
 import gui.Button;
 import gui.GUI;
-import model.Arena;
 import model.FrameResult;
 import model.Position;
 import model.enemy.Enemy;
 import model.tower.Tower;
-import model.WaveManager;
-import model.game.GameSession;
+import model.GameSession;
 import model.map.MapModel;
 import model.map.MapNumber;
 import model.tower.TowerFactory;
 import model.tower.TowerType;
 import viewer.Color;
 import viewer.game.*;
-import viewer.game.HudViewer;
-import viewer.game.MapViewer;
-import viewer.game.RangeOverlayViewer;
-import viewer.game.TowerViewer;
 
 import java.io.IOException;
 import java.util.List;
@@ -34,19 +28,17 @@ public class MapState extends StateWithButtons {
     private final MapController controller;
     private final RangeOverlayViewer rangeOverlayViewer;
 
-
     public MapState(GUI gui, Navigator navigator, MapNumber mapNumber) throws IOException {
         super(gui, navigator);
         MapModel mapModel = new MapModel(mapNumber);
         this.enemyViewer = new EnemyViewer();
-        this.session = new GameSession(mapModel, new TowerFactory(), 75,35);
+        this.session = new GameSession(mapModel, new TowerFactory(), 75, 35);
         this.controller = new MapController(session);
         this.mapViewer = new MapViewer(mapModel, new Position(0, 0));
         this.towerViewer = new TowerViewer();
         this.hudViewer = new HudViewer();
         this.rangeOverlayViewer = new RangeOverlayViewer();
 
-        //when everything is created/done, initialize buttons
         initButtons();
     }
 
@@ -87,7 +79,6 @@ public class MapState extends StateWithButtons {
             enemyViewer.draw(gui, enemy);
         }
 
-        //draw UI
         hudViewer.draw(gui, session.getWave(), session.getTotalWaves(), session.getBaseHp(), session.getCoins());
     }
 
@@ -112,12 +103,8 @@ public class MapState extends StateWithButtons {
             case MAP1 -> setMapSafe(MapNumber.MAP1);
             case MAP2 -> setMapSafe(MapNumber.MAP2);
             case MAP3 -> setMapSafe(MapNumber.MAP3);
-
-            //temporary implementation
-            //case QUIT -> navigator.quit();
             case PLAY -> navigator.startMap(MapNumber.MAP1);
             case PAUSE  ->  navigator.pushState(new PauseMenuState(gui, navigator));
-            //case OPTIONS -> navigator.changeState(new OptionsMenuState(gui, navigator));
             case PREGAME-> navigator.changeState(new PreGameMenuState(gui, navigator));
             case GAMEOVER -> navigator.changeState(new GameOverMenuState(gui, navigator));
             case FINAL -> navigator.changeState(new FinalMenuState(gui, navigator));
@@ -129,19 +116,18 @@ public class MapState extends StateWithButtons {
         try {
             session.getMap().setMap(n);
         } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 
     @Override
     protected void setupButtons() {
-        //close-range tower button
         Button closerangetowerBtn = new Button(new Position(76, 15), "CLOSE-RANGE", () -> {
             controller.selectTower(TowerType.CLOSE_RANGE);
             System.out.println("Modo de colocação: Close-range Tower (click to preview, click again to place)");
         }, Color.BLACK, Color.WHITE);
         buttonManager.addButton(closerangetowerBtn);
 
-        //long-range tower button
         Button longrangetowerBtn = new Button(new Position(76, 17), "LONG-RANGE", () -> {
             controller.selectTower(TowerType.LONG_RANGE);
             System.out.println("Modo de colocação: Long-range Tower");
@@ -154,7 +140,6 @@ public class MapState extends StateWithButtons {
         }, Color.BLACK,Color.WHITE);
         buttonManager.addButton(aoetowerBtn);
 
-        //start wave button
         Button startBtn = new Button(new Position(78, 33), "START", () -> {
             controller.startWave();
         }, Color.BLACK,Color.WHITE);

@@ -1,8 +1,7 @@
 package model.enemy;
+
 import model.Element;
 import model.Position;
-import model.map.LevelOneRoute;
-
 import java.util.List;
 
 public class Enemy extends Element {
@@ -17,15 +16,15 @@ public class Enemy extends Element {
     //posição atual (na lista)
     private int pathIndex;
 
-    public Enemy(EnemyType type) {
+    public Enemy(EnemyType type, List<Position> path) {
         //Obtém ou cria(se for o primeiro a fazer isto) o caminho completo
-        super(LevelOneRoute.getFullPath().get(0).getX(),
-                LevelOneRoute.getFullPath().get(0).getY());
+        super(path.get(0).getX(),
+                path.get(0).getY());
         this.type = type;
         this.health = type.getMaxHealth();
 
         this.moveDelay = type.getMoveDelay();
-        this.path = LevelOneRoute.getFullPath();
+        this.path = path;
         this.pathIndex = 0;
     }
 
@@ -68,5 +67,4 @@ public class Enemy extends Element {
     public boolean hasReachedEnd() {
         return pathIndex >= path.size() - 1;
     }
-
 }
