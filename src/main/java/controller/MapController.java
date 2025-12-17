@@ -1,7 +1,7 @@
 package controller;
 
 import model.Position;
-import model.game.GameSession;
+import model.GameSession;
 import model.tower.TowerType;
 
 public class MapController {
@@ -53,5 +53,9 @@ public class MapController {
         if (!isInvalidFlashActive()) return false;
         long phase = (System.currentTimeMillis() / BLINK_PERIOD_MS) % 2;
         return phase == 0;
+    }
+
+    public boolean startWave() {
+        return session.startNextWave();
     }
 }

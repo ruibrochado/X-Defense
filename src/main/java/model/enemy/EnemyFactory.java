@@ -1,4 +1,6 @@
-package model;
+package model.enemy;
+
+import model.Position;
 
 import java.util.List;
 

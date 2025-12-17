@@ -1,10 +1,8 @@
-package model;
-
-import viewer.Color;
+package model.enemy;
 
 public enum EnemyType {
-    RED(1, 1, 5), // Color, speed, health
-    BLUE(2, 2, 10),
+    RED(2, 1, 5), // Color, speed, health
+    BLUE(3, 2, 10),
     GREEN(4, 4, 20),
     YELLOW(6, 4, 20);
     private final int speed;
@@ -23,6 +21,6 @@ public enum EnemyType {
     public int getReward() { return reward; }
 
     public int getMoveDelay() {
-        return 100 / speed;
+        return 1000 / speed;
     }
 }

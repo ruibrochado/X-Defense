@@ -19,9 +19,10 @@ public abstract class StateWithButtons implements GameState, MouseClickListener 
         this.buttonManager = new ButtonManager();
         this.navigator = navigator;
         //setupButtons();
-        gui.setMouseClickListener(this);
+        //gui.setMouseClickListener(this);
     }
 
+    //check this!!!
     protected final void initButtons() {
         //buttonManager.clear();
         setupButtons();
@@ -37,7 +38,7 @@ public abstract class StateWithButtons implements GameState, MouseClickListener 
     }
 
     @Override
-    public final void menu() throws IOException {
+    public final void render() throws IOException {
         gui.clear();
         drawBackground();
         drawButtons();

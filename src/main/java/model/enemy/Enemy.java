@@ -1,6 +1,7 @@
-package model;
-import viewer.Color;
+package model.enemy;
 
+import model.Element;
+import model.Position;
 import java.util.List;
 
 public class Enemy extends Element {
@@ -66,5 +67,4 @@ public class Enemy extends Element {
     public boolean hasReachedEnd() {
         return pathIndex >= path.size() - 1;
     }
-
 }

@@ -1,5 +1,7 @@
 package model;
 
+import model.enemy.EnemyType;
+
 import java.util.ArrayList;
 import java.util.List;
 

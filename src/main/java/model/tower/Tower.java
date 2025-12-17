@@ -1,7 +1,7 @@
 package model.tower;
 
 import model.Element;
-import model.Enemy;
+import model.enemy.Enemy;
 import model.Position;
 import model.tower.strategy.AttackStrategy;
 
@@ -13,7 +13,7 @@ public class Tower extends Element {
     private final double attacksPerSecond;
     private final AttackStrategy attack;
 
-    private double cooldown = 0.0;
+    private long cooldownMs = 0;
 
     protected Tower(Position pos, TowerType type) {
         super(pos);
@@ -26,12 +26,18 @@ public class Tower extends Element {
     public TowerType getType() { return type; }
     public int getRange() { return type.getRange(); }
 
-    public void update(double dt,List<Enemy> enemies) {
-        cooldown -= dt;
-        if (cooldown > 0) return;
+    private long attackIntervalMs() {
+        if (attacksPerSecond <= 0) return Long.MAX_VALUE;
+        return Math.max(1L, Math.round(1000.0 / attacksPerSecond));
+    }
+
+    public void update(long dtMs,List<Enemy> enemies) {
+        if (cooldownMs > 0) cooldownMs -= dtMs;
+        if (cooldownMs > 0) return;
 
         boolean attacked = tryAttack(enemies);
-        if (attacked) cooldown = 1.0 / attacksPerSecond;
+        if (attacked) cooldownMs = attackIntervalMs();
+        else cooldownMs = 0;
     }
 
     private boolean tryAttack(List<Enemy> enemies){
