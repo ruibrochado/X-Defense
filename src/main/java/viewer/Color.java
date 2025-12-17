@@ -11,7 +11,7 @@ public enum Color {
     BLUE1(TextColor.Factory.fromString("#464998")),
     GREY(TextColor.Factory.fromString("#A0A0A0")),
     YELLOW(TextColor.Factory.fromString("#F7DA48")),
-    ;
+    CYAN(TextColor.Factory.fromString("#00FFFF"));
 
     private final TextColor textColor;
 

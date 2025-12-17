@@ -30,8 +30,9 @@ public class Tower extends Element {
     public int getRange() { return type.getRange(); }
 
     private long attackIntervalMs() {
-        if (attacksPerSecond <= 0) return Long.MAX_VALUE;
-        return Math.max(1L, Math.round(1000.0 / attacksPerSecond));
+        double aps = getEffectiveAttacksPerSecond();
+        if (aps <= 0) return Long.MAX_VALUE;
+        return Math.max(1L, Math.round(1000.0 / aps));
     }
 
     public void update(long dtMs,List<Enemy> enemies) {
@@ -47,7 +48,8 @@ public class Tower extends Element {
         List<Enemy> targets = attack.selectTargets(position, getRange(), enemies);
         if (targets.isEmpty()) return false;
 
-        for (Enemy e : targets) e.takeDamage(damage);
+        int dmg = getEffectiveDamage();
+        for (Enemy e : targets) e.takeDamage(dmg);
         return true;
     };
 

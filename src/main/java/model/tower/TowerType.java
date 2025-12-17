@@ -8,9 +8,9 @@ import viewer.Color;
 import model.tower.strategy.*;
 
 public enum TowerType {
-    CLOSE_RANGE(Color.GREEN, 2, 4, 2.0, 50, new CloseAttack(), new CloseRangeUpgradePolicy()),
-    LONG_RANGE(Color.BLUE1, 8, 2, 1.0,75, new LongAttack(), new LongRangeUpgradePolicy()),
-    AOE(Color.RED, 5, 3, 0.8, 90, new AOEAttack(), new AoeUpgradePolicy());
+    CLOSE_RANGE(Color.GREEN, 2, 6, 2.0, 70, new CloseAttack(), new CloseRangeUpgradePolicy()),
+    LONG_RANGE(Color.WHITE, 8, 4, 1.1,105, new LongAttack(), new LongRangeUpgradePolicy()),
+    AOE(Color.CYAN, 5, 2, 0.7, 130, new AOEAttack(), new AoeUpgradePolicy());
 
     private final Color color;
     private final int range;

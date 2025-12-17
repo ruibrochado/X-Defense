@@ -42,7 +42,8 @@ public class MapState extends StateWithButtons {
         super(gui, navigator);
         MapModel mapModel = new MapModel(mapNumber);
         this.enemyViewer = new EnemyViewer();
-        this.session = new GameSession(mapModel, new TowerFactory(), 75,35);
+        this.session = new GameSession(mapModel, new TowerFactory(), 75,35,
+                mapNumber.getStartingCoins(), mapNumber.getStartingBaseHp());
         this.controller = new MapController(session);
         this.mapViewer = new MapViewer(mapModel, new Position(0, 0));
         this.towerViewer = new TowerViewer();

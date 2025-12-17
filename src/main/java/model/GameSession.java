@@ -22,17 +22,19 @@ public class GameSession {
 
     private final List<Tower> towers = new ArrayList<>();
 
-    private int coins = 500;
-    private int wave = 1;
-    private int baseHp = 100;
+    private int coins;
+    private int baseHp;
 
     private long lastUpdateMs = -1;
 
-    public GameSession(MapModel map, TowerFactory towerFactory, int arenaWidth, int arenaHeight) {
+    public GameSession(MapModel map, TowerFactory towerFactory, int arenaWidth, int arenaHeight,
+                       int startingCoins, int startingBaseHp ) {
         this.map = map;
         this.towerFactory = towerFactory;
         this.arena = new Arena(arenaWidth, arenaHeight);
-        this.waveManager = new WaveManager(arena, map.getPathStrategy());
+        this.waveManager = new WaveManager(arena, map.getCurrentMap(), map.getPathStrategy());
+        this.coins = startingCoins;
+        this.baseHp = startingBaseHp;
     }
 
     public MapModel getMap() { return map; }

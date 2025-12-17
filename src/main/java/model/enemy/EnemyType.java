@@ -1,10 +1,10 @@
 package model.enemy;
 
 public enum EnemyType {
-    RED(2, 1, 5), // Color, speed, health
-    BLUE(3, 2, 10),
-    GREEN(4, 4, 20),
-    YELLOW(6, 4, 20);
+    RED(2, 14, 4), // Color, speed, health
+    BLUE(3, 30, 7),
+    GREEN(4, 12, 5),
+    YELLOW(6, 20, 8);
     private final int speed;
     private final int maxHealth;
     private final int reward;

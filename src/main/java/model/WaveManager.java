@@ -2,6 +2,7 @@ package model;
 
 import model.enemy.Enemy;
 import model.enemy.EnemyType;
+import model.map.MapNumber;
 import model.map.route.strategy.PathStrategy;
 
 import java.util.ArrayList;
@@ -17,21 +18,49 @@ public class WaveManager {
     private final List<Wave> waves;
     private final Queue<EnemyType> spawnQueue;
     private double timeSinceLastSpawn = 0;
-    private final long SPAWN_INTERVAL = 1000;
+    private final long SPAWN_INTERVAL;
 
-    public WaveManager(Arena arena, PathStrategy strategy) {
+    public WaveManager(Arena arena, MapNumber mapNumber, PathStrategy strategy) {
         this.arena = arena;
         this.pathStrategy = strategy;
         this.waves = new ArrayList<>();
         this.spawnQueue = new LinkedList<>();
+        this.SPAWN_INTERVAL = switch (mapNumber) {
+            case MAP1 -> 900;
+            case MAP2 -> 800;
+            case MAP3 -> 700;
+        };
 
-        initWaves();
+        initWaves(mapNumber);
     }
 
-    private void initWaves(){
-        this.waves.add(new Wave().addEnemy(EnemyType.RED,5));
-        this.waves.add(new Wave().addEnemy(EnemyType.BLUE,5));
-        this.waves.add(new Wave().addEnemy(EnemyType.GREEN,5).addEnemy(EnemyType.YELLOW,5));
+    private void initWaves(MapNumber mapNumber) {
+        waves.clear();
+
+        switch (mapNumber) {
+            case MAP1 -> {
+                waves.add(new Wave().addEnemy(EnemyType.RED, 10));
+                waves.add(new Wave().addEnemy(EnemyType.RED, 8).addEnemy(EnemyType.GREEN, 6));
+                waves.add(new Wave().addEnemy(EnemyType.BLUE, 6).addEnemy(EnemyType.RED, 8));
+                waves.add(new Wave().addEnemy(EnemyType.GREEN, 10).addEnemy(EnemyType.YELLOW, 4));
+                waves.add(new Wave().addEnemy(EnemyType.BLUE, 8).addEnemy(EnemyType.YELLOW, 8));
+            }
+            case MAP2 -> {
+                waves.add(new Wave().addEnemy(EnemyType.RED, 12).addEnemy(EnemyType.GREEN, 6));
+                waves.add(new Wave().addEnemy(EnemyType.BLUE, 8).addEnemy(EnemyType.RED, 10));
+                waves.add(new Wave().addEnemy(EnemyType.YELLOW, 6).addEnemy(EnemyType.GREEN, 10));
+                waves.add(new Wave().addEnemy(EnemyType.BLUE, 10).addEnemy(EnemyType.GREEN, 10));
+                waves.add(new Wave().addEnemy(EnemyType.YELLOW, 10).addEnemy(EnemyType.BLUE, 8));
+            }
+            case MAP3 -> {
+                waves.add(new Wave().addEnemy(EnemyType.RED, 12).addEnemy(EnemyType.GREEN, 8));
+                waves.add(new Wave().addEnemy(EnemyType.GREEN, 12).addEnemy(EnemyType.YELLOW, 8));
+                waves.add(new Wave().addEnemy(EnemyType.BLUE, 10).addEnemy(EnemyType.RED, 10));
+                waves.add(new Wave().addEnemy(EnemyType.BLUE, 12).addEnemy(EnemyType.GREEN, 8));
+                waves.add(new Wave().addEnemy(EnemyType.YELLOW, 14).addEnemy(EnemyType.GREEN, 10));
+                waves.add(new Wave().addEnemy(EnemyType.BLUE, 14).addEnemy(EnemyType.YELLOW, 12));
+            }
+        }
     }
 
     public boolean canStartNextWave() {
