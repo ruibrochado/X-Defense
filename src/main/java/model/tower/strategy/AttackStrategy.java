@@ -1,6 +1,6 @@
 package model.tower.strategy;
 
-import model.Enemy;
+import model.enemy.Enemy;
 import model.Position;
 import java.util.List;
 

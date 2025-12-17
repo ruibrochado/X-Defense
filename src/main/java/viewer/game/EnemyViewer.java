@@ -1,7 +1,7 @@
 package viewer.game;
 
 import gui.GUI;
-import model.Enemy;
+import model.enemy.Enemy;
 import viewer.Color;
 
 public class EnemyViewer {

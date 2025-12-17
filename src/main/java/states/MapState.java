@@ -4,33 +4,30 @@ import controller.MapController;
 import gui.Button;
 import gui.GUI;
 import model.Arena;
+import model.FrameResult;
 import model.Position;
+import model.enemy.Enemy;
 import model.tower.Tower;
 import model.WaveManager;
 import model.game.GameSession;
 import model.map.MapModel;
 import model.map.MapNumber;
-import model.tower.Tower;
 import model.tower.TowerFactory;
 import model.tower.TowerType;
 import viewer.Color;
 import viewer.game.*;
-import viewer.menu.FinalMenuViewer;
 import viewer.game.HudViewer;
 import viewer.game.MapViewer;
 import viewer.game.RangeOverlayViewer;
 import viewer.game.TowerViewer;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 
 public class MapState extends StateWithButtons {
     private final MapViewer mapViewer;
     private final TowerViewer towerViewer;
     private final HudViewer hudViewer;
-    private final Arena arena;
-    private final WaveManager waveManager;
     private final EnemyViewer enemyViewer;
 
     private int coins = 500;
@@ -43,12 +40,9 @@ public class MapState extends StateWithButtons {
 
     public MapState(GUI gui, Navigator navigator, MapNumber mapNumber) throws IOException {
         super(gui, navigator);
-        this.arena = new Arena(70,40);
-        this.waveManager = new WaveManager(arena);
-        this.enemyViewer = new EnemyViewer();
-
         MapModel mapModel = new MapModel(mapNumber);
-        this.session = new GameSession(mapModel, new TowerFactory());
+        this.enemyViewer = new EnemyViewer();
+        this.session = new GameSession(mapModel, new TowerFactory(), 75,35);
         this.controller = new MapController(session);
         this.mapViewer = new MapViewer(mapModel, new Position(0, 0));
         this.towerViewer = new TowerViewer();
@@ -61,29 +55,15 @@ public class MapState extends StateWithButtons {
 
     @Override
     public void step(long time) {
-        waveManager.update();
+        FrameResult r = session.update(time);
 
-        arena.update(time);
-
-        int damage = arena.getDamageTakenThisFrame();
-
-        //adicionar dano recebido (inimigos chegaram ao fim)
-        if (damage > 0) {
-            this.baseHp -= damage;
-            if (this.baseHp <= 0){
-                navigator.changeState(new GameOverMenuState(gui,navigator));
-            }
+        if (r.baseDestroyed) {
+            navigator.changeState(new GameOverMenuState(gui, navigator));
+            return;
         }
 
-        //adicionar moedas
-        int earned = arena.getCoinsEarnedThisFrame();
-        this.coins += earned;
-
-        //se não existirem mais waves e esta tiver acabado -> vitória
-        if (!waveManager.isWaveActive()){
-            if (!waveManager.hasNextWave()){
-                navigator.changeState(new LevelWonMenuState(gui, navigator));
-            }
+        if (r.victory) {
+            navigator.changeState(new LevelWonMenuState(gui, navigator));
         }
     }
 
@@ -106,15 +86,12 @@ public class MapState extends StateWithButtons {
             towerViewer.draw(gui, t);
         }
 
-        for (model.Enemy enemy : arena.getEnemies()) {
+        for (Enemy enemy : session.getArena().getEnemiesSnapshot()) {
             enemyViewer.draw(gui, enemy);
         }
 
         //desenhar UI
-        hudViewer.draw(gui, wave, baseHp, session.getCoins());
-        drawButtons();
-        //tirar pq é repetido
-        //hudViewer.draw(gui, session.getWave(), session.getBaseHp(), session.getCoins());
+        hudViewer.draw(gui, session.getWave(), session.getTotalWaves(), session.getBaseHp(), session.getCoins());
     }
 
     @Override
@@ -186,15 +163,7 @@ public class MapState extends StateWithButtons {
 
         //botao para começar a wave
         Button startBtn = new Button(new Position(78, 33), "START", () -> {
-            // só deixa se já tiver acabado a wave anterior
-            if (!waveManager.isWaveActive()) {
-                waveManager.startNextWave();
-
-                // atualiza a variavel local wave
-                this.wave = waveManager.getCurrentWaveNumber();
-            } else {
-                System.out.println("Espere a wave acabar!");
-            }
+            controller.startWave();
         }, Color.BLACK,Color.WHITE);
         buttonManager.addButton(startBtn);
     }

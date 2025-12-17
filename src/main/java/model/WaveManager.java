@@ -1,5 +1,8 @@
 package model;
 
+import model.enemy.Enemy;
+import model.enemy.EnemyType;
+
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
@@ -12,13 +15,11 @@ public class WaveManager {
     private int currentWave = -1;
     private final List<Wave> waves;
     private final Queue<EnemyType> spawnQueue;
-    private int timeSinceLastSpawn;
-    private final int SPAWN_INTERVAL = 1000; // 1 segundo (1000ms) entre inimigos
+    private long timeSinceLastSpawn = 0;
+    private final long SPAWN_INTERVAL = 1000; // 1 segundo (1000ms) entre inimigos
 
     public WaveManager(Arena arena) {
         this.arena = arena;
-        this.timeSinceLastSpawn = 0;
-
         this.waves = new ArrayList<>();
         this.spawnQueue = new LinkedList<>();
 
@@ -26,60 +27,61 @@ public class WaveManager {
     }
 
     private void initWaves(){
-        this.waves.add(new Wave()
-                .addEnemy(EnemyType.RED,5));
-        this.waves.add(new Wave()
-                .addEnemy(EnemyType.BLUE,5));
-        this.waves.add(new Wave()
-                .addEnemy(EnemyType.GREEN,5)
-                .addEnemy(EnemyType.GREEN,5));
+        this.waves.add(new Wave().addEnemy(EnemyType.RED,5));
+        this.waves.add(new Wave().addEnemy(EnemyType.BLUE,5));
+        this.waves.add(new Wave().addEnemy(EnemyType.GREEN,5).addEnemy(EnemyType.YELLOW,5));
     }
 
-    public void startNextWave() {
-        if(currentWave + 1 <waves.size()){
-            currentWave++; // passa para a próxima wave
+    public boolean canStartNextWave() {return hasNextWave() && !isWaveActive();}
 
-            Wave wave = waves.get(currentWave);
-            spawnQueue.addAll(wave.getEnemyList());
 
-            timeSinceLastSpawn = SPAWN_INTERVAL;
-
-            System.out.println("Wave " + (currentWave+1) + " começou");
+    public boolean startNextWave() {
+        if (!canStartNextWave()) {
+            System.out.println("Wave " + (currentWave+1) + " em andamento");
+            return false;
         }
+
+        currentWave++; // passa para a próxima wave
+        spawnQueue.clear();
+        spawnQueue.addAll(waves.get(currentWave).getEnemyList());
+
+        timeSinceLastSpawn = SPAWN_INTERVAL;
+
+        System.out.println("Wave " + (currentWave+1) + " começou");
+        return true;
     }
 
-    public int getCurrentWaveNumber() {
-        return currentWave+1;
-    }
-
-    public boolean hasNextWave(){
-        return currentWave +1 < waves.size();
-    }
-
-    public void update() {
+    public void update(double t_ms) {
         // se não há inimigos para spawnar não faz nada
         if (spawnQueue.isEmpty()) return;
 
         // assumir 30 fps todo confirmar com pacheco
-        timeSinceLastSpawn += 33;
+        timeSinceLastSpawn += t_ms;
 
-        if (timeSinceLastSpawn >= SPAWN_INTERVAL) {
-            spawnEnemy();
-            timeSinceLastSpawn = 0;
+        while (timeSinceLastSpawn >= SPAWN_INTERVAL && !spawnQueue.isEmpty()) {
+            spawnOne();
+            timeSinceLastSpawn -= SPAWN_INTERVAL;
         }
     }
-
-    private void spawnEnemy() {
-        if(spawnQueue.isEmpty()) return;
-
-        //poll dá return no primeiro membro da poll
+    private void spawnOne() {
         EnemyType type = spawnQueue.poll();
-        Enemy newEnemy = new Enemy(type);
-        // adiciona inimigo à arena
-        arena.addEnemy(newEnemy);
+        if (type == null) return;
+        arena.addEnemy(new Enemy(type));
     }
 
     public boolean isWaveActive() {
-        return !spawnQueue.isEmpty() || !arena.getEnemies().isEmpty();
+        return !spawnQueue.isEmpty() || arena.hasEnemiesOnField();
+    }
+
+    public boolean hasNextWave() {
+        return currentWave + 1 < waves.size();
+    }
+
+    public int getCurrentWaveNumber() {
+        return currentWave + 1;
+    }
+
+    public int getTotalWaves() {
+        return waves.size();
     }
 }

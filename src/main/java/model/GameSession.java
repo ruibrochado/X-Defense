@@ -1,6 +1,7 @@
 package model.game;
 
-import model.Position;
+import model.*;
+import model.enemy.Enemy;
 import model.map.MapModel;
 import model.tower.Tower;
 import model.tower.TowerFactory;
@@ -14,22 +15,34 @@ public class GameSession {
     private final MapModel map;
     private final TowerFactory towerFactory;
 
+    private final Arena arena;
+    private final WaveManager waveManager;
+    private final TowerAttackSystem towerAttackSystem = new TowerAttackSystem();
+
     private final List<Tower> towers = new ArrayList<>();
 
     private int coins = 500;
     private int wave = 1;
     private int baseHp = 100;
 
-    public GameSession(MapModel map, TowerFactory towerFactory) {
+    private long lastUpdateMs = -1;
+
+    public GameSession(MapModel map, TowerFactory towerFactory, int arenaWidth, int arenaHeight) {
         this.map = map;
         this.towerFactory = towerFactory;
+        this.arena = new Arena(arenaWidth, arenaHeight);
+        this.waveManager = new WaveManager(arena);
     }
 
     public MapModel getMap() { return map; }
+    public Arena getArena() { return arena; }
+    public WaveManager getWaveManager() { return waveManager;}
 
     public int getCoins() { return coins; }
-    public int getWave() { return wave; }
+    public int getWave() { return waveManager.getCurrentWaveNumber(); }
+    public int getTotalWaves() { return waveManager.getTotalWaves(); }
     public int getBaseHp() { return baseHp; }
+
 
     public List<Tower> getTowersSnapshot() {
         return Collections.unmodifiableList(new ArrayList<>(towers));
@@ -57,5 +70,39 @@ public class GameSession {
 
         coins -= type.getCost();
         return true;
+    }
+
+    public boolean startNextWave() {
+        return waveManager.startNextWave();
+    }
+
+    public FrameResult update(long nowMs) {
+        if (lastUpdateMs < 0) {
+            lastUpdateMs = nowMs;
+            return FrameResult.none();
+        }
+
+        long dtMs = nowMs - lastUpdateMs;
+        lastUpdateMs = nowMs;
+
+        waveManager.update(dtMs);
+
+        arena.moveEnemies(nowMs);
+
+        List<Enemy> enemies = arena.getEnemiesSnapshot();
+        towerAttackSystem.update(dtMs, towers, enemies);
+
+        arena.cleanupAndComputeFrameResult();
+
+        int earned = arena.getCoinsEarnedThisFrame();
+        int damage = arena.getDamageTakenThisFrame();
+
+        if (earned > 0) coins += earned;
+        if (damage > 0) baseHp -= damage;
+
+        boolean baseDestroyed = baseHp <= 0;
+        boolean victory = !waveManager.isWaveActive() && !waveManager.hasNextWave() && !baseDestroyed;
+
+        return new FrameResult(earned, damage, baseDestroyed, victory);
     }
 }

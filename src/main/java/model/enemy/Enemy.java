@@ -1,6 +1,7 @@
-package model;
+package model.enemy;
+import model.Element;
+import model.Position;
 import model.map.LevelOneRoute;
-import viewer.Color;
 
 import java.util.List;
 

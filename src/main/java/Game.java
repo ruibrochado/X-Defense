@@ -56,7 +56,7 @@ public class Game {
             System.err.println("CRASH DETECTED:");
             e.printStackTrace();
             running = false;
-        }
+            }
         }
         gui.close();
     }
