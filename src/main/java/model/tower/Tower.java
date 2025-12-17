@@ -4,6 +4,7 @@ import model.Element;
 import model.enemy.Enemy;
 import model.Position;
 import model.tower.strategy.AttackStrategy;
+import model.tower.upgrade.UpgradeType;
 
 import java.util.List;
 
@@ -13,6 +14,8 @@ public class Tower extends Element {
     private final double attacksPerSecond;
     private final AttackStrategy attack;
 
+    private int damageLevel = 0;
+    private int attackSpeedLevel = 0;
     private long cooldownMs = 0;
 
     protected Tower(Position pos, TowerType type) {
@@ -48,5 +51,38 @@ public class Tower extends Element {
         return true;
     };
 
+    public int getDamageLevel() { return damageLevel; }
+
+    public int getAttackSpeedLevel() { return attackSpeedLevel; }
+
+    public boolean canUpgrade(UpgradeType u) {
+        int max = type.getUpgrades().maxLevel();
+        return (u == UpgradeType.DAMAGE ? damageLevel : attackSpeedLevel) < max;
+    }
+
+    public int getNextUpgradeCost(UpgradeType u) {
+        if (!canUpgrade(u)) return -1;
+        int nextLevel = (u == UpgradeType.DAMAGE ? damageLevel : attackSpeedLevel) + 1;
+        return type.getUpgrades().cost(u, nextLevel);
+    }
+
+    public boolean applyUpgrade(UpgradeType u) {
+        if (!canUpgrade(u)) return false;
+        if (u == UpgradeType.DAMAGE) damageLevel++;
+        else attackSpeedLevel++;
+        return true;
+    }
+
+    public int getEffectiveDamage() {
+        double mul = type.getUpgrades().multiplier(UpgradeType.DAMAGE, damageLevel);
+        int dmg = (int) Math.round(type.getBaseDamage() * mul);
+        return Math.max(1, dmg);
+    }
+
+    public double getEffectiveAttacksPerSecond() {
+        double mul = type.getUpgrades().multiplier(UpgradeType.ATTACK_SPEED, attackSpeedLevel);
+        double aps = type.getBaseAttacksPerSecond() * mul;
+        return Math.max(0.01, aps);
+    }
 
 }

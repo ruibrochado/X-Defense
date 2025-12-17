@@ -11,9 +11,11 @@ import java.io.IOException;
 
 public class Button {
     private final Position position;
-    private final String text;
+    private String text;
     private final Runnable onClick;   // código a correr quando clicas no botão
     private boolean isActive = false; // este botão foi clicado?
+    private boolean visible = true;
+    private boolean enabled = true;
     private Color textColor;
     private Color bgColor;
 
@@ -25,6 +27,12 @@ public class Button {
         this.bgColor = bgColor;
     }
 
+    public void setText(String text) { this.text = text; }
+    public String getText() { return text; }
+    public void setVisible(boolean visible) { this.visible = visible; }
+    public boolean isVisible() { return visible; }
+    public void setEnabled(boolean enabled) { this.enabled = enabled; }
+    public boolean isEnabled() { return enabled; }
     public Color getTextColor() {
         return  textColor;
     }
@@ -36,6 +44,8 @@ public class Button {
      * verificar se clickPos está dentro dos limites do botão
      */
     public boolean contains(Position clickPos) {
+        if (!visible || !enabled) return false;
+
         int buttonWidth = text.length() + 2; // Text + padding
         return clickPos.getX() >= position.getX() &&
                 clickPos.getX() <= position.getX() + buttonWidth &&
@@ -44,9 +54,13 @@ public class Button {
     }
 
     public void draw(GUI gui) throws IOException {
+        if (!visible) return;
         gui.drawButton(position,text,isActive,textColor,bgColor);
     }
 
     public void setActive(boolean active) { this.isActive = active; }
-    public void click() { onClick.run(); }
+    public void click() {
+        if (!enabled) return;
+        onClick.run();
+    }
 }

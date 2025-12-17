@@ -6,6 +6,7 @@ import model.map.MapModel;
 import model.tower.Tower;
 import model.tower.TowerFactory;
 import model.tower.TowerType;
+import model.tower.upgrade.UpgradeType;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -104,4 +105,31 @@ public class GameSession {
 
         return new FrameResult(earned, damage, baseDestroyed, victory);
     }
+
+    public Tower getTowerAt(Position p) {
+        for (Tower t : towers) {
+            if (t.getPosition().equals(p)) return t;
+        }
+        return null;
+    }
+
+    public boolean isBetweenWaves() {
+        return waveManager.getCurrentWaveNumber() > 0 && !waveManager.isWaveActive();
+    }
+
+    public boolean upgradeTower(Tower tower, UpgradeType upgrade) {
+        if (tower == null) return false;
+        if (!isBetweenWaves()) return false;
+
+        if (!tower.canUpgrade(upgrade)) return false;
+
+        int cost = tower.getNextUpgradeCost(upgrade);
+        if (cost < 0 || coins < cost) return false;
+
+        boolean ok = tower.applyUpgrade(upgrade);
+        if (ok) coins -= cost;
+
+        return ok;
+    }
+
 }

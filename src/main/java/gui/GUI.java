@@ -46,7 +46,8 @@ public interface GUI {
         PLAY,
         MAP1,
         MAP2,
-        MAP3
+        MAP3,
+        CANCELTower
     }
 }
 

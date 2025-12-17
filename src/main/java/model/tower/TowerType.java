@@ -1,12 +1,16 @@
 package model.tower;
 
+import model.tower.upgrade.AoeUpgradePolicy;
+import model.tower.upgrade.CloseRangeUpgradePolicy;
+import model.tower.upgrade.LongRangeUpgradePolicy;
+import model.tower.upgrade.TowerUpgradePolicy;
 import viewer.Color;
 import model.tower.strategy.*;
 
 public enum TowerType {
-    CLOSE_RANGE(Color.GREEN, 2, 4, 2.0, 50, new CloseAttack()),
-    LONG_RANGE(Color.BLUE1, 8, 2, 1.0,75, new LongAttack()),
-    AOE(Color.RED, 5, 3, 0.8, 90, new AOEAttack());
+    CLOSE_RANGE(Color.GREEN, 2, 4, 2.0, 50, new CloseAttack(), new CloseRangeUpgradePolicy()),
+    LONG_RANGE(Color.BLUE1, 8, 2, 1.0,75, new LongAttack(), new LongRangeUpgradePolicy()),
+    AOE(Color.RED, 5, 3, 0.8, 90, new AOEAttack(), new AoeUpgradePolicy());
 
     private final Color color;
     private final int range;
@@ -14,15 +18,17 @@ public enum TowerType {
     private final double baseAttacksPerSecond;
     private final int cost;
     private final AttackStrategy attack;
+    private final TowerUpgradePolicy upgrades;
 
-
-    TowerType(Color color, int range, int baseDamage, double baseAttacksPerSecond, int cost, AttackStrategy attack) {
+    TowerType(Color color, int range, int baseDamage, double baseAttacksPerSecond, int cost,
+              AttackStrategy attack, TowerUpgradePolicy upgrades) {
         this.color = color;
         this.range = range;
         this.baseDamage = baseDamage;
         this.baseAttacksPerSecond = baseAttacksPerSecond;
         this.cost = cost;
         this.attack = attack;
+        this.upgrades = upgrades;
     }
 
     public Color getColor() { return color; }
@@ -31,5 +37,6 @@ public enum TowerType {
     public double getBaseAttacksPerSecond() { return baseAttacksPerSecond; }
     public int getCost() { return cost; }
     public AttackStrategy getAttack() { return attack; }
+    public TowerUpgradePolicy getUpgrades() { return upgrades; }
 }
 
