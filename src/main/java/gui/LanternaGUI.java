@@ -21,7 +21,6 @@ import java.awt.Font;
 import java.awt.FontFormatException;
 import java.io.IOException;
 import java.net.URISyntaxException;
-import com.googlecode.lanterna.graphics.TextGraphics;
 
 public class LanternaGUI implements GUI {
     private final Screen screen;
@@ -202,8 +201,6 @@ public class LanternaGUI implements GUI {
         switch (type) {
             case Escape:
                 return ACTION.PAUSE;
-            case EOF:
-                return ACTION.QUIT;
             default:
                 break;
         }
@@ -211,30 +208,6 @@ public class LanternaGUI implements GUI {
 
         if (c != null) {
             switch (Character.toLowerCase(c)) {
-                case 'q':
-                    return ACTION.QUIT;
-                case 'p':
-                    return ACTION.PLAY;
-                case 'o':
-                    return ACTION.OPTIONS;
-                case 'l':
-                    return ACTION.GAMEOVER; //temporary implementation
-                case 'k':
-                    return ACTION.PREGAME; //temporary implementation
-                case 'u':
-                    return ACTION.WON; //temporary implementation
-                case 'y':
-                    return ACTION.FINAL; //temporary implementation
-                case '1':
-                    return ACTION.MAP1;
-                case '2':
-                    return ACTION.MAP2;
-                case '3':
-                    return ACTION.MAP3;
-                case '4':
-                    return ACTION.LEFTVOLUME; //temporary implementation
-                case '5':
-                    return ACTION.RIGHTVOLUME; //temporary implementation
                 case 'x':
                     return ACTION.CANCELTower;
                 default:

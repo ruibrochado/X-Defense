@@ -1,10 +1,7 @@
 import gui.GUI;
 import audio.AudioManager;
 import audio.MusicTrack;
-import model.Position;
 import states.*;
-import model.map.MapNumber;
-import viewer.game.MapViewer;
 
 import java.io.IOException;
 
@@ -49,6 +46,7 @@ public class Game {
             } catch (InterruptedException ignored) {
             }
         }
+
         //ajudar no debug
             catch (Exception e){
             System.err.println("CRASH DETECTED:");

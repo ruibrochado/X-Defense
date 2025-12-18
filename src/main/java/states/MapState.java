@@ -3,7 +3,6 @@ package states;
 import controller.MapController;
 import gui.Button;
 import gui.GUI;
-import model.Arena;
 import model.FrameResult;
 import model.Position;
 import model.enemy.Enemy;
@@ -133,17 +132,8 @@ public class MapState extends StateWithButtons {
     @Override
     public void keyPressed(GUI.ACTION action) {
         switch (action) {
-            case MAP1 -> setMapSafe(MapNumber.MAP1);
-            case MAP2 -> setMapSafe(MapNumber.MAP2);
-            case MAP3 -> setMapSafe(MapNumber.MAP3);
             case CANCELTower -> controller.cancelTower();
-            case PLAY -> navigator.startMap(MapNumber.MAP1);
             case PAUSE  ->  navigator.pushState(new PauseMenuState(gui, navigator));
-            //case OPTIONS -> navigator.changeState(new OptionsMenuState(gui, navigator));
-            case PREGAME-> navigator.changeState(new PreGameMenuState(gui, navigator));
-            case GAMEOVER -> navigator.changeState(new GameOverMenuState(gui, navigator));
-            case FINAL -> navigator.changeState(new FinalMenuState(gui, navigator));
-            case WON -> navigator.changeState(new LevelWonMenuState(gui, navigator));
         }
     }
 
@@ -255,5 +245,4 @@ public class MapState extends StateWithButtons {
         startBtn.setEnabled(session.getWaveManager().canStartNextWave());
         startBtn.setVisible(true);
     }
-
 }

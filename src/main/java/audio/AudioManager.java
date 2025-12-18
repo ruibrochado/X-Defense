@@ -51,8 +51,8 @@ public class AudioManager {
     public static void applyVolume() {
         FloatControl gain = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
 
-        float v = volume / 100f;                 // 0..1
-        float dB = (float) (20.0 * Math.log10(v)); // -inf..0
+        float v = volume / 100f;
+        float dB = (float) (20.0 * Math.log10(v));
 
         // clamp to supported range
         dB = Math.max(gain.getMinimum(), Math.min(gain.getMaximum(), dB));

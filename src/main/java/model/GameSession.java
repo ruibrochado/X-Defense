@@ -1,6 +1,5 @@
 package model;
 
-import model.*;
 import model.enemy.Enemy;
 import model.map.MapModel;
 import model.tower.Tower;

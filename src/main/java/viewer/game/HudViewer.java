@@ -32,10 +32,10 @@ public class HudViewer {
 
         //Towers
 
-        gui.drawText(Tower_Pos, "Towers", Color.WHITE, Color.BLACK);
-        gui.drawText(Tower_Close_Pos, "Cost: " + closeCost, Color.WHITE, Color.BLACK);
-        gui.drawText(Tower_Long_Pos, "Cost: " + longCost, Color.WHITE, Color.BLACK);
-        gui.drawText(Tower_Aoe_Pos, "Cost: " + aoeCost, Color.WHITE, Color.BLACK);
+        gui.drawText(Tower_Pos, "towers", Color.WHITE, Color.BLACK);
+        gui.drawText(Tower_Close_Pos, "cost: " + closeCost, Color.WHITE, Color.BLACK);
+        gui.drawText(Tower_Long_Pos, "cost: " + longCost, Color.WHITE, Color.BLACK);
+        gui.drawText(Tower_Aoe_Pos, "cost: " + aoeCost, Color.WHITE, Color.BLACK);
 
         //health
         healthViewer.draw(gui);
@@ -44,7 +44,5 @@ public class HudViewer {
         //coins
         coinViewer.draw(gui);
         gui.drawText(COIN_VALUE_POS, String.valueOf(coins), Color.WHITE, Color.BLACK);
-
-        //gui.drawText(new Position(75, 5), "--------------", Color.WHITE, Color.BLACK);
     }
 }

@@ -1,8 +1,6 @@
 package gui;
 
-import com.googlecode.lanterna.graphics.TextGraphics;
 import model.Position;
-import viewer.Color;
 
 import java.io.IOException;
 import java.util.ArrayList;
