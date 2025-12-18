@@ -4,7 +4,6 @@ import gui.GUI;
 import model.Position;
 
 import javax.imageio.ImageIO;
-import javax.lang.model.util.Elements;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;

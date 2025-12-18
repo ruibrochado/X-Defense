@@ -2,7 +2,6 @@ package model.map.route;
 
 import model.Position;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class LevelOneRoute extends Route{

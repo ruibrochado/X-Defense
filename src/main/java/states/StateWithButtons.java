@@ -5,8 +5,6 @@ import gui.GUI;
 import gui.MouseClickListener;
 import model.Position;
 
-import java.awt.event.MouseListener;
-import java.awt.event.MouseMotionListener;
 import java.io.IOException;
 
 public abstract class StateWithButtons implements GameState, MouseClickListener {
@@ -18,13 +16,10 @@ public abstract class StateWithButtons implements GameState, MouseClickListener 
         this.gui = gui;
         this.buttonManager = new ButtonManager();
         this.navigator = navigator;
-        //setupButtons();
-        //gui.setMouseClickListener(this);
     }
 
     //check this!!!
     protected final void initButtons() {
-        //buttonManager.clear();
         setupButtons();
     }
 

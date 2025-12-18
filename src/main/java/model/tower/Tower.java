@@ -10,8 +10,6 @@ import java.util.List;
 
 public class Tower extends Element {
     protected final TowerType type;
-    protected int damage;
-    private final double attacksPerSecond;
     private final AttackStrategy attack;
 
     private int damageLevel = 0;
@@ -21,8 +19,6 @@ public class Tower extends Element {
     protected Tower(Position pos, TowerType type) {
         super(pos);
         this.type = type;
-        this.damage = type.getBaseDamage();
-        this.attacksPerSecond = type.getBaseAttacksPerSecond();
         this.attack = type.getAttack();
     }
 

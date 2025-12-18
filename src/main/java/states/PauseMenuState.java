@@ -71,13 +71,6 @@ public class PauseMenuState extends StateWithButtons implements MouseClickListen
 
         //temporary implementation
         switch (action) {
-            case QUIT -> navigator.quit();
-            case PLAY -> navigator.startMap(MapNumber.MAP1);
-            case PAUSE  -> navigator.popState();
-            case OPTIONS -> navigator.pushState(new OptionsMenuState(gui, navigator));
-            case PREGAME-> navigator.changeState(new PreGameMenuState(gui, navigator));
-            case GAMEOVER -> navigator.changeState(new GameOverMenuState(gui, navigator));
-            case WON -> navigator.changeState(new LevelWonMenuState(gui, navigator));
             default -> {
             }
         }

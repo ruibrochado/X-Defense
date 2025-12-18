@@ -2,7 +2,6 @@ package viewer.menu;
 
 import gui.GUI;
 import model.Position;
-import viewer.Color;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;

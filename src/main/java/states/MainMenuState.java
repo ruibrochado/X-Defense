@@ -48,12 +48,6 @@ public class MainMenuState extends StateWithButtons {
 
         //temporary implementation
         switch (action) {
-            case QUIT -> navigator.quit();
-            case PLAY -> navigator.startMap(MapNumber.MAP1);
-            case OPTIONS -> navigator.pushState(new OptionsMenuState(gui, navigator));
-            case PREGAME-> navigator.changeState(new PreGameMenuState(gui, navigator));
-            case GAMEOVER -> navigator.changeState(new GameOverMenuState(gui, navigator));
-            case WON -> navigator.changeState(new LevelWonMenuState(gui, navigator));
             default -> {
             }
         }

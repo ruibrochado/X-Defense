@@ -14,18 +14,21 @@ public class PreGameMenuViewer {
     }
 
     public void draw() throws IOException {
-        //gui.clear();
         //main goal
         gui.drawText(new Position(10,5), "MAIN GOAL", Color.WHITE, Color.BLACK);
-        gui.drawText(new Position(11,7), "stop all enemy waves from reaching the end of the path by strategically", Color.WHITE, Color.BLACK);
-        gui.drawText(new Position(11,8), "placing and upgrading towers. manage your coins wisely to prepare for", Color.WHITE, Color.BLACK);
-        gui.drawText(new Position(11,9), "incoming enemy waves", Color.WHITE, Color.BLACK);
+        gui.drawText(new Position(11,7), "survive 5 waves per level across easy, medium, and hard by stopping enemies", Color.WHITE, Color.BLACK);
+        gui.drawText(new Position(11,8), "from reaching the end of the path", Color.WHITE, Color.BLACK);
+        gui.drawText(new Position(11,10), "use your starting resources to place towers then upgrade strategically as ", Color.WHITE, Color.BLACK);
+        gui.drawText(new Position(11,11), "waves get harder", Color.WHITE, Color.BLACK);
+        gui.drawText(new Position(11,13), "spend your coins wisely to build a defense that can handle every wave", Color.WHITE, Color.BLACK);
+
         //essential keys
-        gui.drawText(new Position(10,12), "CONTROLS", Color.WHITE, Color.BLACK);
-        gui.drawText(new Position(11,14), "mouse - click to preview a towers range. click again on the same tile", Color.WHITE, Color.BLACK);
-        gui.drawText(new Position(11,15), "to place it", Color.WHITE, Color.BLACK);
-        gui.drawText(new Position(11,17), "esc - pause the game", Color.WHITE, Color.BLACK);
-        gui.drawText(new Position(11,19), "pause menu - open options to adjust the volume", Color.WHITE, Color.BLACK);
-        //gui.refresh();
+        gui.drawText(new Position(10,17), "CONTROLS", Color.WHITE, Color.BLACK);
+        gui.drawText(new Position(11,19), "mouse - click to preview a towers range. click again on the same tile", Color.WHITE, Color.BLACK);
+            gui.drawText(new Position(11,20), "to place it; click start to begin the wave and click in upgrade buttons to", Color.WHITE, Color.BLACK);
+        gui.drawText(new Position(11,21), "improve the selected tower", Color.WHITE, Color.BLACK);
+        gui.drawText(new Position(11,23), "esc - pause the game", Color.WHITE, Color.BLACK);
+        gui.drawText(new Position(11,25), "pause menu - open options to adjust the volume", Color.WHITE, Color.BLACK);
+        gui.drawText(new Position(11,27), "x - cancel tower", Color.WHITE, Color.BLACK);
     }
 }

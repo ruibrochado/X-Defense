@@ -2,7 +2,6 @@ package model.map;
 
 import model.Position;
 import model.map.route.LevelOneRoute;
-import model.map.route.LevelThreeRoute;
 import model.map.route.LevelTwoRoute;
 import model.map.route.strategy.FixedPathStrategy;
 import model.map.route.strategy.MapThreeStrategy;
@@ -12,7 +11,6 @@ import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.List;
 
 public class MapModel {
     private MapNumber currentMap;

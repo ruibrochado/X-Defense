@@ -1,6 +1,6 @@
 package model;
 
-import model.enemy.Enemy;
+import model.enemy.EnemyFactory;
 import model.enemy.EnemyType;
 import model.map.MapNumber;
 import model.map.route.strategy.PathStrategy;
@@ -98,7 +98,7 @@ public class WaveManager {
         EnemyType type = spawnQueue.poll();
         if (type == null) return;
 
-        arena.addEnemy(new Enemy(type, pathStrategy.getPath()));
+        arena.addEnemy(EnemyFactory.createEnemy(type, pathStrategy.getPath()));
     }
 
     public boolean isWaveActive() {
