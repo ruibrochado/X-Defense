@@ -1,9 +1,5 @@
 package gui;
 
-import com.googlecode.lanterna.TerminalPosition;
-import com.googlecode.lanterna.TerminalSize;
-import com.googlecode.lanterna.TextColor;
-import com.googlecode.lanterna.graphics.TextGraphics;
 import model.Position;
 import viewer.Color;
 
@@ -40,9 +36,7 @@ public class Button {
         return  bgColor;
     }
 
-    /**
-     * verificar se clickPos está dentro dos limites do botão
-     */
+    //verify if clickPos is inside the button limits
     public boolean contains(Position clickPos) {
         if (!visible || !enabled) return false;
 
@@ -58,9 +52,10 @@ public class Button {
         gui.drawButton(position,text,isActive,textColor,bgColor);
     }
 
-    public void setActive(boolean active) { this.isActive = active; }
+    public void setActive(boolean active) { this.isActive = active && visible && enabled; }
+
     public void click() {
-        if (!enabled) return;
-        onClick.run();
+        if (!visible || !enabled) return;
+        if (onClick != null) onClick.run();
     }
 }

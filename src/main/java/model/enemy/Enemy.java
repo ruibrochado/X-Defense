@@ -12,14 +12,14 @@ public class Enemy extends Element {
     private long lastMoveTime = 0;
     private final int moveDelay;
     //lista completa
-    private List<Position> path;
+    private final List<Position> path;
     //posição atual (na lista)
     private int pathIndex;
 
     public Enemy(EnemyType type, List<Position> path) {
         //Obtém ou cria(se for o primeiro a fazer isto) o caminho completo
-        super(path.get(0).getX(),
-                path.get(0).getY());
+        super(path.get(0).getX(), path.get(0).getY());
+
         this.type = type;
         this.health = type.getMaxHealth();
 

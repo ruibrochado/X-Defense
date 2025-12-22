@@ -10,10 +10,8 @@ import java.util.List;
  * controla todos butões, deteta quando são ativados e dá run no onClick dos mesmos
  */
 public class ButtonManager {
-    private List<Button> buttons = new ArrayList<>(); // lista de todos os botões
-    private Position placementPosition = null; // posição em que queremos colocar a torre
+    private final List<Button> buttons = new ArrayList<>(); // lista de todos os botões
     private Button activeButton = null; // se != null guarda a informação do botão que vai ser usado no próximo click
-
 
     public void addButton(Button button) {
         buttons.add(button);
@@ -23,16 +21,11 @@ public class ButtonManager {
      * ativar os onClicks
      */
     public void handleMouseClick(Position clickPos) {
-        // se estivermos no modo de "Placement", sair do mesmo
-        if (placementPosition != null) {
-            return;
-        }
-
         // verificar se o click foi num botão
         for (Button button : buttons) {
             if (button.contains(clickPos)) {
                 // desativa o botão anterior
-                if (activeButton != null) {
+                if (activeButton != null && activeButton != button) {
                     activeButton.setActive(false);
                 }
                 // ativa o novo botão
@@ -46,20 +39,6 @@ public class ButtonManager {
             activeButton.setActive(false);
             activeButton = null;
         }
-    }
-
-    public Position getAndClearPlacementPosition() {
-        Position position = placementPosition;
-        placementPosition = null; // limpa a posição
-        if (activeButton != null) {
-            activeButton.setActive(false); // desativa o botão
-            activeButton = null;
-        }
-        return position;
-    }
-
-    public boolean hasPlacementPosition() {
-        return placementPosition != null;
     }
 
     /**

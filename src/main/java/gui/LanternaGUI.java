@@ -134,12 +134,9 @@ public class LanternaGUI implements GUI {
     }
 
     @Override
-    public void refresh() {
-        try {
-            screen.refresh();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+    public void refresh() throws IOException {
+        screen.doResizeIfNecessary();
+        screen.refresh();
     }
 
     @Override
@@ -171,6 +168,7 @@ public class LanternaGUI implements GUI {
         if (bg != null) graphics.setBackgroundColor(bg);
 
         graphics.setForegroundColor(color.toTextColor());
+        graphics.setBackgroundColor(TextColor.ANSI.BLACK);
         graphics.putString(position.getX(), position.getY(), String.valueOf(c));
     }
 
@@ -209,7 +207,7 @@ public class LanternaGUI implements GUI {
         if (c != null) {
             switch (Character.toLowerCase(c)) {
                 case 'x':
-                    return ACTION.CANCELTower;
+                    return ACTION.CANCEL_TOWER;
                 default:
                     break;
             }

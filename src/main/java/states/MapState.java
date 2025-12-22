@@ -134,7 +134,7 @@ public class MapState extends StateWithButtons {
     @Override
     public void keyPressed(GUI.ACTION action) {
         switch (action) {
-            case CANCELTower -> controller.cancelTower();
+            case CANCEL_TOWER -> controller.cancelTower();
             case PAUSE  ->  navigator.pushState(new PauseMenuState(gui, navigator));
         }
     }
