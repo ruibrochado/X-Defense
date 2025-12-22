@@ -1,6 +1,5 @@
 import gui.GUI;
 import audio.AudioManager;
-import audio.MusicTrack;
 import states.*;
 
 import java.io.IOException;
@@ -13,7 +12,6 @@ public class Game {
         this.gui = gui;
 
         GameManager.get().init(gui);
-        AudioManager.PlayMusic(MusicTrack.MUSIC1);
     }
 
     public void run() throws IOException {
@@ -22,23 +20,24 @@ public class Game {
         int fps = 60;
         int frameTime = 1000 / fps;
 
+        AudioManager.PlayMusic();
+
         while (running) { try {
-            long startTime = System.currentTimeMillis();
+            long now = System.currentTimeMillis();
             GameState state = gamemanager.getState();
             if (state == null) break;
 
-            state.step(startTime);
-
-            state.render();
-
             GUI.ACTION action = gui.getNextAction();
             state.keyPressed(action);
+
+            state.step(now);
+            state.render();
 
             if (gamemanager.quitRequest()) {
                 running = false;
             }
 
-            long elapsedTime = System.currentTimeMillis() - startTime;
+            long elapsedTime = System.currentTimeMillis() -  now;
             long sleepTime = frameTime - elapsedTime;
 
             try {
@@ -54,6 +53,7 @@ public class Game {
             running = false;
             }
         }
+        AudioManager.stopMusic();
         gui.close();
     }
 }
