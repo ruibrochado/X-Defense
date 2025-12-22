@@ -10,12 +10,12 @@ public class AudioManager {
 
     private static Clip clip;
     private static int volume = 75;
-    private static boolean started = false;
 
     private AudioManager() {}
 
     public static void PlayMusic(){
-        if (clip != null && clip.isOpen()) return;
+        if (clip != null && clip.isOpen() && clip.isRunning()) return;
+
 
         stopMusic();
 
@@ -31,7 +31,6 @@ public class AudioManager {
                 clip.open(audioInput);
             }
 
-            started = true;
             applyVolume();
 
             clip.loop(Clip.LOOP_CONTINUOUSLY);
@@ -39,7 +38,6 @@ public class AudioManager {
         }
         catch (Exception e) {
             e.printStackTrace();
-            started = false;
         }
     }
 
@@ -53,8 +51,6 @@ public class AudioManager {
     }
 
     public static void stopMusic() {
-        started = false;
-
         if (clip == null) return;
 
         clip.stop();
