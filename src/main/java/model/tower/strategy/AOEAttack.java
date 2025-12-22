@@ -12,7 +12,7 @@ public class AOEAttack implements AttackStrategy{
         int r2 = range * range;
 
         for (Enemy e : enemies) {
-            if (e == null || !e.isAlive()) continue;
+            if (e == null || e.isDead()) continue;
             Position ep = e.getPosition();
 
             int dx = ep.getX() - towerPos.getX();

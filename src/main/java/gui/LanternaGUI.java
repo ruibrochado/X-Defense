@@ -168,7 +168,6 @@ public class LanternaGUI implements GUI {
         if (bg != null) graphics.setBackgroundColor(bg);
 
         graphics.setForegroundColor(color.toTextColor());
-        graphics.setBackgroundColor(TextColor.ANSI.BLACK);
         graphics.putString(position.getX(), position.getY(), String.valueOf(c));
     }
 

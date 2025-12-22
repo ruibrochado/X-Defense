@@ -10,7 +10,7 @@ public class Enemy extends Element {
 
     //controlo de tempo
     private long lastMoveTime = 0;
-    private final int moveDelay;
+    private final long moveDelay;
     //lista completa
     private final List<Position> path;
     //posição atual (na lista)
@@ -24,7 +24,7 @@ public class Enemy extends Element {
         this.health = type.getMaxHealth();
 
         this.moveDelay = type.getMoveDelay();
-        this.path = path;
+        this.path = List.copyOf(path);
         this.pathIndex = 0;
     }
 
@@ -53,12 +53,12 @@ public class Enemy extends Element {
         return health;
     }
 
-    public boolean isAlive() {
-        return health > 0;
+    public boolean isDead() {
+        return health < 0;
     }
 
     public void takeDamage(int amount) {
-        if (amount <= 0 || !isAlive()) return;
+        if (amount <= 0 || isDead()) return;
 
         health -= amount;
         if (health < 0) health = 0;

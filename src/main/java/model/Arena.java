@@ -47,7 +47,7 @@ public class Arena {
                 return true; // remove o inimigo da lista
             }
             //já morreu
-            if (!enemy.isAlive()) {
+            if (enemy.isDead()) {
                 //adicionar moedas
                 coinsEarnedThisFrame += enemy.getType().getReward();
                 return true; //remove da lista
