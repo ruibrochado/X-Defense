@@ -54,7 +54,7 @@ public class Enemy extends Element {
     }
 
     public boolean isDead() {
-        return health < 0;
+        return health <= 0;
     }
 
     public void takeDamage(int amount) {
