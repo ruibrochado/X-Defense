@@ -26,11 +26,10 @@ public class GameSession {
 
     private long lastUpdateMs = -1;
 
-    public GameSession(MapModel map, TowerFactory towerFactory, int arenaWidth, int arenaHeight,
-                       int startingCoins, int startingBaseHp ) {
+    public GameSession(MapModel map, TowerFactory towerFactory, int arenaWidth, int arenaHeight, int startingCoins, int startingBaseHp ) {
         this.map = map;
         this.towerFactory = towerFactory;
-        this.arena = new Arena(arenaWidth, arenaHeight);
+        this.arena = new Arena();
         this.waveManager = new WaveManager(arena, map.getCurrentMap(), map.getPathStrategy());
         this.coins = startingCoins;
         this.baseHp = startingBaseHp;

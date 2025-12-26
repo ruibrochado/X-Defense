@@ -7,7 +7,11 @@ import java.util.List;
 import java.util.Random;
 
 public class MapThreeStrategy implements PathStrategy{
-    private final Random random = new Random();
+    private final Random random;
+
+    public MapThreeStrategy(Random random){
+        this.random = random;
+    }
 
     @Override
     public List<Position> getPath() {

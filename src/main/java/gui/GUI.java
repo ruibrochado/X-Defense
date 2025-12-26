@@ -8,7 +8,7 @@ import java.io.IOException;
 public interface GUI {
     void clear();
 
-    void refresh();
+    void refresh() throws IOException;
 
     void close() throws IOException;
 
@@ -32,22 +32,13 @@ public interface GUI {
 
     enum ACTION {
         PAUSE,
-        QUIT,
-        OPTIONS,
-        GAMEOVER,
-        WON,
-        PREGAME,
-        CHOOSEMAP,
-        FINAL,
-        MUSIC,
-        LEFTVOLUME,
-        RIGHTVOLUME,
-        NONE,
         PLAY,
+        QUIT,
+        NONE,
         MAP1,
         MAP2,
         MAP3,
-        CANCELTower
+        CANCEL_TOWER
     }
 }
 

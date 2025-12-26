@@ -6,28 +6,30 @@ import javax.sound.sampled.Clip;
 import javax.sound.sampled.FloatControl;
 
 public class AudioManager {
+    private static final String MUSIC_PATH = "/music/music1.wav";
+
     private static Clip clip;
     private static int volume = 75;
 
-    public static void main(String[] args){
-        PlayMusic(MusicTrack.MUSIC1);
+    private AudioManager() {}
+
+    public static void PlayMusic(){
+        if (clip != null && clip.isOpen() && clip.isRunning()) return;
+
+
+        stopMusic();
 
         try {
-            Thread.sleep(Long.MAX_VALUE);
-        } catch (InterruptedException ignored) {}
-    }
-
-    public static void PlayMusic(MusicTrack music){
-        try {
-            java.net.URL url = music.getURL();
+            java.net.URL url = AudioManager.class.getResource(MUSIC_PATH);
             if (url == null) {
-                throw new java.io.FileNotFoundException("Resource not found: " + music.getResourcePath());
+                throw new java.io.FileNotFoundException("Resource not found: " + MUSIC_PATH);
             }
 
-            AudioInputStream audioInput = AudioSystem.getAudioInputStream(url);
-
-            clip = AudioSystem.getClip();
-            clip.open(audioInput);
+            //avoid leaks
+            try (AudioInputStream audioInput = AudioSystem.getAudioInputStream(url)) {
+                clip = AudioSystem.getClip();
+                clip.open(audioInput);
+            }
 
             applyVolume();
 
@@ -48,10 +50,22 @@ public class AudioManager {
         applyVolume();
     }
 
-    public static void applyVolume() {
+    public static void stopMusic() {
+        if (clip == null) return;
+
+        clip.stop();
+        clip.flush();
+        clip.close();
+        clip = null;
+    }
+
+    private static void applyVolume() {
+        if (clip == null || !clip.isOpen()) return;
+        if (!clip.isControlSupported(FloatControl.Type.MASTER_GAIN)) return;
+
         FloatControl gain = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
 
-        float v = volume / 100f;
+        float v = Math.max(0.0001f, volume / 100f);
         float dB = (float) (20.0 * Math.log10(v));
 
         // clamp to supported range

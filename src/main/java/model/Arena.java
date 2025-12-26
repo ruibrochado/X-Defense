@@ -3,19 +3,14 @@ package model;
 import model.enemy.Enemy;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class Arena {
-    private final int width;
-    private final int height;
-    private List<Enemy> enemies;
+    private final List<Enemy> enemies;
     private int damageTakenThisFrame = 0;
     private int coinsEarnedThisFrame = 0;
 
-    public Arena(int width, int height) {
-        this.width = width;
-        this.height = height;
+    public Arena() {
         this.enemies = new ArrayList<>();
     }
 
@@ -24,7 +19,7 @@ public class Arena {
     }
 
     public List<Enemy> getEnemiesSnapshot() {
-        return Collections.unmodifiableList(enemies);
+        return List.copyOf(enemies);
     }
 
     public boolean hasEnemiesOnField() { return !enemies.isEmpty();}
@@ -47,7 +42,7 @@ public class Arena {
                 return true; // remove o inimigo da lista
             }
             //já morreu
-            if (!enemy.isAlive()) {
+            if (enemy.isDead()) {
                 //adicionar moedas
                 coinsEarnedThisFrame += enemy.getType().getReward();
                 return true; //remove da lista

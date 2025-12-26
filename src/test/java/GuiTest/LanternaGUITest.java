@@ -42,14 +42,14 @@ public class LanternaGUITest {
     }
 
     @Test
-    public void RefreshTest() throws IOException {
+    public void RefreshTest() {
         gui.refresh();
         verify(screen).refresh();
     }
 
 
     @Test
-    public void closeTest() throws IOException {
+    public void closeTest() {
         gui.close();
         verify(screen).close();
     }

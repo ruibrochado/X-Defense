@@ -11,6 +11,7 @@ import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Random;
 
 public class MapModel {
     private MapNumber currentMap;
@@ -38,7 +39,7 @@ public class MapModel {
                 this.pathStrategy = new FixedPathStrategy(new LevelTwoRoute().getFullPath());
                 break;
             case MAP3 :
-                this.pathStrategy = new MapThreeStrategy();
+                this.pathStrategy = new MapThreeStrategy(new Random());
                 break;
         }
 

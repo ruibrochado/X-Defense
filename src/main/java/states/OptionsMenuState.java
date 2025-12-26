@@ -61,13 +61,6 @@ public class OptionsMenuState extends StateWithButtons {
     @Override
     public void keyPressed(GUI.ACTION action) {
         switch (action) {
-
-            case QUIT -> navigator.quit();
-            case PLAY -> navigator.startMap(MapNumber.MAP1);
-            case OPTIONS -> navigator.changeState(new OptionsMenuState(gui, navigator));
-            case PREGAME-> navigator.changeState(new PreGameMenuState(gui, navigator));
-            case GAMEOVER -> navigator.changeState(new GameOverMenuState(gui, navigator));
-            case WON -> navigator.changeState(new LevelWonMenuState(gui, navigator));
             default -> {
             }
         }

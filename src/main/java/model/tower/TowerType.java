@@ -20,8 +20,7 @@ public enum TowerType {
     private final AttackStrategy attack;
     private final TowerUpgradePolicy upgrades;
 
-    TowerType(Color color, int range, int baseDamage, double baseAttacksPerSecond, int cost,
-              AttackStrategy attack, TowerUpgradePolicy upgrades) {
+    TowerType(Color color, int range, int baseDamage, double baseAttacksPerSecond, int cost, AttackStrategy attack, TowerUpgradePolicy upgrades) {
         this.color = color;
         this.range = range;
         this.baseDamage = baseDamage;
@@ -32,11 +31,17 @@ public enum TowerType {
     }
 
     public Color getColor() { return color; }
+
     public int getRange() { return range; }
+
     public int getBaseDamage() { return baseDamage; }
+
     public double getBaseAttacksPerSecond() { return baseAttacksPerSecond; }
+
     public int getCost() { return cost; }
+
     public AttackStrategy getAttack() { return attack; }
+
     public TowerUpgradePolicy getUpgrades() { return upgrades; }
 }
 

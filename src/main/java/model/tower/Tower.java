@@ -47,7 +47,7 @@ public class Tower extends Element {
         int dmg = getEffectiveDamage();
         for (Enemy e : targets) e.takeDamage(dmg);
         return true;
-    };
+    }
 
     public int getDamageLevel() { return damageLevel; }
 
@@ -82,5 +82,4 @@ public class Tower extends Element {
         double aps = type.getBaseAttacksPerSecond() * mul;
         return Math.max(0.01, aps);
     }
-
 }

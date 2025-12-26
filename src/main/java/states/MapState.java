@@ -37,6 +37,8 @@ public class MapState extends StateWithButtons {
     private Button spdUpgradeBtn;
     private Button startBtn;
 
+    private long nowMS;
+
     public MapState(GUI gui, Navigator navigator, MapNumber mapNumber) throws IOException {
         super(gui, navigator);
         MapModel mapModel = new MapModel(mapNumber);
@@ -54,7 +56,7 @@ public class MapState extends StateWithButtons {
 
     @Override
     public void step(long time) {
-
+        nowMS = time;
         FrameResult r = session.update(time);
 
         if (r.baseDestroyed) {
@@ -72,11 +74,11 @@ public class MapState extends StateWithButtons {
         mapViewer.draw(gui);
 
         if (controller.getPlacingType() != null && controller.getPreview() != null) {
-            Color overlay = controller.isInvalidBlinkOn() ? Color.RED : Color.GREY;
+            Color overlay = controller.isInvalidBlinkOn(nowMS) ? Color.RED : Color.GREY;
             rangeOverlayViewer.draw(gui, session.getMap().getWidth(), session.getMap().getHeight(),
                     controller.getPreview(), controller.getPlacingType().getRange(), overlay);
 
-            if (controller.isInvalidFlashActive()) {
+            if (controller.isInvalidFlashActive(nowMS)) {
                 gui.drawChar(controller.getPreview(), 'X', Color.RED);
             }
         }
@@ -101,7 +103,7 @@ public class MapState extends StateWithButtons {
             }
         }
 
-        String msg = controller.getUiMessage();
+        String msg = controller.getUiMessage(nowMS);
         if (msg != null) {
             gui.drawText(new Position(78,30), msg, Color.RED, Color.BLACK);
         }
@@ -126,13 +128,13 @@ public class MapState extends StateWithButtons {
         if (clickPos.getX() < 0) return;
         if (clickPos.getY() < 0 || clickPos.getY() >= mapH) return;
 
-        controller.onMapClick(new Position(clickPos.getX(), clickPos.getY()));
+        controller.onMapClick(new Position(clickPos.getX(), clickPos.getY()), nowMS);
     }
 
     @Override
     public void keyPressed(GUI.ACTION action) {
         switch (action) {
-            case CANCELTower -> controller.cancelTower();
+            case CANCEL_TOWER -> controller.cancelTower();
             case PAUSE  ->  navigator.pushState(new PauseMenuState(gui, navigator));
         }
     }
@@ -165,13 +167,13 @@ public class MapState extends StateWithButtons {
         buttonManager.addButton(aoetowerBtn);
 
         dmgUpgradeBtn = new Button(new Position(75, 22), "DAMAGE +", () -> {
-            controller.upgradeSelectedDamage();
+            controller.upgradeSelectedDamage(nowMS);
         }, Color.BLACK, Color.WHITE);
         dmgUpgradeBtn.setVisible(false);
         buttonManager.addButton(dmgUpgradeBtn);
 
         spdUpgradeBtn = new Button(new Position(75, 24), "ATK SPD +", () -> {
-            controller.upgradeSelectedAttackSpeed();
+            controller.upgradeSelectedAttackSpeed(nowMS);
         }, Color.BLACK, Color.WHITE);
         spdUpgradeBtn.setVisible(false);
         buttonManager.addButton(spdUpgradeBtn);
