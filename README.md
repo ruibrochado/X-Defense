@@ -11,7 +11,7 @@
 - **Ricardo Alves** (up202404099)
 - **Rui Brochado** (up202405335)
 
-## Screenshots
+## Mockups
   
 ### Main Menu
 
