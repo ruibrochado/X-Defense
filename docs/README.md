@@ -8,8 +8,15 @@ X Defense is a strategic tower defense game where you gather coins and upgrade y
 
 ## Implemented Features
 
+- **Towers** - Choose from three tower types (close-range, long-range, and AoE). Place them strategically to cover the path and counter different enemy waves.
+- **Tower Upgrades** - The player can spend coins to upgrade towers (attack speed and damage), increasing their power to deal with stronger enemies.
+- **Enemies** — The game features four enemy types (Red, Blue, Green, and Yellow). Each type has different speed, health, and coin reward values, making waves more challenging.
+- **Coins** – The player earns coins by defeating enemies, with the amount depending on the type of enemy killed. Coins can be used to buy items in the shop and upgrade towers.
+- **Waves** — The game is played in consecutive waves of enemies. Each new wave becomes progressively harder, introducing stronger enemies and increasing the overall challenge. The player must prepare and manage resources carefully between waves.
 - **Difficulty Progression** – The difficulty increases both between maps and within each map. Earlier maps (Map 1) are easier, while later maps (Map 3) feature tougher layouts and enemies. Inside each map, consecutive rounds become progressively harder as stronger enemies and larger waves are introduced.
-- **Menus** - The game has a main menu, a pre-game menu explaining the main objective and the keys required to play), a pause menu, a options menu and a game over menu.
+- **Menus** - The game has a main menu, a pre-game menu explaining the main objective and the required controls, a choose-map menu, a pause menu, an options menu where you can change the music´s volume, a level-complete menu, a game-over menu and a game-completed menu.
+- **Sound** - The game features background music.
+- **Mouse Controls** — The mouse is used to interact with the game. Click to preview a tower’s range, click again on the same tile to place it, select towers to upgrade them, and use on-screen buttons (such as the Start button to begin the wave) to control the game flow.
 
 <div align="center">
   
@@ -20,20 +27,6 @@ X Defense is a strategic tower defense game where you gather coins and upgrade y
 ![Image](https://github.com/user-attachments/assets/5980623f-99fd-4019-94cc-4e080873d969)
   
 ![Image](https://github.com/user-attachments/assets/059f3ffa-e45a-46a4-9ccb-8d6c326a9721)
-
-</div>
-
-## Planned Features
-
-- **Coins** – The player earns coins by defeating enemies, with the amount depending on the type of enemy killed. Coins can be used to buy items in the shop and upgrade towers.
-- **Sound** - The game features background music.
-- **Tower Upgrade** - The player can spend coins to upgrade towers, increasing their power to deal with stronger enemies and larger waves.
-  
-<div align="center">
-  
-<img width="960" height="541" alt="Image" src="https://github.com/user-attachments/assets/7c168e33-cdff-4438-b94c-b240a13ff0aa" />
-
-<img width="960" height="540" alt="Image" src="https://github.com/user-attachments/assets/705a8289-9997-425b-b1d7-a5d518bdf158" />
 
 </div>
 
@@ -69,6 +62,7 @@ Design patterns that will be implemented soon:
 - Gonçalo Pacheco: 34%
 - Ricardo Alves: 33%
 - Rui Brochado: 33%
+
 
 
 
