@@ -1,4 +1,4 @@
-package model.map;
+package com.aor.towerdefense.model.map;
 
 import java.util.Set;
 

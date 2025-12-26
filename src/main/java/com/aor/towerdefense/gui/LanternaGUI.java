@@ -1,4 +1,4 @@
-package gui;
+package com.aor.towerdefense.gui;
 
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TerminalSize;
@@ -13,9 +13,9 @@ import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
 import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
 import com.googlecode.lanterna.terminal.swing.AWTTerminalFrame;
-import model.Position;
-import viewer.Color;
-import viewer.render.FontLoader;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.viewer.Color;
+import com.aor.towerdefense.viewer.render.FontLoader;
 
 import java.awt.*;
 import java.io.IOException;

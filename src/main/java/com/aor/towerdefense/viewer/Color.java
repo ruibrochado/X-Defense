@@ -1,4 +1,4 @@
-package viewer;
+package com.aor.towerdefense.viewer;
 
 import com.googlecode.lanterna.TextColor;
 

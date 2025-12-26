@@ -1,6 +1,6 @@
-package model;
+package com.aor.towerdefense.model;
 
-import model.enemy.Enemy;
+import com.aor.towerdefense.model.enemy.Enemy;
 
 import java.util.ArrayList;
 import java.util.List;

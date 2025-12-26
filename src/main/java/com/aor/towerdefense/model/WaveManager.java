@@ -1,9 +1,9 @@
-package model;
+package com.aor.towerdefense.model;
 
-import model.enemy.EnemyFactory;
-import model.enemy.EnemyType;
-import model.map.MapNumber;
-import model.map.route.strategy.PathStrategy;
+import com.aor.towerdefense.model.enemy.EnemyFactory;
+import com.aor.towerdefense.model.enemy.EnemyType;
+import com.aor.towerdefense.model.map.MapNumber;
+import com.aor.towerdefense.model.map.route.strategy.PathStrategy;
 
 import java.util.ArrayList;
 import java.util.LinkedList;

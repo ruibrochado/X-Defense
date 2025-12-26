@@ -1,7 +1,7 @@
-package model;
+package com.aor.towerdefense.model;
 
-import model.enemy.Enemy;
-import model.tower.Tower;
+import com.aor.towerdefense.model.enemy.Enemy;
+import com.aor.towerdefense.model.tower.Tower;
 
 import java.util.List;
 

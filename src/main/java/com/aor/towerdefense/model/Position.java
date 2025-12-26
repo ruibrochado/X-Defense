@@ -1,4 +1,4 @@
-package model;
+package com.aor.towerdefense.model;
 
 import java.util.Objects;
 

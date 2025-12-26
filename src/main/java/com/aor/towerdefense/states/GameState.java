@@ -1,6 +1,6 @@
-package states;
+package com.aor.towerdefense.states;
 
-import gui.GUI;
+import com.aor.towerdefense.gui.GUI;
 
 import java.io.IOException;
 

@@ -1,4 +1,4 @@
-package controller;
+package com.aor.towerdefense.controller;
 
 public class Controller {
 }

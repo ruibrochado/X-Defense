@@ -1,4 +1,4 @@
-package audio;
+package com.aor.towerdefense.audio;
 
 public interface AudioService {
     void playLoop(String resourcePath);

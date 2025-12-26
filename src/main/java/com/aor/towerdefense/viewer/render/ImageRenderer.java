@@ -1,7 +1,7 @@
-package viewer.render;
+package com.aor.towerdefense.viewer.render;
 
-import gui.GUI;
-import model.Position;
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.model.Position;
 
 import java.awt.image.BufferedImage;
 

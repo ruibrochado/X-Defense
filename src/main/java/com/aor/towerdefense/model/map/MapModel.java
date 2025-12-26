@@ -1,11 +1,11 @@
-package model.map;
+package com.aor.towerdefense.model.map;
 
-import model.Position;
-import model.map.route.LevelOneRoute;
-import model.map.route.LevelTwoRoute;
-import model.map.route.strategy.FixedPathStrategy;
-import model.map.route.strategy.MapThreeStrategy;
-import model.map.route.strategy.PathStrategy;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.model.map.route.LevelOneRoute;
+import com.aor.towerdefense.model.map.route.LevelTwoRoute;
+import com.aor.towerdefense.model.map.route.strategy.FixedPathStrategy;
+import com.aor.towerdefense.model.map.route.strategy.MapThreeStrategy;
+import com.aor.towerdefense.model.map.route.strategy.PathStrategy;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;

@@ -1,4 +1,4 @@
-package viewer.render;
+package com.aor.towerdefense.viewer.render;
 
 import java.awt.*;
 import java.io.File;

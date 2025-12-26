@@ -1,4 +1,4 @@
-package model.enemy;
+package com.aor.towerdefense.model.enemy;
 
 public enum EnemyType {
     RED(2, 14, 4),

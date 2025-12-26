@@ -1,12 +1,12 @@
-package states;
+package com.aor.towerdefense.states;
 
-import audio.AudioService;
-import gui.Button;
-import gui.GUI;
-import model.Position;
-import viewer.Color;
-import viewer.menu.FinalMenuViewer;
-import viewer.menu.MenuImages;
+import com.aor.towerdefense.audio.AudioService;
+import com.aor.towerdefense.gui.Button;
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.viewer.Color;
+import com.aor.towerdefense.viewer.menu.FinalMenuViewer;
+import com.aor.towerdefense.viewer.menu.MenuImages;
 
 import java.io.IOException;
 

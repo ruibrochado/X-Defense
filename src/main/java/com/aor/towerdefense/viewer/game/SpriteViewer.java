@@ -1,9 +1,9 @@
-package viewer.game;
+package com.aor.towerdefense.viewer.game;
 
-import gui.GUI;
-import model.Position;
-import viewer.render.ImageRenderer;
-import viewer.render.ResourceImageLoader;
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.viewer.render.ImageRenderer;
+import com.aor.towerdefense.viewer.render.ResourceImageLoader;
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;

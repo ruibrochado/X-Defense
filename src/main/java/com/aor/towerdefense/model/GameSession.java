@@ -1,11 +1,11 @@
-package model;
+package com.aor.towerdefense.model;
 
-import model.enemy.Enemy;
-import model.map.MapModel;
-import model.tower.Tower;
-import model.tower.TowerFactory;
-import model.tower.TowerType;
-import model.tower.upgrade.UpgradeType;
+import com.aor.towerdefense.model.enemy.Enemy;
+import com.aor.towerdefense.model.map.MapModel;
+import com.aor.towerdefense.model.tower.Tower;
+import com.aor.towerdefense.model.tower.TowerFactory;
+import com.aor.towerdefense.model.tower.TowerType;
+import com.aor.towerdefense.model.tower.upgrade.UpgradeType;
 
 import java.util.ArrayList;
 import java.util.Collections;

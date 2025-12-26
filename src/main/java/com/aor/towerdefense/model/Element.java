@@ -1,4 +1,4 @@
-package model;
+package com.aor.towerdefense.model;
 
 public abstract class Element {
     protected Position position;

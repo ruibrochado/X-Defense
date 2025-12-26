@@ -1,10 +1,10 @@
-package model.tower;
+package com.aor.towerdefense.model.tower;
 
-import model.Element;
-import model.Position;
-import model.enemy.Enemy;
-import model.tower.strategy.AttackStrategy;
-import model.tower.upgrade.UpgradeType;
+import com.aor.towerdefense.model.Element;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.model.enemy.Enemy;
+import com.aor.towerdefense.model.tower.strategy.AttackStrategy;
+import com.aor.towerdefense.model.tower.upgrade.UpgradeType;
 
 import java.util.List;
 

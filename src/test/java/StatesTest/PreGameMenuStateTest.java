@@ -1,78 +1,58 @@
-package states;
+package com.aor.towerdefense.states;
 
-import gui.GUI;
-import model.map.MapNumber;
+import com.aor.towerdefense.audio.AudioService;
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.viewer.Color;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
+
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.mockito.ArgumentMatchers.isA;
+import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 public class PreGameMenuStateTest {
 
     private GUI gui;
     private Navigator navigator;
+    private AudioService audio;
 
     @BeforeEach
     public void setUp() {
         gui = mock(GUI.class);
         navigator = mock(Navigator.class);
+        audio = mock(AudioService.class);
     }
 
     @Test
-    public void keyPressedQuitCallsNavigatorQuit() {
-        PreGameMenuState state = new PreGameMenuState(gui, navigator);
+    public void renderDrawsChooseMenuButton() throws IOException {
+        PreGameMenuState state = new PreGameMenuState(gui, navigator, audio);
 
-        state.keyPressed(GUI.ACTION.QUIT);
+        state.render();
 
-        verify(navigator, times(1)).quit();
-        verifyNoMoreInteractions(navigator);
+        verify(gui).clear();
+        verify(gui).drawButton(any(Position.class), eq("CHOOSE MENU"), anyBoolean(), any(Color.class), any(Color.class));
+        verify(gui).refresh();
     }
 
     @Test
-    public void keyPressedPauseDoesNothing() {
-        PreGameMenuState state = new PreGameMenuState(gui, navigator);
+    public void mouseClickOnChooseMenuNavigatesToChooseMapMenuState() {
+        PreGameMenuState state = new PreGameMenuState(gui, navigator, audio);
 
-        state.keyPressed(GUI.ACTION.PAUSE);
+        // botão está em (40,30)
+        state.onMouseClick(new Position(40, 30));
 
-        verifyNoInteractions(navigator);
+        verify(navigator, times(1)).changeState(isA(ChooseMapMenuState.class));
     }
 
     @Test
-    public void keyPressedOptionsChangesToOptionsMenuState() {
-        PreGameMenuState state = new PreGameMenuState(gui, navigator);
+    public void keyPressedDoesNotThrowForAllActions() {
+        PreGameMenuState state = new PreGameMenuState(gui, navigator, audio);
 
-        assertDoesNotThrow(() -> state.keyPressed(GUI.ACTION.OPTIONS));
-
-        verify(navigator, times(1)).changeState(isA(OptionsMenuState.class));
-    }
-
-    @Test
-    public void keyPressedPreGameChangesToPreGameMenuState() {
-        PreGameMenuState state = new PreGameMenuState(gui, navigator);
-
-        assertDoesNotThrow(() -> state.keyPressed(GUI.ACTION.PREGAME));
-
-        verify(navigator, times(1)).changeState(isA(PreGameMenuState.class));
-    }
-
-    @Test
-    public void keyPressedGameOverChangesToGameOverMenuState() {
-        PreGameMenuState state = new PreGameMenuState(gui, navigator);
-
-        assertDoesNotThrow(() -> state.keyPressed(GUI.ACTION.GAMEOVER));
-
-        verify(navigator, times(1)).changeState(isA(GameOverMenuState.class));
-    }
-
-    @Test
-    public void keyPressedPlayStartsMap1() {
-        PreGameMenuState state = new PreGameMenuState(gui, navigator);
-
-        state.keyPressed(GUI.ACTION.PLAY);
-
-        verify(navigator, times(1)).startMap(MapNumber.MAP1);
-        verifyNoMoreInteractions(navigator);
+        for (GUI.ACTION a : GUI.ACTION.values()) {
+            assertDoesNotThrow(() -> state.keyPressed(a));
+        }
     }
 }

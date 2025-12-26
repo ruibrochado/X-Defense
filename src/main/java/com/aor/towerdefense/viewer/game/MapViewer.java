@@ -1,9 +1,9 @@
-package viewer.game;
+package com.aor.towerdefense.viewer.game;
 
-import gui.GUI;
-import model.Position;
-import model.map.MapModel;
-import viewer.render.ImageRenderer;
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.model.map.MapModel;
+import com.aor.towerdefense.viewer.render.ImageRenderer;
 
 public class MapViewer {
     private final MapModel map;

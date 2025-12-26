@@ -1,7 +1,9 @@
-import audio.AudioService;
-import gui.GUI;
-import states.GameManager;
-import states.GameState;
+package com.aor.towerdefense;
+
+import com.aor.towerdefense.audio.AudioService;
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.states.GameManager;
+import com.aor.towerdefense.states.GameState;
 
 import java.io.IOException;
 

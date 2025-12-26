@@ -1,4 +1,4 @@
-package viewer.menu;
+package com.aor.towerdefense.viewer.menu;
 
 public enum MenuImages {
     FINAL("menu/finalmenu.png"),

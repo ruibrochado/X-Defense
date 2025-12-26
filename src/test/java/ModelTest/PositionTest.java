@@ -1,5 +1,6 @@
-import model.Position;
+import com.aor.towerdefense.model.Position;
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class PositionTest {
@@ -18,12 +19,12 @@ public class PositionTest {
         Position p3 = new Position(3, 5);
         Position p4 = new Position(4, 4);
 
-        assertTrue(p1.equals(p2));
-        assertTrue(p2.equals(p1));
-        assertFalse(p1.equals(p3));
-        assertFalse(p1.equals(p4));
-        assertFalse(p2.equals(p3));
-        assertFalse(p2.equals(p4));
+        assertEquals(p1, p2);
+        assertEquals(p2, p1);
+        assertNotEquals(p1, p3);
+        assertNotEquals(p1, p4);
+        assertNotEquals(p2, p3);
+        assertNotEquals(p2, p4);
     }
 
     @Test

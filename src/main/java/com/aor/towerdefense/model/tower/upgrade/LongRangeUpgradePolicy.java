@@ -1,4 +1,4 @@
-package model.tower.upgrade;
+package com.aor.towerdefense.model.tower.upgrade;
 
 public class LongRangeUpgradePolicy implements TowerUpgradePolicy {
     private static final int MAX = 3;

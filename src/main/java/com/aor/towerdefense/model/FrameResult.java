@@ -1,4 +1,4 @@
-package model;
+package com.aor.towerdefense.model;
 
 public record FrameResult(int coinsEarned, int damageToBase, boolean baseDestroyed, boolean victory) {
 

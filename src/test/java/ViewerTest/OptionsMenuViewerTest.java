@@ -1,15 +1,14 @@
-import gui.GUI;
-import model.Position;
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.viewer.Color;
+import com.aor.towerdefense.viewer.menu.MenuImages;
+import com.aor.towerdefense.viewer.menu.OptionsMenuViewer;
 import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
 
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
-
-import viewer.Color;
-import viewer.menu.MenuImages;
-import viewer.menu.OptionsMenuViewer;
-
-import java.io.IOException;
 
 public class OptionsMenuViewerTest {
 

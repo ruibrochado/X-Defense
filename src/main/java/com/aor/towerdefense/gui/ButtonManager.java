@@ -1,6 +1,6 @@
-package gui;
+package com.aor.towerdefense.gui;
 
-import model.Position;
+import com.aor.towerdefense.model.Position;
 
 import java.io.IOException;
 import java.util.ArrayList;

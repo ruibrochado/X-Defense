@@ -1,10 +1,10 @@
-package controller;
+package com.aor.towerdefense.controller;
 
-import model.GameSession;
-import model.Position;
-import model.tower.Tower;
-import model.tower.TowerType;
-import model.tower.upgrade.UpgradeType;
+import com.aor.towerdefense.model.GameSession;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.model.tower.Tower;
+import com.aor.towerdefense.model.tower.TowerType;
+import com.aor.towerdefense.model.tower.upgrade.UpgradeType;
 
 public class MapController {
     private static final long INVALID_FLASH_DURATION_MS = 600;

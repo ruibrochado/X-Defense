@@ -1,4 +1,4 @@
-package viewer.render;
+package com.aor.towerdefense.viewer.render;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;

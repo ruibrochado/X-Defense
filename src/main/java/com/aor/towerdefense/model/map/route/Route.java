@@ -1,6 +1,6 @@
-package model.map.route;
+package com.aor.towerdefense.model.map.route;
 
-import model.Position;
+import com.aor.towerdefense.model.Position;
 
 import java.util.ArrayList;
 import java.util.List;

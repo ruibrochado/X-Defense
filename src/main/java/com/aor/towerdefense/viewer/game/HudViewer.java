@@ -1,8 +1,8 @@
-package viewer.game;
+package com.aor.towerdefense.viewer.game;
 
-import gui.GUI;
-import model.Position;
-import viewer.Color;
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.viewer.Color;
 
 import java.io.IOException;
 

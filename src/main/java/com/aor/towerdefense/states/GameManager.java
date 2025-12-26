@@ -1,9 +1,9 @@
-package states;
+package com.aor.towerdefense.states;
 
-import audio.AudioService;
-import gui.GUI;
-import gui.MouseClickListener;
-import model.map.MapNumber;
+import com.aor.towerdefense.audio.AudioService;
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.gui.MouseClickListener;
+import com.aor.towerdefense.model.map.MapNumber;
 
 import java.io.IOException;
 import java.util.ArrayDeque;
@@ -22,7 +22,7 @@ public final class GameManager implements Navigator {
 
     public GameManager(GUI gui, AudioService audio) {
         this.gui = Objects.requireNonNull(gui, "gui");
-        this.audio = Objects.requireNonNull(audio, "audio");
+        this.audio = Objects.requireNonNull(audio, "com/aor/towerdefense/audio");
         resetCampaign();
         changeState(new MainMenuState(this.gui, this, this.audio));
     }

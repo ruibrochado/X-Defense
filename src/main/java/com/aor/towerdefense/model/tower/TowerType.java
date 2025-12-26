@@ -1,13 +1,13 @@
-package model.tower;
+package com.aor.towerdefense.model.tower;
 
-import model.tower.strategy.AOEAttack;
-import model.tower.strategy.AttackStrategy;
-import model.tower.strategy.CloseAttack;
-import model.tower.strategy.LongAttack;
-import model.tower.upgrade.AoeUpgradePolicy;
-import model.tower.upgrade.CloseRangeUpgradePolicy;
-import model.tower.upgrade.LongRangeUpgradePolicy;
-import model.tower.upgrade.TowerUpgradePolicy;
+import com.aor.towerdefense.model.tower.strategy.AOEAttack;
+import com.aor.towerdefense.model.tower.strategy.AttackStrategy;
+import com.aor.towerdefense.model.tower.strategy.CloseAttack;
+import com.aor.towerdefense.model.tower.strategy.LongAttack;
+import com.aor.towerdefense.model.tower.upgrade.AoeUpgradePolicy;
+import com.aor.towerdefense.model.tower.upgrade.CloseRangeUpgradePolicy;
+import com.aor.towerdefense.model.tower.upgrade.LongRangeUpgradePolicy;
+import com.aor.towerdefense.model.tower.upgrade.TowerUpgradePolicy;
 
 public enum TowerType {
     CLOSE_RANGE(2, 6, 2.0, 70, new CloseAttack(), new CloseRangeUpgradePolicy()),

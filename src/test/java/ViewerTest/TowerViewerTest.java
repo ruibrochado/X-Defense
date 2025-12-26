@@ -1,11 +1,11 @@
-import gui.GUI;
-import model.Position;
-import model.tower.Tower;
-import model.tower.TowerFactory;
-import model.tower.TowerType;
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.model.tower.Tower;
+import com.aor.towerdefense.model.tower.TowerFactory;
+import com.aor.towerdefense.model.tower.TowerType;
+import com.aor.towerdefense.viewer.Color;
+import com.aor.towerdefense.viewer.game.TowerViewer;
 import org.junit.jupiter.api.Test;
-import viewer.Color;
-import viewer.game.TowerViewer;
 
 import static org.mockito.Mockito.*;
 

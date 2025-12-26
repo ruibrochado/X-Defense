@@ -1,6 +1,6 @@
-package states;
+package com.aor.towerdefense.states;
 
-import model.map.MapNumber;
+import com.aor.towerdefense.model.map.MapNumber;
 
 public interface Navigator {
     void changeState(GameState state);

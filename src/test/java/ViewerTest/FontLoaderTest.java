@@ -1,7 +1,10 @@
+import com.aor.towerdefense.viewer.render.FontLoader;
 import org.junit.jupiter.api.Test;
-import viewer.render.FontLoader;
+
 import java.awt.*;
-import static org.junit.jupiter.api.Assertions.*;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class FontLoaderTest {
 

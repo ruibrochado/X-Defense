@@ -1,6 +1,6 @@
-package model.tower;
+package com.aor.towerdefense.model.tower;
 
-import model.Position;
+import com.aor.towerdefense.model.Position;
 
 public class TowerFactory {
     public Tower create(TowerType type, Position position) {

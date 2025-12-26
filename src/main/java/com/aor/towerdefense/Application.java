@@ -1,7 +1,9 @@
-import audio.AudioManager;
-import audio.AudioService;
-import gui.GUI;
-import gui.LanternaGUI;
+package com.aor.towerdefense;
+
+import com.aor.towerdefense.audio.AudioManager;
+import com.aor.towerdefense.audio.AudioService;
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.gui.LanternaGUI;
 
 import java.awt.*;
 import java.io.IOException;

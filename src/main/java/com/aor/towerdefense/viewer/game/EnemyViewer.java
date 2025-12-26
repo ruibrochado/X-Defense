@@ -1,8 +1,8 @@
-package viewer.game;
+package com.aor.towerdefense.viewer.game;
 
-import gui.GUI;
-import model.enemy.Enemy;
-import viewer.Color;
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.model.enemy.Enemy;
+import com.aor.towerdefense.viewer.Color;
 
 public class EnemyViewer {
     public void draw(GUI gui, Enemy enemy) {
