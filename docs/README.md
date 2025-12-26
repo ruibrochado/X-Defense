@@ -13,7 +13,7 @@ Strategy comes from choosing the right tower types, placing them to maximize cov
 ## Implemented Features
 
 - **Towers** - Choose from three tower types (Close-range, Long-range, and AoE). Place them strategically to cover the path and counter different enemy waves.
-- **Tower Upgrades** - The player can spend coins to upgrade towers (attack speed and damage), increasing their power to deal with stronger enemies.
+- **Tower Upgrades** - The player can spend coins to upgrade towers (Attack speed and Damage), increasing their power to deal with stronger enemies.
 - **Enemies** — The game features four enemy types (Red, Blue, Green, and Yellow). Each type has different speed, health, and coin reward values, making waves more challenging.
 - **Coins** – The player earns coins by defeating enemies, with the amount depending on the type of enemy killed. Coins can be used to buy items in the shop and upgrade towers.
 - **Waves** — The game is played in consecutive waves of enemies. Each new wave becomes progressively harder, introducing stronger enemies and increasing the overall challenge. The player must prepare and manage resources carefully between waves.
@@ -50,6 +50,10 @@ This separation reduces accidental dependencies and makes changes safer: for exa
 Consequences of using this pattern:
 
 (to do)
+
+<div align="center">
+<img width="1920" height="1080" alt="Image" src="https://github.com/user-attachments/assets/14421761-87b1-4081-8a41-f364fcb5f676" />
+</div>
 
 ### Problems / Features of using Design Patterns
 
@@ -91,6 +95,7 @@ Template Method
 - Gonçalo Pacheco: 34%
 - Ricardo Alves: 33%
 - Rui Brochado: 33%
+
 
 
 
