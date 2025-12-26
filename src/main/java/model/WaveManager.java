@@ -17,7 +17,7 @@ public class WaveManager {
     private int currentWave = -1;
     private final List<Wave> waves;
     private final Queue<EnemyType> spawnQueue;
-    private double timeSinceLastSpawn = 0;
+    private long timeSinceLastSpawn = 0;
     private final long SPAWN_INTERVAL;
 
     public WaveManager(Arena arena, MapNumber mapNumber, PathStrategy strategy) {
@@ -83,7 +83,7 @@ public class WaveManager {
         return true;
     }
 
-    public void update(double t_ms) {
+    public void update(long t_ms) {
         if (spawnQueue.isEmpty()) return;
 
         timeSinceLastSpawn += t_ms;

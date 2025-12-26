@@ -20,7 +20,7 @@ public enum EnemyType {
     public int getMaxHealth() { return maxHealth; }
     public int getReward() { return reward; }
 
-    public int getMoveDelay() {
+    public long getMoveDelay() {
         return 1000 / speed;
     }
 }
