@@ -16,8 +16,8 @@
 ### Main Menu
 
 <div align="center">
-
-![Image](https://github.com/user-attachments/assets/61548f45-b98f-44b9-aa32-b5129b0cdeb8)
+  
+![Main menu gif](docs/mockups/main-menu.gif)
 
 </div>
 
