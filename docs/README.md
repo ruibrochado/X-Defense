@@ -68,6 +68,8 @@ All states implement a shared GameState interface, which defines methods such as
 
 State transitions are managed centrally by the GameManager, which switches the active state in response to events (e.g., starting a wave, pausing the game, losing all base health, or completing a level). This design keeps state-specific behavior isolated and avoids large conditional blocks scattered throughout the code. While this pattern increases the number of classes, it results in a clearer and more maintainable control flow and makes it easier to add new screens or modes without affecting existing ones.
 
+The current active state is stored and managed by the GameManager, which delegates update, render, and input handling to the active state.
+
 <hr>
 
 ### Singleton Pattern
@@ -88,6 +90,8 @@ Attack behavior is defined through strategy interfaces (e.g., different attack s
 
 Similarly, enemy movement and pathing can vary depending on the map, with different path strategies applied per level. Using the Strategy pattern keeps these algorithms independent from the entities that use them and supports extension without breaking existing logic.
 
+For example, close-range, long-range, and AoE towers each use a different attack strategy implementing a common attack interface.
+
 <hr>
 
 ### Factory Pattern
@@ -103,7 +107,9 @@ Some gameplay processes follow a fixed sequence of steps but allow variation in 
 
 For example, wave progression follows a consistent lifecycle (initialization, enemy spawning, update, completion check), but the details of each wave may vary depending on enemy composition or timing. The template defines the overall flow, while subclasses or overridden methods adjust the specifics.
 
-This approach promotes code reuse and consistency, but requires careful design to avoid overly rigid class hierarchies. In this project, it helps ensure that all waves and similar processes follow the same logical structure while remaining flexible.
+This approach promotes code reuse and consistency, but requires careful design to avoid overly rigid class hierarchies.
+
+In this project, wave management follows this approach, ensuring that all waves share the same lifecycle while allowing specific steps (such as enemy composition or spawn timing) to vary.
 
 ## Testing
 
@@ -121,6 +127,7 @@ This approach promotes code reuse and consistency, but requires careful design t
 - Gonçalo Pacheco: 34%
 - Ricardo Alves: 33%
 - Rui Brochado: 33%
+
 
 
 
