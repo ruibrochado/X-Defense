@@ -1,52 +1,59 @@
-import com.googlecode.lanterna.TerminalPosition;
-import com.googlecode.lanterna.TerminalSize;
-import com.googlecode.lanterna.TextColor;
-import com.googlecode.lanterna.input.KeyStroke;
-import com.googlecode.lanterna.input.KeyType;
-import com.googlecode.lanterna.screen.Screen;
-import com.googlecode.lanterna.screen.TerminalScreen;
-import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
-import com.googlecode.lanterna.terminal.Terminal;
-import com.googlecode.lanterna.graphics.TextGraphics;
+import gui.GUI;
+import audio.AudioManager;
+import states.*;
 
 import java.io.IOException;
 
 public class Game {
-    private Screen screen;
+    private final GUI gui;
+    private boolean running = true;
 
-    public Game() throws IOException {
-        TerminalSize terminalSize = new TerminalSize(40, 20);
-        DefaultTerminalFactory terminalFactory = new DefaultTerminalFactory().setForceTextTerminal(false);
-        Terminal terminal = terminalFactory.createTerminal();
-        screen = new TerminalScreen(terminal);
+    public Game(GUI gui) throws IOException {
+        this.gui = gui;
 
-        screen.setCursorPosition(null);
-        screen.startScreen();
-        screen.doResizeIfNecessary();
-    }
-
-    private void draw() throws IOException {
-        screen.clear();
-
-        TextGraphics graphics = screen.newTextGraphics();
-        TerminalSize size = screen.getTerminalSize();
-        graphics.setBackgroundColor(TextColor.Factory.fromString("#FFFFFF"));
-        graphics.fillRectangle(new TerminalPosition(0, 0), size, ' ');
-
-        screen.refresh();
+        GameManager.get().init(gui);
     }
 
     public void run() throws IOException {
-        while (true) {
-            draw();
-            KeyStroke key = screen.readInput();
-            if (key.getCharacter()!= null && key.getCharacter().equals('q')) {
-                screen.stopScreen();
-                System.exit(0);
+        GameManager gamemanager = GameManager.get();
+
+        int fps = 60;
+        int frameTime = 1000 / fps;
+
+        AudioManager.PlayMusic();
+
+        while (running) { try {
+            long now = System.currentTimeMillis();
+            GameState state = gamemanager.getState();
+            if (state == null) break;
+
+            GUI.ACTION action = gui.getNextAction();
+            state.keyPressed(action);
+
+            state.step(now);
+            state.render();
+
+            if (gamemanager.quitRequest()) {
+                running = false;
             }
-            else if (key.getKeyType() == KeyType.EOF){
-                break;
+
+            long elapsedTime = System.currentTimeMillis() -  now;
+            long sleepTime = frameTime - elapsedTime;
+
+            try {
+                if (sleepTime > 0) Thread.sleep(sleepTime);
+            } catch (InterruptedException ignored) {
             }
         }
+
+        //ajudar no debug
+            catch (Exception e){
+            System.err.println("CRASH DETECTED:");
+            e.printStackTrace();
+            running = false;
+            }
+        }
+        AudioManager.stopMusic();
+        gui.close();
     }
 }

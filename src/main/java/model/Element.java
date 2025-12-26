@@ -1,29 +1,23 @@
 package model;
 
-import com.googlecode.lanterna.graphics.TextGraphics;
-
 public abstract class Element {
     protected Position position;
 
-    public Element(Position position) {this.position = position;}
+    public Element(Position position) { this.position = position; }
 
-    public Element(int x, int y) {this.position = new Position(x, y);}
+    public Element(int x, int y) { this.position = new Position(x, y); }
 
-    public int get_x(){
-        return position.get_x();
+    public int getX(){
+        return position.getX();
     }
 
-    public int get_y(){
-        return position.get_y();
+    public int getY(){
+        return position.getY();
     }
 
-    void setPosition (Position position) {
-        this.position =  position ;
-    }
+    public Position getPosition() { return position; }
 
-    public Position getPosition() {
-        return position;
+    protected void setPosition (Position position) {
+        this.position =  position;
     }
-
-    public abstract void draw(TextGraphics graphics);
 }

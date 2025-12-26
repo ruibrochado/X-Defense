@@ -1,0 +1,55 @@
+package states;
+
+import gui.Button;
+import gui.GUI;
+import model.Position;
+import model.map.MapNumber;
+import viewer.Color;
+import viewer.menu.ChooseMapMenuViewer;
+
+import java.io.IOException;
+
+public class ChooseMapMenuState extends StateWithButtons {
+    private final ChooseMapMenuViewer viewer;
+
+    public ChooseMapMenuState(GUI gui, Navigator navigator) {
+        super(gui, navigator);
+        this.viewer = new ChooseMapMenuViewer(gui);
+
+        //when everything is created/done, initialize buttons
+        initButtons();
+    }
+
+    @Override
+    protected void setupButtons() {
+        Button map1Btn = new Button(new Position(40, 15), "MAP 1 (EASY)", () -> {
+            navigator.startMap(MapNumber.MAP1);
+        }, Color.WHITE, Color.BLACK);
+        buttonManager.addButton(map1Btn);
+
+        Button map2Btn = new Button(new Position(40, 18), "MAP 2 (MEDIUM)", () -> {
+            navigator.startMap(MapNumber.MAP2);
+        }, Color.WHITE, Color.BLACK);
+        buttonManager.addButton(map2Btn);
+
+        Button map3Btn = new Button(new Position(40, 21), "MAP 3 (HARD)", () -> {
+            navigator.startMap(MapNumber.MAP3);
+        }, Color.WHITE, Color.BLACK);
+        buttonManager.addButton(map3Btn);
+    }
+
+    @Override
+    protected void drawBackground() throws IOException {
+        viewer.draw();
+    }
+
+    @Override
+    public void keyPressed(GUI.ACTION action) {
+
+        //temporary implementation
+        switch (action) {
+            default -> {
+            }
+        }
+    }
+}

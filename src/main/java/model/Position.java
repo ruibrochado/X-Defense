@@ -1,10 +1,12 @@
 package model;
 
+import java.util.Objects;
+
 public class Position {
     private int x;
     private int y;
 
-    Position (int x,int y){
+    public Position (int x,int y){
         this.x=x;
         this.y=y;
     }
@@ -13,19 +15,31 @@ public class Position {
         return pos.x == this.x && pos.y == this.y;
     }
 
-    int get_x () {
+    public int getX () {
         return x;
     }
-    int get_y () {
+    public int getY () {
         return y;
     }
 
-    void set_x (int x) {
+    public void setX(int x) {
         this.x = x;
     }
 
-    void set_y (int y) {
+    public void setY (int y) {
         this.y = y;
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Position)) return false;
+        Position other = (Position) o;
+        return x == other.x && y == other.y;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(x, y);
+    }
 }
