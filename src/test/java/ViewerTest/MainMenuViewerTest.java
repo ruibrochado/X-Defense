@@ -1,11 +1,12 @@
-import gui.GUI;
-import model.Position;
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.viewer.menu.MainMenuViewer;
 import org.junit.jupiter.api.Test;
-import viewer.menu.MainMenuViewer;
 
 import java.io.IOException;
 
-import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.*;
 
 public class MainMenuViewerTest {
