@@ -1,11 +1,11 @@
 package ModelTest;
 
-import model.Position;
-import model.enemy.Enemy;
-import model.enemy.EnemyType;
-import model.tower.Tower;
-import model.tower.TowerFactory;
-import model.tower.TowerType;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.model.enemy.Enemy;
+import com.aor.towerdefense.model.enemy.EnemyType;
+import com.aor.towerdefense.model.tower.Tower;
+import com.aor.towerdefense.model.tower.TowerFactory;
+import com.aor.towerdefense.model.tower.TowerType;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -19,7 +19,7 @@ public class CloseRangeTowerTest {
     void closeRangeTowerDamagesEnemyInRange() {
         Tower t = new TowerFactory().create(TowerType.CLOSE_RANGE, new Position(10, 10));
 
-        Enemy in  = new Enemy(EnemyType.GREEN, List.of(new Position(11, 10)));
+        Enemy in = new Enemy(EnemyType.GREEN, List.of(new Position(11, 10)));
         Enemy out = new Enemy(EnemyType.GREEN, List.of(new Position(20, 20)));
 
         int hpIn = in.getHealth();

@@ -1,14 +1,15 @@
-import gui.GUI;
-import model.Position;
-import model.map.MapModel;
-import model.map.MapNumber;
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.model.map.MapModel;
+import com.aor.towerdefense.model.map.MapNumber;
+import com.aor.towerdefense.viewer.game.MapViewer;
 import org.junit.jupiter.api.Test;
-import viewer.game.MapViewer;
 
 import java.awt.image.BufferedImage;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.*;
 
 public class MapViewerTest {

@@ -1,5 +1,6 @@
-import gui.GUI;
+import com.aor.towerdefense.gui.GUI;
 import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class ActionTest {
