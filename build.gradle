@@ -1,28 +1,47 @@
 plugins {
     id 'java'
     id 'application'
+    id 'info.solidsoft.pitest' version '1.15.0'
 }
 
-group = 'com.ruibrochado.towerdefense'
+group = 'com.aor.towerdefense'
 version = '1.0-SNAPSHOT'
 
 repositories {
     mavenCentral()
 }
+pitest {
+    junit5PluginVersion = '1.2.0'
+    targetClasses = ['com.aor.towerdefense.model.*',
+                     'com.aor.towerdefense.controller.*'
+    ]
+    excludedClasses = [
+            'com.aor.towerdefense.gui.*',
+            'com.aor.towerdefense.viewer.*',
+            'com.aor.towerdefense.audio.*',
+            'com.aor.towerdefense.states.*',
+            'com.aor.towerdefense.Application*',
+            'com.aor.towerdefense.Game*'
+    ]
+}
 
 dependencies {
-    testImplementation platform('org.junit:junit-bom:5.10.0')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    implementation 'com.googlecode.lanterna:lanterna:3.1.1'
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.6.0'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.6.0'
+
     testImplementation 'org.mockito:mockito-core:3.7.7'
+    testImplementation 'net.jqwik:jqwik:1.5.1'
+
+    implementation 'com.googlecode.lanterna:lanterna:3.1.1'
 }
 
 test {
-    useJUnitPlatform()
+    useJUnitPlatform {
+        includeEngines('junit-jupiter', 'jqwik')
+    }
 }
 
-application{
-    mainClass.set("Application")
+application {
+    mainClass.set("com.aor.towerdefense.Application")
 }
 
