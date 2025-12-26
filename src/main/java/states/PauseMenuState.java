@@ -71,6 +71,7 @@ public class PauseMenuState extends StateWithButtons implements MouseClickListen
 
         //temporary implementation
         switch (action) {
+            case PAUSE -> navigator.popState();
             default -> {
             }
         }

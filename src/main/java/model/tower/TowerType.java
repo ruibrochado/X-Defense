@@ -1,18 +1,19 @@
 package model.tower;
 
+import model.tower.strategy.AOEAttack;
+import model.tower.strategy.AttackStrategy;
+import model.tower.strategy.CloseAttack;
+import model.tower.strategy.LongAttack;
 import model.tower.upgrade.AoeUpgradePolicy;
 import model.tower.upgrade.CloseRangeUpgradePolicy;
 import model.tower.upgrade.LongRangeUpgradePolicy;
 import model.tower.upgrade.TowerUpgradePolicy;
-import viewer.Color;
-import model.tower.strategy.*;
 
 public enum TowerType {
-    CLOSE_RANGE(Color.GREEN, 2, 6, 2.0, 70, new CloseAttack(), new CloseRangeUpgradePolicy()),
-    LONG_RANGE(Color.WHITE, 8, 4, 1.1,105, new LongAttack(), new LongRangeUpgradePolicy()),
-    AOE(Color.CYAN, 5, 2, 0.7, 130, new AOEAttack(), new AoeUpgradePolicy());
+    CLOSE_RANGE(2, 6, 2.0, 70, new CloseAttack(), new CloseRangeUpgradePolicy()),
+    LONG_RANGE(8, 4, 1.1, 105, new LongAttack(), new LongRangeUpgradePolicy()),
+    AOE(5, 2, 0.7, 130, new AOEAttack(), new AoeUpgradePolicy());
 
-    private final Color color;
     private final int range;
     private final int baseDamage;
     private final double baseAttacksPerSecond;
@@ -20,8 +21,7 @@ public enum TowerType {
     private final AttackStrategy attack;
     private final TowerUpgradePolicy upgrades;
 
-    TowerType(Color color, int range, int baseDamage, double baseAttacksPerSecond, int cost, AttackStrategy attack, TowerUpgradePolicy upgrades) {
-        this.color = color;
+    TowerType(int range, int baseDamage, double baseAttacksPerSecond, int cost, AttackStrategy attack, TowerUpgradePolicy upgrades) {
         this.range = range;
         this.baseDamage = baseDamage;
         this.baseAttacksPerSecond = baseAttacksPerSecond;
@@ -30,18 +30,28 @@ public enum TowerType {
         this.upgrades = upgrades;
     }
 
-    public Color getColor() { return color; }
+    public int getRange() {
+        return range;
+    }
 
-    public int getRange() { return range; }
+    public int getBaseDamage() {
+        return baseDamage;
+    }
 
-    public int getBaseDamage() { return baseDamage; }
+    public double getBaseAttacksPerSecond() {
+        return baseAttacksPerSecond;
+    }
 
-    public double getBaseAttacksPerSecond() { return baseAttacksPerSecond; }
+    public int getCost() {
+        return cost;
+    }
 
-    public int getCost() { return cost; }
+    public AttackStrategy getAttack() {
+        return attack;
+    }
 
-    public AttackStrategy getAttack() { return attack; }
-
-    public TowerUpgradePolicy getUpgrades() { return upgrades; }
+    public TowerUpgradePolicy getUpgrades() {
+        return upgrades;
+    }
 }
 
