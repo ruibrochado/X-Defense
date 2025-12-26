@@ -4,7 +4,6 @@ import audio.AudioService;
 import gui.Button;
 import gui.GUI;
 import model.Position;
-import model.map.MapNumber;
 import viewer.Color;
 import viewer.menu.MainMenuViewer;
 
@@ -25,17 +24,17 @@ public class MainMenuState extends StateWithButtons {
     protected void setupButtons() {
         Button playBtn = new Button(new Position(40, 20), "PLAY", () -> {
             navigator.changeState(new PreGameMenuState(gui, navigator, audio));
-        },Color.WHITE, Color.BLACK);
+        }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(playBtn);
 
         Button optionsBtn = new Button(new Position(40, 24), "OPTIONS", () -> {
             navigator.pushState(new OptionsMenuState(gui, navigator, audio));
-        },Color.WHITE, Color.BLACK);
+        }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(optionsBtn);
 
         Button quitBtn = new Button(new Position(40, 28), "EXIT GAME", () -> {
             navigator.quit();
-        },Color.WHITE, Color.BLACK);
+        }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(quitBtn);
     }
 

@@ -1,7 +1,8 @@
 package model.tower.strategy;
 
-import model.enemy.Enemy;
 import model.Position;
+import model.enemy.Enemy;
+
 import java.util.List;
 
 public class LongAttack implements AttackStrategy {

@@ -5,8 +5,8 @@ import gui.Button;
 import gui.GUI;
 import model.Position;
 import viewer.Color;
-import viewer.menu.MenuImages;
 import viewer.menu.GameOverMenuViewer;
+import viewer.menu.MenuImages;
 
 import java.io.IOException;
 
@@ -18,8 +18,7 @@ public class GameOverMenuState extends StateWithButtons {
 
         try {
             this.viewer = new GameOverMenuViewer(MenuImages.GAMEOVER, new Position(0, 0));
-        }
-        catch (IOException e) {
+        } catch (IOException e) {
             throw new RuntimeException("Error loading final menu image", e);
         }
 
@@ -36,7 +35,7 @@ public class GameOverMenuState extends StateWithButtons {
 
         Button quitBtn = new Button(new Position(43, 24), "QUIT", () -> {
             navigator.quit();
-        },Color.WHITE, Color.BLACK);
+        }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(quitBtn);
     }
 

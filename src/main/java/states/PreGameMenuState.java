@@ -4,7 +4,6 @@ import audio.AudioService;
 import gui.Button;
 import gui.GUI;
 import model.Position;
-import model.map.MapNumber;
 import viewer.Color;
 import viewer.menu.PreGameMenuViewer;
 

@@ -1,6 +1,7 @@
 package model.map.route;
 
 import model.Position;
+
 import java.util.List;
 
 public class LevelTwoRoute extends Route {

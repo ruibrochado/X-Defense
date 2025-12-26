@@ -50,7 +50,7 @@ public class PauseMenuState extends StateWithButtons implements MouseClickListen
         //exit game
         Button exitgameBtn = new Button(new Position(40, 27), "EXIT GAME", () -> {
             navigator.quit();
-        },Color.WHITE, Color.BLACK);
+        }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(exitgameBtn);
     }
 

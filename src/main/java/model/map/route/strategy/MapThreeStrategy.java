@@ -6,10 +6,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-public class MapThreeStrategy implements PathStrategy{
+public class MapThreeStrategy implements PathStrategy {
     private final Random random;
 
-    public MapThreeStrategy(Random random){
+    public MapThreeStrategy(Random random) {
         this.random = random;
     }
 

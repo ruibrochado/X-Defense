@@ -6,6 +6,8 @@ import java.io.IOException;
 
 public interface GameState {
     void render() throws IOException;
+
     void keyPressed(GUI.ACTION action);
+
     void step(long time);
 }

@@ -17,21 +17,20 @@ import model.Position;
 import viewer.Color;
 import viewer.render.FontLoader;
 
-import java.awt.Font;
-import java.awt.FontFormatException;
+import java.awt.*;
 import java.io.IOException;
 import java.net.URISyntaxException;
 
 public class LanternaGUI implements GUI {
     private final Screen screen;
-    private Terminal terminal;
     private final TextGraphics graphics;
     private final int width;
     private final int height;
+    private Terminal terminal;
     private MouseClickListener mouseClickListener;
 
     public LanternaGUI(int width, int height) throws IOException, URISyntaxException, FontFormatException {
-        Terminal ter = createTerminal(width,height);
+        Terminal ter = createTerminal(width, height);
         this.terminal = ter;
         Screen scr = createScreen(terminal);
         this.screen = scr;
@@ -43,9 +42,16 @@ public class LanternaGUI implements GUI {
         setupMouseListener();
     }
 
+    //For Tests
+    public LanternaGUI(Screen screen, TextGraphics graphics, int width, int height) {
+        this.screen = screen;
+        this.graphics = graphics;
+        this.width = width;
+        this.height = height;
+    }
+
     private void setupMouseListener() {
-        if (terminal instanceof AWTTerminalFrame) {
-            AWTTerminalFrame awtTerminal = (AWTTerminalFrame) terminal;
+        if (terminal instanceof AWTTerminalFrame awtTerminal) {
             java.awt.Component component = awtTerminal.getComponent(0);
 
             component.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -102,14 +108,6 @@ public class LanternaGUI implements GUI {
         return factory.createTerminal();
     }
 
-    //For Tests
-    public LanternaGUI(Screen screen, TextGraphics graphics, int width, int height) {
-        this.screen = screen;
-        this.graphics = graphics;
-        this.width = width;
-        this.height = height;
-    }
-
     private Screen createScreen(Terminal terminal) throws IOException {
         Screen scr = new TerminalScreen(terminal);
         scr.setCursorPosition(null);
@@ -120,7 +118,7 @@ public class LanternaGUI implements GUI {
     }
 
     private AWTTerminalFontConfiguration loadSquareFont()
-            throws URISyntaxException, IOException, FontFormatException  {
+            throws URISyntaxException, IOException, FontFormatException {
 
         FontLoader loader = new FontLoader();
         Font baseFont = loader.loadFont("square.ttf");

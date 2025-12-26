@@ -15,12 +15,10 @@ public final class GameManager implements Navigator {
 
     private final GUI gui;
     private final AudioService audio;
-
-    private GameState gameState;
-    private boolean quitRequest = false;
-
     private final Deque<GameState> stack = new ArrayDeque<>();
     private final EnumSet<MapNumber> completedMaps = EnumSet.noneOf(MapNumber.class);
+    private GameState gameState;
+    private boolean quitRequest = false;
 
     public GameManager(GUI gui, AudioService audio) {
         this.gui = Objects.requireNonNull(gui, "gui");

@@ -1,7 +1,7 @@
 import audio.AudioService;
 import gui.GUI;
-import audio.AudioManager;
-import states.*;
+import states.GameManager;
+import states.GameState;
 
 import java.io.IOException;
 
@@ -24,35 +24,36 @@ public class Game {
 
         audio.playLoop(BackgroundMusic);
 
-        while (running) { try {
-            long now = System.currentTimeMillis();
-            GameState state = gameManager.getState();
-            if (state == null) break;
-
-            GUI.ACTION action = gui.getNextAction();
-            state.keyPressed(action);
-
-            state.step(now);
-            state.render();
-
-            if (gameManager.quitRequest()) {
-                running = false;
-            }
-
-            long elapsedTime = System.currentTimeMillis() -  now;
-            long sleepTime = frameTime - elapsedTime;
-
+        while (running) {
             try {
-                if (sleepTime > 0) Thread.sleep(sleepTime);
-            } catch (InterruptedException ignored) {
-            }
-        }
+                long now = System.currentTimeMillis();
+                GameState state = gameManager.getState();
+                if (state == null) break;
 
-        //ajudar no debug
-            catch (Exception e){
-            System.err.println("CRASH DETECTED:");
-            e.printStackTrace();
-            running = false;
+                GUI.ACTION action = gui.getNextAction();
+                state.keyPressed(action);
+
+                state.step(now);
+                state.render();
+
+                if (gameManager.quitRequest()) {
+                    running = false;
+                }
+
+                long elapsedTime = System.currentTimeMillis() - now;
+                long sleepTime = frameTime - elapsedTime;
+
+                try {
+                    if (sleepTime > 0) Thread.sleep(sleepTime);
+                } catch (InterruptedException ignored) {
+                }
+            }
+
+            //ajudar no debug
+            catch (Exception e) {
+                System.err.println("CRASH DETECTED:");
+                e.printStackTrace();
+                running = false;
             }
         }
         audio.stop();

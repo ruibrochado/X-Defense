@@ -6,7 +6,8 @@ import model.Position;
 import java.awt.image.BufferedImage;
 
 public final class ImageRenderer {
-    private ImageRenderer() {}
+    private ImageRenderer() {
+    }
 
     public static void draw(GUI gui, BufferedImage sprite, Position origin) {
         if (sprite == null) return;
@@ -17,9 +18,9 @@ public final class ImageRenderer {
                 int alpha = (argb >>> 24) & 0xFF;
                 if (alpha == 0) continue;
 
-                int red   = (argb >>> 16) & 0xFF;
-                int green = (argb >>> 8)  & 0xFF;
-                int blue  =  argb         & 0xFF;
+                int red = (argb >>> 16) & 0xFF;
+                int green = (argb >>> 8) & 0xFF;
+                int blue = argb & 0xFF;
 
                 gui.drawPixel(new Position(origin.getX() + x, origin.getY() + y), red, green, blue);
             }

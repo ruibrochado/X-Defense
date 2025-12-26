@@ -5,21 +5,17 @@ import controller.MapController;
 import gui.Button;
 import gui.GUI;
 import model.FrameResult;
+import model.GameSession;
 import model.Position;
 import model.enemy.Enemy;
-import model.tower.Tower;
-import model.GameSession;
 import model.map.MapModel;
 import model.map.MapNumber;
+import model.tower.Tower;
 import model.tower.TowerFactory;
 import model.tower.TowerType;
 import model.tower.upgrade.UpgradeType;
 import viewer.Color;
 import viewer.game.*;
-import viewer.game.HudViewer;
-import viewer.game.MapViewer;
-import viewer.game.RangeOverlayViewer;
-import viewer.game.TowerViewer;
 
 import java.io.IOException;
 import java.util.List;
@@ -61,14 +57,13 @@ public class MapState extends StateWithButtons {
         nowMS = time;
         FrameResult r = session.update(time);
 
-        if (r.baseDestroyed) {
+        if (r.baseDestroyed()) {
             navigator.changeState(new GameOverMenuState(gui, navigator, audio));
             return;
         }
 
-        if (r.victory) {
+        if (r.victory()) {
             navigator.onLevelWon(mapNumber);
-            return;
         }
     }
 
@@ -96,8 +91,8 @@ public class MapState extends StateWithButtons {
         }
 
         if (controller.getPlacingType() != null) {
-            gui.drawText(new Position(76,20), "PRESS  X  TO", Color.WHITE, Color.BLACK);
-            gui.drawText(new Position(76,22), "CANCEL TOWER", Color.WHITE, Color.BLACK);
+            gui.drawText(new Position(76, 20), "PRESS  X  TO", Color.WHITE, Color.BLACK);
+            gui.drawText(new Position(76, 22), "CANCEL TOWER", Color.WHITE, Color.BLACK);
         } else {
             boolean showUpgradeMessage = session.isBetweenWaves() && controller.getSelectedTower() == null;
             if (showUpgradeMessage) {
@@ -108,7 +103,7 @@ public class MapState extends StateWithButtons {
 
         String msg = controller.getUiMessage(nowMS);
         if (msg != null) {
-            gui.drawText(new Position(78,30), msg, Color.RED, Color.BLACK);
+            gui.drawText(new Position(78, 30), msg, Color.RED, Color.BLACK);
         }
 
         updateStartButton();
@@ -138,7 +133,7 @@ public class MapState extends StateWithButtons {
     public void keyPressed(GUI.ACTION action) {
         switch (action) {
             case CANCEL_TOWER -> controller.cancelTower();
-            case PAUSE  ->  navigator.pushState(new PauseMenuState(gui, navigator, audio));
+            case PAUSE -> navigator.pushState(new PauseMenuState(gui, navigator, audio));
         }
     }
 
@@ -153,13 +148,13 @@ public class MapState extends StateWithButtons {
         Button longrangetowerBtn = new Button(new Position(75, 11), "LONG-RANGE ", () -> {
             controller.selectTower(TowerType.LONG_RANGE);
             System.out.println("Modo de colocação: Long-range Tower");
-        }, Color.BLACK,Color.WHITE);
+        }, Color.BLACK, Color.WHITE);
         buttonManager.addButton(longrangetowerBtn);
 
         Button aoetowerBtn = new Button(new Position(75, 15), "    AOE    ", () -> {
             controller.selectTower(TowerType.AOE);
             System.out.println("Modo de colocação: AoE Tower");
-        }, Color.BLACK,Color.WHITE);
+        }, Color.BLACK, Color.WHITE);
         buttonManager.addButton(aoetowerBtn);
 
         dmgUpgradeBtn = new Button(new Position(75, 22), "DAMAGE +", () -> {
@@ -176,7 +171,7 @@ public class MapState extends StateWithButtons {
 
         startBtn = new Button(new Position(78, 33), "START", () -> {
             controller.startWave();
-        }, Color.BLACK,Color.WHITE);
+        }, Color.BLACK, Color.WHITE);
         buttonManager.addButton(startBtn);
     }
 
@@ -197,7 +192,7 @@ public class MapState extends StateWithButtons {
         } else {
             int cost = t.getNextUpgradeCost(UpgradeType.DAMAGE);
             dmgUpgradeBtn.setText("DAMAGE + (" + cost + ")");
-            dmgUpgradeBtn.setEnabled(true  );
+            dmgUpgradeBtn.setEnabled(true);
         }
 
         // ATTACK SPEED

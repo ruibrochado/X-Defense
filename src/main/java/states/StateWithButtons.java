@@ -44,7 +44,8 @@ public abstract class StateWithButtons implements GameState, MouseClickListener 
     }
 
     @Override
-    public void step(long time) {}
+    public void step(long time) {
+    }
 
     protected void drawButtons() throws IOException {
         buttonManager.drawButtons(gui);

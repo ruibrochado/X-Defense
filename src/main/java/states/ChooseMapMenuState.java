@@ -14,7 +14,7 @@ public class ChooseMapMenuState extends StateWithButtons {
     private final ChooseMapMenuViewer viewer;
 
     public ChooseMapMenuState(GUI gui, Navigator navigator, AudioService audio) {
-        super(gui, navigator,audio);
+        super(gui, navigator, audio);
         this.viewer = new ChooseMapMenuViewer(gui);
 
         initButtons();

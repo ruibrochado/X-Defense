@@ -6,7 +6,7 @@ import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
 import viewer.Color;
-import viewer.MenuImages;
+import viewer.menu.MenuImages;
 import viewer.menu.OptionsMenuViewer;
 
 import java.io.IOException;

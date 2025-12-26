@@ -6,10 +6,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Route {
-    protected abstract List<Position> defineReferencePoints();
-
     //caminho completo com todos os pontos
     private List<Position> fullPath = null;
+
+    protected abstract List<Position> defineReferencePoints();
 
     //gera o caminho completo
     public List<Position> getFullPath() {

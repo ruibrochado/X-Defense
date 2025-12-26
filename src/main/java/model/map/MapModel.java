@@ -23,7 +23,7 @@ public class MapModel {
         setMap(initialMap);
     }
 
-    public PathStrategy getPathStrategy(){
+    public PathStrategy getPathStrategy() {
         return pathStrategy;
     }
 
@@ -32,13 +32,13 @@ public class MapModel {
         this.sprite = loadSprite(newMap.getResourcePath());
 
         switch (newMap) {
-            case MAP1 :
+            case MAP1:
                 this.pathStrategy = new FixedPathStrategy(new LevelOneRoute().getFullPath());
                 break;
-            case MAP2 :
+            case MAP2:
                 this.pathStrategy = new FixedPathStrategy(new LevelTwoRoute().getFullPath());
                 break;
-            case MAP3 :
+            case MAP3:
                 this.pathStrategy = new MapThreeStrategy(new Random());
                 break;
         }
@@ -49,9 +49,9 @@ public class MapModel {
                 int argb = sprite.getRGB(x, y);
 
                 int alpha = (argb >> 24) & 0xFF;
-                int red   = (argb >> 16) & 0xFF;
-                int green = (argb >> 8)  & 0xFF;
-                int blue  =  argb        & 0xFF;
+                int red = (argb >> 16) & 0xFF;
+                int green = (argb >> 8) & 0xFF;
+                int blue = argb & 0xFF;
 
                 if (alpha == 0) {
                     buildable[y][x] = false;
@@ -70,10 +70,21 @@ public class MapModel {
         return ImageIO.read(is);
     }
 
-    public BufferedImage getSprite() { return sprite; }
-    public int getWidth() { return sprite.getWidth(); }
-    public int getHeight() { return sprite.getHeight(); }
-    public MapNumber getCurrentMap() { return currentMap; }
+    public BufferedImage getSprite() {
+        return sprite;
+    }
+
+    public int getWidth() {
+        return sprite.getWidth();
+    }
+
+    public int getHeight() {
+        return sprite.getHeight();
+    }
+
+    public MapNumber getCurrentMap() {
+        return currentMap;
+    }
 
     public boolean isBuildable(Position p) {
         int x = p.getX(), y = p.getY();

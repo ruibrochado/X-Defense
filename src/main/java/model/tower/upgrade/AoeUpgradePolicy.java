@@ -9,7 +9,10 @@ public class AoeUpgradePolicy implements TowerUpgradePolicy {
     private static final int[] DMG_COST = {0, 65, 115, 180};
     private static final int[] SPD_COST = {0, 60, 105, 165};
 
-    @Override public int maxLevel() { return MAX; }
+    @Override
+    public int maxLevel() {
+        return MAX;
+    }
 
     @Override
     public int cost(UpgradeType type, int nextLevel) {

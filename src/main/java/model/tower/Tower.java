@@ -1,8 +1,8 @@
 package model.tower;
 
 import model.Element;
-import model.enemy.Enemy;
 import model.Position;
+import model.enemy.Enemy;
 import model.tower.strategy.AttackStrategy;
 import model.tower.upgrade.UpgradeType;
 
@@ -22,8 +22,13 @@ public class Tower extends Element {
         this.attack = type.getAttack();
     }
 
-    public TowerType getType() { return type; }
-    public int getRange() { return type.getRange(); }
+    public TowerType getType() {
+        return type;
+    }
+
+    public int getRange() {
+        return type.getRange();
+    }
 
     private long attackIntervalMs() {
         double aps = getEffectiveAttacksPerSecond();
@@ -31,7 +36,7 @@ public class Tower extends Element {
         return Math.max(1L, Math.round(1000.0 / aps));
     }
 
-    public void update(long dtMs,List<Enemy> enemies) {
+    public void update(long dtMs, List<Enemy> enemies) {
         if (cooldownMs > 0) cooldownMs -= dtMs;
         if (cooldownMs > 0) return;
 
@@ -40,7 +45,7 @@ public class Tower extends Element {
         else cooldownMs = 0;
     }
 
-    private boolean tryAttack(List<Enemy> enemies){
+    private boolean tryAttack(List<Enemy> enemies) {
         List<Enemy> targets = attack.selectTargets(position, getRange(), enemies);
         if (targets.isEmpty()) return false;
 
@@ -49,9 +54,13 @@ public class Tower extends Element {
         return true;
     }
 
-    public int getDamageLevel() { return damageLevel; }
+    public int getDamageLevel() {
+        return damageLevel;
+    }
 
-    public int getAttackSpeedLevel() { return attackSpeedLevel; }
+    public int getAttackSpeedLevel() {
+        return attackSpeedLevel;
+    }
 
     public boolean canUpgrade(UpgradeType u) {
         int max = type.getUpgrades().maxLevel();

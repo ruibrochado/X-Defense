@@ -19,8 +19,7 @@ public class OptionsMenuState extends StateWithButtons {
 
         try {
             this.viewer = new OptionsMenuViewer(MenuImages.OPTIONS, new Position(0, 0));
-        }
-        catch (IOException e) {
+        } catch (IOException e) {
             throw new RuntimeException("Error loading final menu image", e);
         }
 
@@ -65,7 +64,7 @@ public class OptionsMenuState extends StateWithButtons {
         }
     }
 
-    private void setVolume(int newVolume){
+    private void setVolume(int newVolume) {
         volume = Math.max(0, Math.min(100, newVolume));
         audio.setVolume(volume);
     }

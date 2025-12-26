@@ -1,5 +1,5 @@
 import org.junit.jupiter.api.Test;
-import viewer.FontLoader;
+import viewer.render.FontLoader;
 import java.awt.*;
 import static org.junit.jupiter.api.Assertions.*;
 

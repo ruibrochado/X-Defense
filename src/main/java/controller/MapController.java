@@ -1,25 +1,22 @@
 package controller;
 
-import model.Position;
 import model.GameSession;
+import model.Position;
 import model.tower.Tower;
 import model.tower.TowerType;
 import model.tower.upgrade.UpgradeType;
 
 public class MapController {
+    private static final long INVALID_FLASH_DURATION_MS = 600;
+    private static final long BLINK_PERIOD_MS = 120;
+    private static final long UI_MESSAGE_DURATION_MS = 1200;
     private final GameSession session;
-
     private TowerType placingType = null;
     private Position preview = null;
     private Tower selectedTower = null;
-
     private long invalidFlashUntilMs = 0;
-    private static final long INVALID_FLASH_DURATION_MS = 600;
-    private static final long BLINK_PERIOD_MS = 120;
-
     private String uiMessage = null;
     private long uiMessageUntilMs = 0;
-    private static final long UI_MESSAGE_DURATION_MS = 1200;
 
     public MapController(GameSession session) {
         this.session = session;
@@ -39,10 +36,17 @@ public class MapController {
         selectedTower = null;
     }
 
-    public TowerType getPlacingType() { return placingType; }
-    public Position getPreview() { return preview; }
+    public TowerType getPlacingType() {
+        return placingType;
+    }
 
-    public Tower getSelectedTower() { return selectedTower; }
+    public Position getPreview() {
+        return preview;
+    }
+
+    public Tower getSelectedTower() {
+        return selectedTower;
+    }
 
     public boolean shouldShowUpgrades() {
         return selectedTower != null && session.isBetweenWaves();
@@ -90,9 +94,13 @@ public class MapController {
         return session.upgradeTower(selectedTower, type);
     }
 
-    public boolean upgradeSelectedDamage(long nowMS) { return upgradeSelected(UpgradeType.DAMAGE, nowMS); }
+    public boolean upgradeSelectedDamage(long nowMS) {
+        return upgradeSelected(UpgradeType.DAMAGE, nowMS);
+    }
 
-    public boolean upgradeSelectedAttackSpeed(long nowMS) { return upgradeSelected(UpgradeType.ATTACK_SPEED, nowMS); }
+    public boolean upgradeSelectedAttackSpeed(long nowMS) {
+        return upgradeSelected(UpgradeType.ATTACK_SPEED, nowMS);
+    }
 
     public boolean isInvalidFlashActive(long nowMS) {
         return nowMS < invalidFlashUntilMs;

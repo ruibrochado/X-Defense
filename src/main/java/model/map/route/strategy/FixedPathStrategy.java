@@ -4,7 +4,7 @@ import model.Position;
 
 import java.util.List;
 
-public class FixedPathStrategy implements PathStrategy{
+public class FixedPathStrategy implements PathStrategy {
     private final List<Position> fixedPath;
 
     public FixedPathStrategy(List<Position> fixedPath) {

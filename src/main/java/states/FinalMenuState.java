@@ -5,8 +5,8 @@ import gui.Button;
 import gui.GUI;
 import model.Position;
 import viewer.Color;
-import viewer.menu.MenuImages;
 import viewer.menu.FinalMenuViewer;
+import viewer.menu.MenuImages;
 
 import java.io.IOException;
 
@@ -14,12 +14,11 @@ public class FinalMenuState extends StateWithButtons {
     private final FinalMenuViewer finalmenuviewer;
 
     public FinalMenuState(GUI gui, Navigator navigator, AudioService audio) {
-        super(gui, navigator,audio);
+        super(gui, navigator, audio);
 
         try {
             this.finalmenuviewer = new FinalMenuViewer(MenuImages.FINAL, new Position(0, 0));
-        }
-        catch (IOException e) {
+        } catch (IOException e) {
             throw new RuntimeException("Error loading final menu image", e);
         }
 

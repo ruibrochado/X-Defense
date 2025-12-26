@@ -14,6 +14,6 @@ public class ChooseMapMenuViewer {
     }
 
     public void draw() throws IOException {
-        gui.drawText(new Position(41,5), "CHOOSE MAP:", Color.WHITE, Color.BLACK);
+        gui.drawText(new Position(41, 5), "CHOOSE MAP:", Color.WHITE, Color.BLACK);
     }
 }

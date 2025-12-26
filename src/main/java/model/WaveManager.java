@@ -13,12 +13,11 @@ import java.util.Queue;
 public class WaveManager {
     private final Arena arena;
     private final PathStrategy pathStrategy;
-
-    private int currentWave = -1;
     private final List<Wave> waves;
     private final Queue<EnemyType> spawnQueue;
-    private long timeSinceLastSpawn = 0;
     private final long SPAWN_INTERVAL;
+    private int currentWave = -1;
+    private long timeSinceLastSpawn = 0;
 
     public WaveManager(Arena arena, MapNumber mapNumber, PathStrategy strategy) {
         this.arena = arena;
@@ -69,7 +68,7 @@ public class WaveManager {
 
     public boolean startNextWave() {
         if (!canStartNextWave()) {
-            System.out.println("Wave " + (currentWave+1) + " em andamento");
+            System.out.println("Wave " + (currentWave + 1) + " em andamento");
             return false;
         }
 
@@ -79,7 +78,7 @@ public class WaveManager {
 
         timeSinceLastSpawn = SPAWN_INTERVAL;
 
-        System.out.println("Wave " + (currentWave+1) + " começou");
+        System.out.println("Wave " + (currentWave + 1) + " começou");
         return true;
     }
 

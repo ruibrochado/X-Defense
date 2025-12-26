@@ -1,7 +1,7 @@
 import gui.GUI;
 import model.Position;
 import org.junit.jupiter.api.Test;
-import viewer.MenuImages;
+import viewer.menu.MenuImages;
 import viewer.menu.GameOverMenuViewer;
 
 import java.io.IOException;

@@ -22,7 +22,9 @@ public class Arena {
         return List.copyOf(enemies);
     }
 
-    public boolean hasEnemiesOnField() { return !enemies.isEmpty();}
+    public boolean hasEnemiesOnField() {
+        return !enemies.isEmpty();
+    }
 
     public void moveEnemies(long time_ms) {
         for (Enemy enemy : enemies) {
@@ -30,7 +32,7 @@ public class Arena {
         }
     }
 
-    public void  cleanupAndComputeFrameResult(){
+    public void cleanupAndComputeFrameResult() {
         damageTakenThisFrame = 0; // dá "reset" ao contador de dano do frame
         coinsEarnedThisFrame = 0; // dá "reset" ao contador de moedas do frame
 
@@ -51,7 +53,11 @@ public class Arena {
         });
     }
 
-    public int getDamageTakenThisFrame() { return damageTakenThisFrame;}
+    public int getDamageTakenThisFrame() {
+        return damageTakenThisFrame;
+    }
 
-    public int getCoinsEarnedThisFrame() { return coinsEarnedThisFrame;}
+    public int getCoinsEarnedThisFrame() {
+        return coinsEarnedThisFrame;
+    }
 }

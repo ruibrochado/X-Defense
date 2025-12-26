@@ -2,17 +2,17 @@ package model.enemy;
 
 import model.Element;
 import model.Position;
+
 import java.util.List;
 
 public class Enemy extends Element {
     private final EnemyType type;
-    private int health; //vida atual
-
-    //controlo de tempo
-    private long lastMoveTime = 0;
     private final long moveDelay;
     //lista completa
     private final List<Position> path;
+    private int health; //vida atual
+    //controlo de tempo
+    private long lastMoveTime = 0;
     //posição atual (na lista)
     private int pathIndex;
 
@@ -30,7 +30,7 @@ public class Enemy extends Element {
 
     public void move(long currentTime) {
         //verificar se já passou tempo suficiente para se mexer
-        if ( currentTime - lastMoveTime >= moveDelay){
+        if (currentTime - lastMoveTime >= moveDelay) {
             // verifica se ainda existe mais caminho
             if (pathIndex < path.size() - 1) {
                 pathIndex++;

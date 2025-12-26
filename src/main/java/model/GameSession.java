@@ -26,7 +26,7 @@ public class GameSession {
 
     private long lastUpdateMs = -1;
 
-    public GameSession(MapModel map, TowerFactory towerFactory, int startingCoins, int startingBaseHp ) {
+    public GameSession(MapModel map, TowerFactory towerFactory, int startingCoins, int startingBaseHp) {
         this.map = map;
         this.towerFactory = towerFactory;
         this.arena = new Arena();
@@ -35,14 +35,33 @@ public class GameSession {
         this.baseHp = startingBaseHp;
     }
 
-    public MapModel getMap() { return map; }
-    public Arena getArena() { return arena; }
-    public WaveManager getWaveManager() { return waveManager;}
+    public MapModel getMap() {
+        return map;
+    }
 
-    public int getCoins() { return coins; }
-    public int getWave() { return waveManager.getCurrentWaveNumber(); }
-    public int getTotalWaves() { return waveManager.getTotalWaves(); }
-    public int getBaseHp() { return baseHp; }
+    public Arena getArena() {
+        return arena;
+    }
+
+    public WaveManager getWaveManager() {
+        return waveManager;
+    }
+
+    public int getCoins() {
+        return coins;
+    }
+
+    public int getWave() {
+        return waveManager.getCurrentWaveNumber();
+    }
+
+    public int getTotalWaves() {
+        return waveManager.getTotalWaves();
+    }
+
+    public int getBaseHp() {
+        return baseHp;
+    }
 
     public List<Tower> getTowersSnapshot() {
         return Collections.unmodifiableList(new ArrayList<>(towers));

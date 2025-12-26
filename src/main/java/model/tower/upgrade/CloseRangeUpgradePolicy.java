@@ -9,7 +9,10 @@ public class CloseRangeUpgradePolicy implements TowerUpgradePolicy {
     private static final int[] DMG_COST = {0, 40, 80, 130};
     private static final int[] SPD_COST = {0, 40, 70, 115};
 
-    @Override public int maxLevel() { return MAX; }
+    @Override
+    public int maxLevel() {
+        return MAX;
+    }
 
     @Override
     public int cost(UpgradeType type, int nextLevel) {

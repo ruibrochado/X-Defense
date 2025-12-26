@@ -4,7 +4,7 @@ import model.Position;
 
 import java.util.List;
 
-public class LevelOneRoute extends Route{
+public class LevelOneRoute extends Route {
 
     // key-points in the map (hand-picked)
     @Override

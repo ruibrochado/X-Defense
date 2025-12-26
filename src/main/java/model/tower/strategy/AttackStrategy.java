@@ -1,7 +1,7 @@
 package model.tower.strategy;
 
-import model.enemy.Enemy;
 import model.Position;
+import model.enemy.Enemy;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,9 +40,15 @@ public interface AttackStrategy {
             int d2 = dist2(towerPos, e.getPosition());
 
             if (pickClosest) {
-                if (d2 < bestD2) { bestD2 = d2; best = e; }
+                if (d2 < bestD2) {
+                    bestD2 = d2;
+                    best = e;
+                }
             } else {
-                if (d2 > bestD2) { bestD2 = d2; best = e; }
+                if (d2 > bestD2) {
+                    bestD2 = d2;
+                    best = e;
+                }
             }
         }
 

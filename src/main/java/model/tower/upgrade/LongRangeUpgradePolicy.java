@@ -9,7 +9,10 @@ public class LongRangeUpgradePolicy implements TowerUpgradePolicy {
     private static final int[] DMG_COST = {0, 55, 95, 150};
     private static final int[] SPD_COST = {0, 50, 90, 140};
 
-    @Override public int maxLevel() { return MAX; }
+    @Override
+    public int maxLevel() {
+        return MAX;
+    }
 
     @Override
     public int cost(UpgradeType type, int nextLevel) {

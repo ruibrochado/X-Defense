@@ -8,10 +8,10 @@ import java.net.URL;
 
 public final class FontLoader {
 
-    public Font loadFont(String fontName) throws URISyntaxException, IOException, FontFormatException  {
+    public Font loadFont(String fontName) throws URISyntaxException, IOException, FontFormatException {
         URL resource = FontLoader.class.getClassLoader().getResource("fonts/" + fontName);
         File fontFile = new File(resource.toURI());
-        Font font =  Font.createFont(Font.TRUETYPE_FONT, fontFile);
+        Font font = Font.createFont(Font.TRUETYPE_FONT, fontFile);
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
         ge.registerFont(font);
         Font newfont = font.deriveFont(Font.PLAIN, 15);
