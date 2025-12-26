@@ -15,7 +15,7 @@ import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
 import com.googlecode.lanterna.terminal.swing.AWTTerminalFrame;
 import model.Position;
 import viewer.Color;
-import viewer.FontLoader;
+import viewer.render.FontLoader;
 
 import java.awt.Font;
 import java.awt.FontFormatException;

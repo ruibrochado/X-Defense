@@ -1,4 +1,4 @@
-package viewer;
+package viewer.render;
 
 import java.awt.*;
 import java.io.File;
@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.net.URISyntaxException;
 import java.net.URL;
 
-public class FontLoader {
+public final class FontLoader {
 
     public Font loadFont(String fontName) throws URISyntaxException, IOException, FontFormatException  {
         URL resource = FontLoader.class.getClassLoader().getResource("fonts/" + fontName);

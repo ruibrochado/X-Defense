@@ -1,4 +1,4 @@
-package viewer;
+package viewer.menu;
 
 public enum MenuImages {
     FINAL("menu/finalmenu.png"),

@@ -4,9 +4,8 @@ import audio.AudioService;
 import gui.Button;
 import gui.GUI;
 import model.Position;
-import model.map.MapNumber;
 import viewer.Color;
-import viewer.MenuImages;
+import viewer.menu.MenuImages;
 import viewer.menu.FinalMenuViewer;
 
 import java.io.IOException;
