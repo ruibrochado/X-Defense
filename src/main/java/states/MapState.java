@@ -32,6 +32,7 @@ public class MapState extends StateWithButtons {
     private final GameSession session;
     private final MapController controller;
     private final RangeOverlayViewer rangeOverlayViewer;
+    private final MapNumber mapNumber;
 
     private Button dmgUpgradeBtn;
     private Button spdUpgradeBtn;
@@ -41,6 +42,7 @@ public class MapState extends StateWithButtons {
 
     public MapState(GUI gui, Navigator navigator, MapNumber mapNumber) throws IOException {
         super(gui, navigator);
+        this.mapNumber = mapNumber;
         MapModel mapModel = new MapModel(mapNumber);
         this.enemyViewer = new EnemyViewer();
         this.session = new GameSession(mapModel, new TowerFactory(), 75,35,
@@ -65,7 +67,8 @@ public class MapState extends StateWithButtons {
         }
 
         if (r.victory) {
-            navigator.changeState(new LevelWonMenuState(gui, navigator));
+            navigator.onLevelWon(mapNumber);
+            return;
         }
     }
 
@@ -139,13 +142,6 @@ public class MapState extends StateWithButtons {
         }
     }
 
-    private void setMapSafe(MapNumber n) {
-        try {
-            session.getMap().setMap(n);
-        } catch (IOException e) {
-        }
-    }
-
     @Override
     protected void setupButtons() {
         Button closerangetowerBtn = new Button(new Position(75, 7), "CLOSE-RANGE", () -> {
@@ -213,24 +209,6 @@ public class MapState extends StateWithButtons {
             spdUpgradeBtn.setText("ATK SPD + (" + cost + ")");
             spdUpgradeBtn.setEnabled(true);
         }
-    }
-
-    private void drawSelectedTowerOverlay() {
-        // não desenhar durante placement
-        if (controller.getPlacingType() != null) return;
-
-        Tower selected = controller.getSelectedTower();
-        if (selected == null) return;
-
-        Position c = selected.getPosition();
-        rangeOverlayViewer.draw(
-                gui,
-                session.getMap().getWidth(),
-                session.getMap().getHeight(),
-                c,
-                selected.getRange(),
-                Color.GREY
-        );
     }
 
     private void updateStartButton() {

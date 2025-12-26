@@ -30,6 +30,7 @@ public class FinalMenuState extends StateWithButtons {
     @Override
     protected void setupButtons() {
         Button tryAgainBtn = new Button(new Position(40, 29), "TRY AGAIN", () -> {
+            navigator.resetCampaign();
             navigator.changeState(new ChooseMapMenuState(gui, navigator));
         }, Color.WHITE, Color.BLUE1);
         buttonManager.addButton(tryAgainBtn);

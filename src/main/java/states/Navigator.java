@@ -9,4 +9,7 @@ public interface Navigator {
     void pushState(GameState state);
     void popState();
     void clearHistory();
+    void onLevelWon(MapNumber mapNumber);
+    void resetCampaign();
+    boolean isMapCompleted(MapNumber mapNumber);
 }

@@ -16,26 +16,37 @@ public class ChooseMapMenuState extends StateWithButtons {
         super(gui, navigator);
         this.viewer = new ChooseMapMenuViewer(gui);
 
-        //when everything is created/done, initialize buttons
         initButtons();
     }
 
     @Override
     protected void setupButtons() {
-        Button map1Btn = new Button(new Position(40, 15), "MAP 1 (EASY)", () -> {
-            navigator.startMap(MapNumber.MAP1);
-        }, Color.WHITE, Color.BLACK);
-        buttonManager.addButton(map1Btn);
+        buttonManager.addButton(makeMapButton(
+                new Position(38, 15),
+                MapNumber.MAP1,
+                "MAP 1 (EASY)"
+        ));
 
-        Button map2Btn = new Button(new Position(40, 18), "MAP 2 (MEDIUM)", () -> {
-            navigator.startMap(MapNumber.MAP2);
-        }, Color.WHITE, Color.BLACK);
-        buttonManager.addButton(map2Btn);
+        buttonManager.addButton(makeMapButton(
+                new Position(38, 18),
+                MapNumber.MAP2,
+                "MAP 2 (MEDIUM)"
+        ));
 
-        Button map3Btn = new Button(new Position(40, 21), "MAP 3 (HARD)", () -> {
-            navigator.startMap(MapNumber.MAP3);
-        }, Color.WHITE, Color.BLACK);
-        buttonManager.addButton(map3Btn);
+        buttonManager.addButton(makeMapButton(
+                new Position(38, 21),
+                MapNumber.MAP3,
+                "MAP 3 (HARD)"
+        ));
+    }
+
+    private Button makeMapButton(Position pos, MapNumber map, String label) {
+        boolean done = navigator.isMapCompleted(map);
+
+        String text = (done ? "[X] " : "[ ] ") + label;
+        Color textColor = done ? Color.GREEN : Color.WHITE;
+
+        return new Button(pos, text, () -> navigator.startMap(map), textColor, Color.BLACK);
     }
 
     @Override
@@ -45,11 +56,7 @@ public class ChooseMapMenuState extends StateWithButtons {
 
     @Override
     public void keyPressed(GUI.ACTION action) {
-
-        //temporary implementation
         switch (action) {
-            default -> {
-            }
         }
     }
 }

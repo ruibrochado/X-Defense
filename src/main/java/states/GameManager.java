@@ -7,6 +7,7 @@ import model.map.MapNumber;
 import java.io.IOException;
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.EnumSet;
 
 public class GameManager implements Navigator {
     private static GameManager gameManager;
@@ -14,12 +15,14 @@ public class GameManager implements Navigator {
     private GameState gameState;
     private boolean quitRequest = false;
     private final Deque<GameState> stack = new ArrayDeque<>();
+    private final EnumSet<MapNumber> completedMaps = EnumSet.noneOf(MapNumber.class);
 
     //cus singleton dp -> otherwise any class can do new GameManager()
     private GameManager(){}
 
     public void init(GUI gui) {
         this.gui = gui;
+        resetCampaign();
         changeState(new MainMenuState(gui, this));
     }
 
@@ -87,4 +90,28 @@ public class GameManager implements Navigator {
     public void clearHistory() {
         stack.clear();
     }
+
+
+    @Override
+    public void resetCampaign() {
+        completedMaps.clear();
+    }
+
+    @Override
+    public void onLevelWon(MapNumber mapNumber) {
+        completedMaps.add(mapNumber);
+
+        boolean finishedAll = completedMaps.containsAll(EnumSet.allOf(MapNumber.class));
+        if (finishedAll) {
+            changeState(new FinalMenuState(gui, this));
+        } else {
+            changeState(new LevelWonMenuState(gui, this));
+        }
+    }
+
+    @Override
+    public boolean isMapCompleted(MapNumber mapNumber) {
+        return completedMaps.contains(mapNumber);
+    }
+
 }
