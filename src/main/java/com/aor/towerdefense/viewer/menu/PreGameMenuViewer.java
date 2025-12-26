@@ -16,8 +16,8 @@ public class PreGameMenuViewer {
     public void draw() throws IOException {
         //main goal
         gui.drawText(new Position(10, 5), "MAIN GOAL", Color.WHITE, Color.BLACK);
-        gui.drawText(new Position(11, 7), "survive 5 waves per level across easy, medium, and hard by stopping enemies", Color.WHITE, Color.BLACK);
-        gui.drawText(new Position(11, 8), "from reaching the end of the path", Color.WHITE, Color.BLACK);
+        gui.drawText(new Position(11, 7), "survive successive waves per level across easy, medium, and hard by stopping", Color.WHITE, Color.BLACK);
+        gui.drawText(new Position(11, 8), "enemies from reaching the end of the path", Color.WHITE, Color.BLACK);
         gui.drawText(new Position(11, 10), "use your starting resources to place towers then upgrade strategically as ", Color.WHITE, Color.BLACK);
         gui.drawText(new Position(11, 11), "waves get harder", Color.WHITE, Color.BLACK);
         gui.drawText(new Position(11, 13), "spend your coins wisely to build a defense that can handle every wave", Color.WHITE, Color.BLACK);
