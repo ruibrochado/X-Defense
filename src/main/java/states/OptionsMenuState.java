@@ -1,5 +1,6 @@
 package states;
 
+import audio.AudioService;
 import gui.Button;
 import gui.GUI;
 import audio.AudioManager;
@@ -15,8 +16,8 @@ public class OptionsMenuState extends StateWithButtons {
     private final OptionsMenuViewer viewer;
     private int volume;
 
-    public OptionsMenuState(GUI gui, Navigator navigator) {
-        super(gui, navigator);
+    public OptionsMenuState(GUI gui, Navigator navigator, AudioService audio) {
+        super(gui, navigator, audio);
 
         try {
             this.viewer = new OptionsMenuViewer(MenuImages.OPTIONS, new Position(0, 0));
@@ -25,7 +26,7 @@ public class OptionsMenuState extends StateWithButtons {
             throw new RuntimeException("Error loading final menu image", e);
         }
 
-        this.volume = AudioManager.getVolume();
+        this.volume = audio.getVolume();
 
         //when everything is created/done, initialize buttons
         initButtons();
@@ -68,6 +69,6 @@ public class OptionsMenuState extends StateWithButtons {
 
     private void setVolume(int newVolume){
         volume = Math.max(0, Math.min(100, newVolume));
-        AudioManager.setVolume(volume);
+        audio.setVolume(volume);
     }
 }

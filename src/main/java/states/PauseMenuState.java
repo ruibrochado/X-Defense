@@ -1,5 +1,6 @@
 package states;
 
+import audio.AudioService;
 import gui.Button;
 import gui.GUI;
 import gui.MouseClickListener;
@@ -14,8 +15,8 @@ import java.io.IOException;
 public class PauseMenuState extends StateWithButtons implements MouseClickListener {
     private final PauseMenuViewer viewer;
 
-    public PauseMenuState(GUI gui, Navigator navigator) {
-        super(gui, navigator);
+    public PauseMenuState(GUI gui, Navigator navigator, AudioService audio) {
+        super(gui, navigator, audio);
 
         try {
             this.viewer = new PauseMenuViewer(MenuImages.PAUSE, new Position(0, 0));
@@ -37,13 +38,13 @@ public class PauseMenuState extends StateWithButtons implements MouseClickListen
 
         //change map
         Button changemapBtn = new Button(new Position(40, 21), "RESTART/CHANGE MAP", () -> {
-            navigator.changeState(new ChooseMapMenuState(gui, navigator));
+            navigator.changeState(new ChooseMapMenuState(gui, navigator, audio));
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(changemapBtn);
 
         //options
         Button optionsBtn = new Button(new Position(40, 24), "OPTIONS", () -> {
-            navigator.pushState(new OptionsMenuState(gui, navigator));
+            navigator.pushState(new OptionsMenuState(gui, navigator, audio));
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(optionsBtn);
 

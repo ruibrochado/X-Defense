@@ -1,5 +1,6 @@
 package states;
 
+import audio.AudioService;
 import gui.Button;
 import gui.GUI;
 import model.Position;
@@ -12,8 +13,8 @@ import java.io.IOException;
 public class ChooseMapMenuState extends StateWithButtons {
     private final ChooseMapMenuViewer viewer;
 
-    public ChooseMapMenuState(GUI gui, Navigator navigator) {
-        super(gui, navigator);
+    public ChooseMapMenuState(GUI gui, Navigator navigator, AudioService audio) {
+        super(gui, navigator,audio);
         this.viewer = new ChooseMapMenuViewer(gui);
 
         initButtons();

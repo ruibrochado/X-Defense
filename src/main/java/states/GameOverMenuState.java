@@ -1,5 +1,6 @@
 package states;
 
+import audio.AudioService;
 import gui.Button;
 import gui.GUI;
 import model.Position;
@@ -13,8 +14,8 @@ import java.io.IOException;
 public class GameOverMenuState extends StateWithButtons {
     private final GameOverMenuViewer viewer;
 
-    public GameOverMenuState(GUI gui, Navigator navigator) {
-        super(gui, navigator);
+    public GameOverMenuState(GUI gui, Navigator navigator, AudioService audio) {
+        super(gui, navigator, audio);
 
         try {
             this.viewer = new GameOverMenuViewer(MenuImages.GAMEOVER, new Position(0, 0));
@@ -30,7 +31,7 @@ public class GameOverMenuState extends StateWithButtons {
     @Override
     protected void setupButtons() {
         Button playBtn = new Button(new Position(40, 21), "PLAY AGAIN", () -> {
-            navigator.changeState(new ChooseMapMenuState(gui, navigator));
+            navigator.changeState(new ChooseMapMenuState(gui, navigator, audio));
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(playBtn);
 

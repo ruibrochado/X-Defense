@@ -1,5 +1,6 @@
 package states;
 
+import audio.AudioService;
 import gui.Button;
 import gui.GUI;
 import model.Position;
@@ -13,8 +14,8 @@ import java.io.IOException;
 public class FinalMenuState extends StateWithButtons {
     private final FinalMenuViewer finalmenuviewer;
 
-    public FinalMenuState(GUI gui, Navigator navigator) {
-        super(gui, navigator);
+    public FinalMenuState(GUI gui, Navigator navigator, AudioService audio) {
+        super(gui, navigator,audio);
 
         try {
             this.finalmenuviewer = new FinalMenuViewer(MenuImages.FINAL, new Position(0, 0));
@@ -31,7 +32,7 @@ public class FinalMenuState extends StateWithButtons {
     protected void setupButtons() {
         Button tryAgainBtn = new Button(new Position(40, 29), "TRY AGAIN", () -> {
             navigator.resetCampaign();
-            navigator.changeState(new ChooseMapMenuState(gui, navigator));
+            navigator.changeState(new ChooseMapMenuState(gui, navigator, audio));
         }, Color.WHITE, Color.BLUE1);
         buttonManager.addButton(tryAgainBtn);
 

@@ -1,5 +1,6 @@
 package states;
 
+import audio.AudioService;
 import controller.MapController;
 import gui.Button;
 import gui.GUI;
@@ -40,13 +41,12 @@ public class MapState extends StateWithButtons {
 
     private long nowMS;
 
-    public MapState(GUI gui, Navigator navigator, MapNumber mapNumber) throws IOException {
-        super(gui, navigator);
+    public MapState(GUI gui, Navigator navigator, MapNumber mapNumber, AudioService audio) throws IOException {
+        super(gui, navigator, audio);
         this.mapNumber = mapNumber;
         MapModel mapModel = new MapModel(mapNumber);
         this.enemyViewer = new EnemyViewer();
-        this.session = new GameSession(mapModel, new TowerFactory(), 75,35,
-                mapNumber.getStartingCoins(), mapNumber.getStartingBaseHp());
+        this.session = new GameSession(mapModel, new TowerFactory(), mapNumber.getStartingCoins(), mapNumber.getStartingBaseHp());
         this.controller = new MapController(session);
         this.mapViewer = new MapViewer(mapModel, new Position(0, 0));
         this.towerViewer = new TowerViewer();
@@ -62,7 +62,7 @@ public class MapState extends StateWithButtons {
         FrameResult r = session.update(time);
 
         if (r.baseDestroyed) {
-            navigator.changeState(new GameOverMenuState(gui, navigator));
+            navigator.changeState(new GameOverMenuState(gui, navigator, audio));
             return;
         }
 
@@ -138,7 +138,7 @@ public class MapState extends StateWithButtons {
     public void keyPressed(GUI.ACTION action) {
         switch (action) {
             case CANCEL_TOWER -> controller.cancelTower();
-            case PAUSE  ->  navigator.pushState(new PauseMenuState(gui, navigator));
+            case PAUSE  ->  navigator.pushState(new PauseMenuState(gui, navigator, audio));
         }
     }
 

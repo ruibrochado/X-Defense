@@ -1,5 +1,6 @@
 package states;
 
+import audio.AudioService;
 import gui.Button;
 import gui.GUI;
 import model.Position;
@@ -12,8 +13,8 @@ import java.io.IOException;
 public class MainMenuState extends StateWithButtons {
     private final MainMenuViewer viewer;
 
-    public MainMenuState(GUI gui, Navigator navigator) {
-        super(gui, navigator);
+    public MainMenuState(GUI gui, Navigator navigator, AudioService audio) {
+        super(gui, navigator, audio);
         this.viewer = new MainMenuViewer(gui);
 
         //when everything is created/done, initialize buttons
@@ -23,12 +24,12 @@ public class MainMenuState extends StateWithButtons {
     @Override
     protected void setupButtons() {
         Button playBtn = new Button(new Position(40, 20), "PLAY", () -> {
-            navigator.changeState(new PreGameMenuState(gui, navigator));
+            navigator.changeState(new PreGameMenuState(gui, navigator, audio));
         },Color.WHITE, Color.BLACK);
         buttonManager.addButton(playBtn);
 
         Button optionsBtn = new Button(new Position(40, 24), "OPTIONS", () -> {
-            navigator.pushState(new OptionsMenuState(gui, navigator));
+            navigator.pushState(new OptionsMenuState(gui, navigator, audio));
         },Color.WHITE, Color.BLACK);
         buttonManager.addButton(optionsBtn);
 

@@ -1,5 +1,6 @@
 package states;
 
+import audio.AudioService;
 import gui.GUI;
 import gui.MouseClickListener;
 import model.map.MapNumber;
@@ -8,36 +9,30 @@ import java.io.IOException;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.EnumSet;
+import java.util.Objects;
 
-public class GameManager implements Navigator {
-    private static GameManager gameManager;
-    private GUI gui;
+public final class GameManager implements Navigator {
+
+    private final GUI gui;
+    private final AudioService audio;
+
     private GameState gameState;
     private boolean quitRequest = false;
+
     private final Deque<GameState> stack = new ArrayDeque<>();
     private final EnumSet<MapNumber> completedMaps = EnumSet.noneOf(MapNumber.class);
 
-    //cus singleton dp -> otherwise any class can do new GameManager()
-    private GameManager(){}
-
-    public void init(GUI gui) {
-        this.gui = gui;
+    public GameManager(GUI gui, AudioService audio) {
+        this.gui = Objects.requireNonNull(gui, "gui");
+        this.audio = Objects.requireNonNull(audio, "audio");
         resetCampaign();
-        changeState(new MainMenuState(gui, this));
+        changeState(new MainMenuState(this.gui, this, this.audio));
     }
 
     public GameState getState() {
         return gameState;
     }
 
-    public static GameManager get() {
-        if (gameManager == null) {
-            gameManager = new GameManager();
-        }
-        return gameManager;
-    }
-
-    //boolean function to quit game is necessary -> implemented due to singleton dp
     public boolean quitRequest() {
         return quitRequest;
     }
@@ -47,7 +42,6 @@ public class GameManager implements Navigator {
         quitRequest = true;
     }
 
-    //im not sure about this function -> revise!!!
     @Override
     public void changeState(GameState state) {
         activate(state);
@@ -56,16 +50,15 @@ public class GameManager implements Navigator {
     @Override
     public void startMap(MapNumber mapNumber) {
         try {
-            changeState(new MapState(gui, this, mapNumber));
+            changeState(new MapState(gui, this, mapNumber, audio));
         } catch (IOException e) {
-            e.printStackTrace();
+            throw new IllegalStateException("Failed to start map: " + mapNumber, e);
         }
     }
 
     private void activate(GameState next) {
-        this.gameState = next;
+        this.gameState = Objects.requireNonNull(next, "next");
 
-        //only the active state receives mouse clicks
         if (next instanceof MouseClickListener) {
             gui.setMouseClickListener((MouseClickListener) next);
         } else {
@@ -81,16 +74,13 @@ public class GameManager implements Navigator {
 
     @Override
     public void popState() {
-        if (!stack.isEmpty()) {
-            activate(stack.pop());
-        }
+        if (!stack.isEmpty()) activate(stack.pop());
     }
 
     @Override
     public void clearHistory() {
         stack.clear();
     }
-
 
     @Override
     public void resetCampaign() {
@@ -103,9 +93,9 @@ public class GameManager implements Navigator {
 
         boolean finishedAll = completedMaps.containsAll(EnumSet.allOf(MapNumber.class));
         if (finishedAll) {
-            changeState(new FinalMenuState(gui, this));
+            changeState(new FinalMenuState(gui, this, audio));
         } else {
-            changeState(new LevelWonMenuState(gui, this));
+            changeState(new LevelWonMenuState(gui, this, audio));
         }
     }
 
@@ -113,5 +103,4 @@ public class GameManager implements Navigator {
     public boolean isMapCompleted(MapNumber mapNumber) {
         return completedMaps.contains(mapNumber);
     }
-
 }

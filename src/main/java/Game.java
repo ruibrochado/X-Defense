@@ -1,3 +1,4 @@
+import audio.AudioService;
 import gui.GUI;
 import audio.AudioManager;
 import states.*;
@@ -5,26 +6,27 @@ import states.*;
 import java.io.IOException;
 
 public class Game {
+    private static final String BackgroundMusic = "/music/music1.wav";
     private final GUI gui;
+    private final GameManager gameManager;
+    private final AudioService audio;
     private boolean running = true;
 
-    public Game(GUI gui) throws IOException {
+    public Game(GUI gui, AudioService audio) throws IOException {
         this.gui = gui;
-
-        GameManager.get().init(gui);
+        this.audio = audio;
+        this.gameManager = new GameManager(gui, audio);
     }
 
     public void run() throws IOException {
-        GameManager gamemanager = GameManager.get();
-
         int fps = 60;
         int frameTime = 1000 / fps;
 
-        AudioManager.PlayMusic();
+        audio.playLoop(BackgroundMusic);
 
         while (running) { try {
             long now = System.currentTimeMillis();
-            GameState state = gamemanager.getState();
+            GameState state = gameManager.getState();
             if (state == null) break;
 
             GUI.ACTION action = gui.getNextAction();
@@ -33,7 +35,7 @@ public class Game {
             state.step(now);
             state.render();
 
-            if (gamemanager.quitRequest()) {
+            if (gameManager.quitRequest()) {
                 running = false;
             }
 
@@ -53,7 +55,7 @@ public class Game {
             running = false;
             }
         }
-        AudioManager.stopMusic();
+        audio.stop();
         gui.close();
     }
 }

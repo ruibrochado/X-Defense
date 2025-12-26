@@ -1,65 +1,56 @@
 package audio;
 
-import javax.sound.sampled.AudioInputStream;
-import javax.sound.sampled.AudioSystem;
-import javax.sound.sampled.Clip;
-import javax.sound.sampled.FloatControl;
+import javax.sound.sampled.*;
+import java.net.URL;
 
-public class AudioManager {
-    private static final String MUSIC_PATH = "/music/music1.wav";
+public class AudioManager implements AudioService {
+    private Clip clip;
+    private int volume = 75;
 
-    private static Clip clip;
-    private static int volume = 75;
-
-    private AudioManager() {}
-
-    public static void PlayMusic(){
+    @Override
+    public void playLoop(String resourcePath) {
         if (clip != null && clip.isOpen() && clip.isRunning()) return;
 
-
-        stopMusic();
+        stop();
 
         try {
-            java.net.URL url = AudioManager.class.getResource(MUSIC_PATH);
-            if (url == null) {
-                throw new java.io.FileNotFoundException("Resource not found: " + MUSIC_PATH);
-            }
+            URL url = AudioManager.class.getResource(resourcePath);
+            if (url == null) throw new IllegalStateException("Resource not found: " + resourcePath);
 
-            //avoid leaks
             try (AudioInputStream audioInput = AudioSystem.getAudioInputStream(url)) {
                 clip = AudioSystem.getClip();
                 clip.open(audioInput);
             }
 
             applyVolume();
-
             clip.loop(Clip.LOOP_CONTINUOUSLY);
             clip.start();
-        }
-        catch (Exception e) {
-            e.printStackTrace();
+        } catch (Exception e) {
+            throw new IllegalStateException("Failed to play audio: " + resourcePath, e);
         }
     }
 
-    public static int getVolume(){
+    @Override
+    public int getVolume() {
         return volume;
     }
 
-    public static void setVolume(int newVolume){
+    @Override
+    public void setVolume(int newVolume) {
         volume = Math.max(0, Math.min(100, newVolume));
         applyVolume();
     }
 
-    public static void stopMusic() {
+    @Override
+    public void stop() {
         if (clip == null) return;
-
         clip.stop();
         clip.flush();
         clip.close();
         clip = null;
     }
 
-    private static void applyVolume() {
+    private void applyVolume() {
         if (clip == null || !clip.isOpen()) return;
         if (!clip.isControlSupported(FloatControl.Type.MASTER_GAIN)) return;
 
@@ -68,7 +59,6 @@ public class AudioManager {
         float v = Math.max(0.0001f, volume / 100f);
         float dB = (float) (20.0 * Math.log10(v));
 
-        // clamp to supported range
         dB = Math.max(gain.getMinimum(), Math.min(gain.getMaximum(), dB));
         gain.setValue(dB);
     }

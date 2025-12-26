@@ -1,5 +1,6 @@
 package states;
 
+import audio.AudioService;
 import gui.ButtonManager;
 import gui.GUI;
 import gui.MouseClickListener;
@@ -11,11 +12,13 @@ public abstract class StateWithButtons implements GameState, MouseClickListener 
     protected final GUI gui;
     protected final ButtonManager buttonManager;
     protected final Navigator navigator;
+    protected final AudioService audio;
 
-    protected StateWithButtons(GUI gui, Navigator navigator) {
+    protected StateWithButtons(GUI gui, Navigator navigator, AudioService audio) {
         this.gui = gui;
         this.buttonManager = new ButtonManager();
         this.navigator = navigator;
+        this.audio = audio;
     }
 
     //check this!!!
