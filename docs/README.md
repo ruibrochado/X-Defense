@@ -49,39 +49,65 @@ This separation reduces accidental dependencies and makes changes safer: for exa
 
 Consequences of using this pattern:
 
-(to do)
+- **Separation of concerns and SOLID** — The layered design reinforces SRP by clearly separating game rules (Model), input-driven decisions (Controllers), and rendering (Viewers), improving maintainability and making the system easier to extend, test, and debug.
+- **Lower coupling and clearer responsibilities** — Each module has a well-defined role, which reduces hidden dependencies, makes the code easier to reason about, and prevents changes in one layer from unintentionally affecting others.
+- **Easier maintenance and safer refactors** — UI or rendering changes (e.g., swapping Lanterna, changing HUD layout, adding overlays) can be done mostly in the Viewer layer without touching core gameplay logic.
+- **Improved testability and reliability** — Because the Model is independent from rendering and input frameworks, core mechanics (economy, waves, upgrades, win/lose conditions) can be unit-tested in isolation, improving correctness and long-term reliability.
 
 <div align="center">
 <img width="1920" height="1080" alt="Image" src="https://github.com/user-attachments/assets/14421761-87b1-4081-8a41-f364fcb5f676" />
 </div>
 
-### Problems / Features of using Design Patterns
+<hr>
 
-State Pattern
+### State Pattern
 
-The project needed a way to manage our game phases in a better and organized way. To address this, we chose implement the State pattern, where each phase is represented by a state object that knows how to handle input, update the game, and transition to the next state.
+The game is structured around multiple application states (menus, gameplay, pause, end screens), each with different behavior and input handling. To manage this complexity, the project applies the State pattern, where each game phase is represented by a concrete state class implementing a common interface.
 
-State organizes game behavior into well-defined phases, making it easier to add new modes. On the other hand, it requires creating more classes and maintaining a consistent state machine, which slightly increases the structural complexity of the project.
+All states implement a shared GameState interface, which defines methods such as render(), step(time), and keyPressed(action). Concrete states include, for example, MainMenuState, MapState (gameplay), PauseMenuState, GameOverMenuState, and LevelWonMenuState. Each state is responsible for handling its own input, updating logic relevant to that phase, and coordinating the appropriate controllers and viewers.
 
-Singleton Pattern
+State transitions are managed centrally by the GameManager, which switches the active state in response to events (e.g., starting a wave, pausing the game, losing all base health, or completing a level). This design keeps state-specific behavior isolated and avoids large conditional blocks scattered throughout the code. While this pattern increases the number of classes, it results in a clearer and more maintainable control flow and makes it easier to add new screens or modes without affecting existing ones.
 
-We also needed a class responsible for controlling the overall state of the game. To solve this, we chose implement Singleton pattern in a GameManager, which keeps this shared state and acts as a single source of truth for the rest of the system.
+<hr>
 
-Singleton simplifies access to global state and makes it easier to coordinate different systems (for example, when health reaches zero, the GameManager can trigger a transition to GameOverState). However, it introduces implicit dependencies across the codebase and makes unit testing harder.
+### Singleton Pattern
 
-Strategy Pattern
+The project uses the Singleton pattern to manage global game coordination through the GameManager class. This class ensures that only one instance exists and acts as a central access point for the current game state, active map, and high-level transitions between states.
 
-(to do)
+By using a Singleton, different parts of the system (states, controllers, and viewers) can consistently query or update the current state of the game without passing references through many layers. For example, when the player’s base health reaches zero, the GameManager triggers a transition from MapState to GameOverMenuState.
 
-Factory Pattern
+The main drawback of this approach is the introduction of implicit dependencies and reduced testability, since global access can make unit tests harder to isolate. However, given the scope of the project and the need for a single authoritative game flow controller, this trade-off was considered acceptable.
 
-(to do)
+<hr>
 
-Template Method
+### Strategy Pattern
 
-(to do)
+Enemy behavior and tower attacks vary depending on their type, but share a common purpose. To avoid hardcoding conditional logic for each variation, the project applies the Strategy pattern to encapsulate interchangeable behaviors.
+
+Attack behavior is defined through strategy interfaces (e.g., different attack strategies for close-range, long-range, and AoE towers), which are selected at runtime based on the tower type. Each strategy implements a common interface and defines how targets are selected and how damage is applied. This allows new attack behaviors to be added without modifying existing tower code.
+
+Similarly, enemy movement and pathing can vary depending on the map, with different path strategies applied per level. Using the Strategy pattern keeps these algorithms independent from the entities that use them and supports extension without breaking existing logic.
+
+<hr>
+
+### Factory Pattern
+
+The project uses the Factory pattern to centralize the creation of complex objects such as towers and enemies. Instead of instantiating these objects directly throughout the codebase, creation logic is encapsulated in factory classes like TowerFactory and EnemyFactory.
+
+Factories take parameters such as tower type or enemy type and return fully configured objects with the correct attributes and strategies attached. This reduces duplication, enforces consistency, and decouples object creation from usage. As a result, adding a new tower or enemy type usually requires changes only in the factory and related enums, without affecting gameplay or UI code.
+<hr>
+
+### Template Method
+
+Some gameplay processes follow a fixed sequence of steps but allow variation in specific parts. The Template Method pattern is used to define this structure while letting subclasses customize individual steps.
+
+For example, wave progression follows a consistent lifecycle (initialization, enemy spawning, update, completion check), but the details of each wave may vary depending on enemy composition or timing. The template defines the overall flow, while subclasses or overridden methods adjust the specifics.
+
+This approach promotes code reuse and consistency, but requires careful design to avoid overly rigid class hierarchies. In this project, it helps ensure that all waves and similar processes follow the same logical structure while remaining flexible.
 
 ## Testing
+
+
 ## General Structure
 
 <div align="center">
@@ -95,6 +121,7 @@ Template Method
 - Gonçalo Pacheco: 34%
 - Ricardo Alves: 33%
 - Rui Brochado: 33%
+
 
 
 
