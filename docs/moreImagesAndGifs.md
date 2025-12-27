@@ -54,3 +54,19 @@
 ![Image](images/optionsmenu.png)
 
 </div>
+
+### Victory
+
+<div align="center">
+  
+![Image](images/gameovermenu.png)
+
+</div>
+
+### Game-over
+
+<div align="center">
+  
+![Image](images/victorymenu.png)
+
+</div>
