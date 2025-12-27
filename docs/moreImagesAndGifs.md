@@ -1,9 +1,33 @@
 
+### Initial Menu
+
+<div align="center">
+  
+![Image](images/initialmenu.png)
+
+</div>
+
+### Pre-game Menu
+
+<div align="center">
+  
+![Image](images/pregamemenu.png)
+
+</div>
+
+### Choose map Menu
+
+<div align="center">
+  
+![Image](images/choosemapmenu.png)
+
+</div>
+
 ### Map1
 
 <div align="center">
   
-![Image](images/map1.jpeg)
+![Image](images/map1.png)
 
 </div>
 
@@ -11,7 +35,7 @@
 
 <div align="center">
   
-![Image](https://github.com/user-attachments/assets/5980623f-99fd-4019-94cc-4e080873d969)
+![Image](images/map2.png)
 
 </div>
 
@@ -19,6 +43,14 @@
 
 <div align="center">
   
-![Image](https://github.com/user-attachments/assets/059f3ffa-e45a-46a4-9ccb-8d6c326a9721)
+![Image](images/map3.png)
+
+</div>
+
+### Options Menu
+
+<div align="center">
+  
+![Image](images/optionsmenu.png)
 
 </div>
