@@ -11,13 +11,11 @@
 - **Ricardo Alves** (up202404099)
 - **Rui Brochado** (up202405335)
 
-## Mockups
-  
-### Main Menu
+<hr>
 
 <div align="center">
   
-![Main menu gif](docs/mockups/main-menu.gif)
+![Main gif](docs/mockups/xdefense.gif)
 
 </div>
 
@@ -46,6 +44,8 @@
 </div>
 
 You can read more about our game [here](/docs/README.md)
+
+To see more images/gifs [here]()
 
 <div align="center">
   <img width="1155" height="25" alt="Image" src="https://github.com/user-attachments/assets/b54d44ce-4add-4102-8e65-1cd1d0909b51" />
