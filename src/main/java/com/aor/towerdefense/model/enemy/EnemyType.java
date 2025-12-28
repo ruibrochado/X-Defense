@@ -1,10 +1,10 @@
 package com.aor.towerdefense.model.enemy;
 
 public enum EnemyType {
-    RED(2, 14, 4),
-    BLUE(3, 30, 7),
-    GREEN(4, 12, 5),
-    YELLOW(6, 20, 8);
+    RED(2, 14, 5),
+    BLUE(3, 30, 10),
+    GREEN(4, 12, 7),
+    YELLOW(6, 20, 15);
     private final int speed;
     private final int maxHealth;
     private final int reward;
