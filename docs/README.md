@@ -22,18 +22,6 @@ Strategy comes from choosing the right tower types, placing them to maximize cov
 - **Sound** - The game features background music.
 - **Mouse Controls** — The mouse is used to interact with the game. Click to preview a tower’s range, click again on the same tile to place it, select towers to upgrade them, and use on-screen buttons (such as the Start button to begin the wave) to control the game flow.
 
-<div align="center">
-  
-![Image](https://github.com/user-attachments/assets/61548f45-b98f-44b9-aa32-b5129b0cdeb8)
-  
-![Image](https://github.com/user-attachments/assets/d5d7b860-2dd9-44fe-abfc-97f389153bf1)
-  
-![Image](https://github.com/user-attachments/assets/5980623f-99fd-4019-94cc-4e080873d969)
-  
-![Image](https://github.com/user-attachments/assets/059f3ffa-e45a-46a4-9ccb-8d6c326a9721)
-
-</div>
-
 ## Code Design
 
 ### Structure
@@ -43,8 +31,7 @@ This project follows a layered structure that separates concerns between Model, 
 - **Model** contains the game rules and data (e.g.: GameSession, Arena, WaveManager, Tower, Enemy, MapModel). It is responsible for time-based updates (movement, spawns), economy (coins), and win/lose conditions.
 - **Controller** encapsulates input-driven decisions and UI-related game actions without performing rendering. MapController manages tower placement preview, selection, upgrades, and user feedback messages, delegating actual game changes to GameSession.
 - **Viewer** classes render the current state using a GUI abstraction (e.g.: MapViewer, TowerViewer, EnemyViewer, RangeOverlayViewer, HudViewer). This prevents model classes from depending on Lanterna and keeps drawing logic local and replaceable.
-
-States represent the application flow (menus, gameplay, pause). Each state is responsible for coordinating the appropriate controllers and viewers for that screen.
+- **States** represent the application flow (menus, gameplay, pause). Each state is responsible for coordinating the appropriate controllers and viewers for that screen.
 This separation reduces accidental dependencies and makes changes safer: for example, adding a new tower attack strategy affects the model/strategy layer without impacting menu code or rendering.
 
 Consequences of using this pattern:
@@ -62,13 +49,17 @@ Consequences of using this pattern:
 
 ### State Pattern
 
-The game is structured around multiple application states (menus, gameplay, pause, end screens), each with different behavior and input handling. To manage this complexity, the project applies the State pattern, where each game phase is represented by a concrete state class implementing a common interface.
+The game is structured around multiple application states (menus and gameplay), each with different behavior and input handling. To manage this complexity, the project applies the State pattern, where each game phase is represented by a concrete state class implementing a common interface.
 
 All states implement a shared GameState interface, which defines methods such as render(), step(time), and keyPressed(action). Concrete states include, for example, MainMenuState, MapState (gameplay), PauseMenuState, GameOverMenuState, and LevelWonMenuState. Each state is responsible for handling its own input, updating logic relevant to that phase, and coordinating the appropriate controllers and viewers.
 
-State transitions are managed centrally by the GameManager, which switches the active state in response to events (e.g., starting a wave, pausing the game, losing all base health, or completing a level). This design keeps state-specific behavior isolated and avoids large conditional blocks scattered throughout the code. While this pattern increases the number of classes, it results in a clearer and more maintainable control flow and makes it easier to add new screens or modes without affecting existing ones.
+State transitions are managed centrally by the GameManager, which switches the active state in response to events (e.g., starting a wave, pausing the game, losing all base health, or completing a level). This avoids large conditional blocks and keeps state-specific behavior isolated.
 
-The current active state is stored and managed by the GameManager, which delegates update, render, and input handling to the active state.
+Consequences of using this pattern:
+
+- **Clearer control flow** — Each game phase has well-defined behavior, improving readability and maintainability.
+- **Ease of extension** — New menus or game modes can be added by introducing new states without modifying existing ones.
+- **Increased number of classes** — The pattern introduces many small classes, which can increase structural overhead and require careful organization to avoid fragmentation.
 
 <hr>
 
@@ -76,21 +67,29 @@ The current active state is stored and managed by the GameManager, which delegat
 
 The project uses the Singleton pattern to manage global game coordination through the GameManager class. This class ensures that only one instance exists and acts as a central access point for the current game state, active map, and high-level transitions between states.
 
-By using a Singleton, different parts of the system (states, controllers, and viewers) can consistently query or update the current state of the game without passing references through many layers. For example, when the player’s base health reaches zero, the GameManager triggers a transition from MapState to GameOverMenuState.
+Using a Singleton allows states, controllers, and viewers to consistently query or update the global game flow without passing references through many layers. For example, when the player’s base health reaches zero, the GameManager triggers the transition from MapState to GameOverMenuState.
 
-The main drawback of this approach is the introduction of implicit dependencies and reduced testability, since global access can make unit tests harder to isolate. However, given the scope of the project and the need for a single authoritative game flow controller, this trade-off was considered acceptable.
+Consequences of using this pattern:
+
+- **Simplified global access** — Centralized control avoids excessive parameter passing and simplifies state transitions.
+- **Clear ownership of game flow** — Ensures a single authoritative source for managing states and progression.
+- **Risk of hidden coupling** — Overuse can lead to tight coupling between unrelated components if not carefully controlled.
 
 <hr>
 
 ### Strategy Pattern
 
-Enemy behavior and tower attacks vary depending on their type, but share a common purpose. To avoid hardcoding conditional logic for each variation, the project applies the Strategy pattern to encapsulate interchangeable behaviors.
+Enemy behavior and tower attack logic vary depending on type, but share a common purpose. To avoid hardcoded conditional logic, the project applies the Strategy pattern to encapsulate interchangeable behaviors behind common interfaces.
 
-Attack behavior is defined through strategy interfaces (e.g., different attack strategies for close-range, long-range, and AoE towers), which are selected at runtime based on the tower type. Each strategy implements a common interface and defines how targets are selected and how damage is applied. This allows new attack behaviors to be added without modifying existing tower code.
+Tower attack behavior is defined through attack strategy interfaces, with concrete strategies for close-range, long-range, and area-of-effect towers. These strategies are selected at runtime based on the tower type. Similarly, enemy movement and pathing vary by map, with different path strategies applied per level.
 
-Similarly, enemy movement and pathing can vary depending on the map, with different path strategies applied per level. Using the Strategy pattern keeps these algorithms independent from the entities that use them and supports extension without breaking existing logic.
+This design allows new behaviors to be introduced without modifying existing tower or enemy classes, keeping algorithms decoupled from the entities that use them.
 
-For example, close-range, long-range, and AoE towers each use a different attack strategy implementing a common attack interface.
+Consequences of using this pattern:
+
+- **High flexibility and extensibility** — New behaviors can be added with minimal impact on existing code.
+- **Improved adherence to the Open/Closed Principle** — Existing classes remain unchanged when new strategies are added.
+- **Increased class count and indirection** — The pattern introduces additional classes and interfaces, which can make the system harder to navigate if not well documented.
 
 <hr>
 
@@ -98,18 +97,29 @@ For example, close-range, long-range, and AoE towers each use a different attack
 
 The project uses the Factory pattern to centralize the creation of complex objects such as towers and enemies. Instead of instantiating these objects directly throughout the codebase, creation logic is encapsulated in factory classes like TowerFactory and EnemyFactory.
 
-Factories take parameters such as tower type or enemy type and return fully configured objects with the correct attributes and strategies attached. This reduces duplication, enforces consistency, and decouples object creation from usage. As a result, adding a new tower or enemy type usually requires changes only in the factory and related enums, without affecting gameplay or UI code.
+Factories receive parameters such as tower or enemy type and return fully configured objects with the correct attributes and strategies attached. This enforces consistency, reduces duplication, and decouples object creation from object usage.
+
+Consequences of using this pattern:
+
+- **Centralized and consistent object creation** — Prevents configuration errors and duplicated setup logic.
+- **Reduced coupling** — Client code depends on abstractions rather than concrete implementations.
+- **Risk of oversized factories** — If not controlled, factories can grow too large and accumulate too much responsibility.
+
 <hr>
 
 ### Template Method
 
 Some gameplay processes follow a fixed sequence of steps but allow variation in specific parts. The Template Method pattern is used to define this structure while letting subclasses customize individual steps.
+Wave progression follows a consistent lifecycle (initialization, enemy spawning, update, completion check), while allowing variations in enemy composition or spawn timing. The template defines the overall algorithm, and subclasses or overridden methods adjust the details.
 
-For example, wave progression follows a consistent lifecycle (initialization, enemy spawning, update, completion check), but the details of each wave may vary depending on enemy composition or timing. The template defines the overall flow, while subclasses or overridden methods adjust the specifics.
+Consequences of using this pattern:
 
-This approach promotes code reuse and consistency, but requires careful design to avoid overly rigid class hierarchies.
+- **Code reuse and consistency** — Ensures that all waves follow the same lifecycle, reducing duplication.
+- **Controlled variation** — Allows customization without altering the overall algorithm structure.
+- **Reduced flexibility** — The fixed algorithm structure can become restrictive if future requirements demand different execution orders.
 
-In this project, wave management follows this approach, ensuring that all waves share the same lifecycle while allowing specific steps (such as enemy composition or spawn timing) to vary.
+## Code Smells
+
 
 ## Testing
 
@@ -127,6 +137,7 @@ In this project, wave management follows this approach, ensuring that all waves 
 - Gonçalo Pacheco: 34%
 - Ricardo Alves: 33%
 - Rui Brochado: 33%
+
 
 
 
