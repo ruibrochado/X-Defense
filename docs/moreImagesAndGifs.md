@@ -70,3 +70,37 @@
 ![Image](images/victorymenu.png)
 
 </div>
+
+## Mockups
+
+### Initial Menu
+
+<div align="center">
+  
+![Image](images/mockupInitialMenu.png)
+
+</div>
+
+### Game
+
+<div align="center">
+  
+![Image](images/mockupCoins.png)
+
+</div>
+
+### Sound
+
+<div align="center">
+  
+![Image](images/mockupSound.png)
+
+</div>
+
+### Game-Over
+
+<div align="center">
+  
+![Image](images/mockupGameOver.png)
+
+</div>
