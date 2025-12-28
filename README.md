@@ -11,41 +11,17 @@
 - **Ricardo Alves** (up202404099)
 - **Rui Brochado** (up202405335)
 
-## Mockups
-  
-### Main Menu
+<hr>
 
 <div align="center">
   
-![Main menu gif](docs/mockups/main-menu.gif)
-
-</div>
-
-### Map1
-
-<div align="center">
-  
-![Image](https://github.com/user-attachments/assets/d5d7b860-2dd9-44fe-abfc-97f389153bf1)
-
-</div>
-
-### Map2
-
-<div align="center">
-  
-![Image](https://github.com/user-attachments/assets/5980623f-99fd-4019-94cc-4e080873d969)
-
-</div>
-
-### Map3
-
-<div align="center">
-  
-![Image](https://github.com/user-attachments/assets/059f3ffa-e45a-46a4-9ccb-8d6c326a9721)
+![Main gif](docs/mockups/xdefense.gif)
 
 </div>
 
 You can read more about our game [here](/docs/README.md)
+
+To see more images/gifs [here](/docs/moreImagesAndGifs.md)
 
 <div align="center">
   <img width="1155" height="25" alt="Image" src="https://github.com/user-attachments/assets/b54d44ce-4add-4102-8e65-1cd1d0909b51" />
