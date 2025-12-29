@@ -62,20 +62,20 @@ public class Tower extends Element {
         return attackSpeedLevel;
     }
 
-    public boolean canUpgrade(UpgradeType u) {
+    public boolean canUpgrade(UpgradeType upgrade) {
         int max = type.getUpgrades().maxLevel();
-        return (u == UpgradeType.DAMAGE ? damageLevel : attackSpeedLevel) < max;
+        return (upgrade == UpgradeType.DAMAGE ? damageLevel : attackSpeedLevel) < max;
     }
 
-    public int getNextUpgradeCost(UpgradeType u) {
-        if (!canUpgrade(u)) return -1;
-        int nextLevel = (u == UpgradeType.DAMAGE ? damageLevel : attackSpeedLevel) + 1;
-        return type.getUpgrades().cost(u, nextLevel);
+    public int getNextUpgradeCost(UpgradeType upgrade) {
+        if (!canUpgrade(upgrade)) return -1;
+        int nextLevel = (upgrade == UpgradeType.DAMAGE ? damageLevel : attackSpeedLevel) + 1;
+        return type.getUpgrades().cost(upgrade, nextLevel);
     }
 
-    public boolean applyUpgrade(UpgradeType u) {
-        if (!canUpgrade(u)) return false;
-        if (u == UpgradeType.DAMAGE) damageLevel++;
+    public boolean applyUpgrade(UpgradeType upgrade) {
+        if (!canUpgrade(upgrade)) return false;
+        if (upgrade == UpgradeType.DAMAGE) damageLevel++;
         else attackSpeedLevel++;
         return true;
     }
