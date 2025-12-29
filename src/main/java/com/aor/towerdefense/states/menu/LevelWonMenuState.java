@@ -1,10 +1,12 @@
-package com.aor.towerdefense.states;
+package com.aor.towerdefense.states.menu;
 
 import com.aor.towerdefense.audio.AudioService;
 import com.aor.towerdefense.controller.menu.EndMenuController;
 import com.aor.towerdefense.gui.widgets.Button;
 import com.aor.towerdefense.gui.GUI;
 import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.states.Navigator;
+import com.aor.towerdefense.states.StateWithButtons;
 import com.aor.towerdefense.viewer.Color;
 import com.aor.towerdefense.viewer.menu.LevelWonMenuViewer;
 import com.aor.towerdefense.viewer.menu.MenuImages;

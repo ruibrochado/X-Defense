@@ -1,5 +1,6 @@
 package com.aor.towerdefense.gui;
 
+import com.aor.towerdefense.gui.input.MouseClickListener;
 import com.googlecode.lanterna.TerminalPosition;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextCharacter;
