@@ -1,5 +1,6 @@
-package com.aor.towerdefense.gui;
+package com.aor.towerdefense.gui.widgets;
 
+import com.aor.towerdefense.gui.GUI;
 import com.aor.towerdefense.model.Position;
 import com.aor.towerdefense.viewer.Color;
 

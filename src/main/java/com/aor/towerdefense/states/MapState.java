@@ -2,7 +2,7 @@ package com.aor.towerdefense.states;
 
 import com.aor.towerdefense.audio.AudioService;
 import com.aor.towerdefense.controller.MapController;
-import com.aor.towerdefense.gui.Button;
+import com.aor.towerdefense.gui.widgets.Button;
 import com.aor.towerdefense.gui.GUI;
 import com.aor.towerdefense.model.FrameResult;
 import com.aor.towerdefense.model.GameSession;
@@ -14,6 +14,8 @@ import com.aor.towerdefense.model.tower.Tower;
 import com.aor.towerdefense.model.tower.TowerFactory;
 import com.aor.towerdefense.model.tower.TowerType;
 import com.aor.towerdefense.model.tower.upgrade.UpgradeType;
+import com.aor.towerdefense.states.menu.GameOverMenuState;
+import com.aor.towerdefense.states.menu.PauseMenuState;
 import com.aor.towerdefense.viewer.Color;
 import com.aor.towerdefense.viewer.game.*;
 
