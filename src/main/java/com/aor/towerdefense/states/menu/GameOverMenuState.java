@@ -1,7 +1,8 @@
 package com.aor.towerdefense.states;
 
 import com.aor.towerdefense.audio.AudioService;
-import com.aor.towerdefense.gui.Button;
+import com.aor.towerdefense.controller.menu.EndMenuController;
+import com.aor.towerdefense.gui.widgets.Button;
 import com.aor.towerdefense.gui.GUI;
 import com.aor.towerdefense.model.Position;
 import com.aor.towerdefense.viewer.Color;
@@ -12,6 +13,7 @@ import java.io.IOException;
 
 public class GameOverMenuState extends StateWithButtons {
     private final GameOverMenuViewer viewer;
+    private final EndMenuController controller;
 
     public GameOverMenuState(GUI gui, Navigator navigator, AudioService audio) {
         super(gui, navigator, audio);
@@ -22,19 +24,19 @@ public class GameOverMenuState extends StateWithButtons {
             throw new RuntimeException("Error loading final menu image", e);
         }
 
-        //when everything is created/done, initialize buttons
+        this.controller = new EndMenuController(gui, navigator, audio);
         initButtons();
     }
 
     @Override
     protected void setupButtons() {
         Button playBtn = new Button(new Position(40, 21), "PLAY AGAIN", () -> {
-            navigator.changeState(new ChooseMapMenuState(gui, navigator, audio));
+            controller.onBackToMapSelect();
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(playBtn);
 
         Button quitBtn = new Button(new Position(43, 24), "QUIT", () -> {
-            navigator.quit();
+            controller.onQuit();
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(quitBtn);
     }
@@ -42,15 +44,5 @@ public class GameOverMenuState extends StateWithButtons {
     @Override
     protected void drawBackground() throws IOException {
         viewer.draw(gui);
-    }
-
-    @Override
-    public void keyPressed(GUI.ACTION action) {
-
-        //temporary implementation
-        switch (action) {
-            default -> {
-            }
-        }
     }
 }

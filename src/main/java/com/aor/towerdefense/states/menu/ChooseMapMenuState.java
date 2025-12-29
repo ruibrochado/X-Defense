@@ -1,7 +1,8 @@
 package com.aor.towerdefense.states;
 
 import com.aor.towerdefense.audio.AudioService;
-import com.aor.towerdefense.gui.Button;
+import com.aor.towerdefense.controller.menu.ChooseMapMenuController;
+import com.aor.towerdefense.gui.widgets.Button;
 import com.aor.towerdefense.gui.GUI;
 import com.aor.towerdefense.model.Position;
 import com.aor.towerdefense.model.map.MapNumber;
@@ -12,11 +13,12 @@ import java.io.IOException;
 
 public class ChooseMapMenuState extends StateWithButtons {
     private final ChooseMapMenuViewer viewer;
+    private final ChooseMapMenuController controller;
 
     public ChooseMapMenuState(GUI gui, Navigator navigator, AudioService audio) {
         super(gui, navigator, audio);
         this.viewer = new ChooseMapMenuViewer(gui);
-
+        this.controller = new ChooseMapMenuController(navigator);
         initButtons();
     }
 
@@ -42,22 +44,16 @@ public class ChooseMapMenuState extends StateWithButtons {
     }
 
     private Button makeMapButton(Position pos, MapNumber map, String label) {
-        boolean done = navigator.isMapCompleted(map);
+        boolean done = controller.isCompleted(map);
 
         String text = (done ? "[X] " : "[ ] ") + label;
         Color textColor = done ? Color.GREEN : Color.WHITE;
 
-        return new Button(pos, text, () -> navigator.startMap(map), textColor, Color.BLACK);
+        return new Button(pos, text, () -> controller.onSelectMap(map), textColor, Color.BLACK);
     }
 
     @Override
     protected void drawBackground() throws IOException {
         viewer.draw();
-    }
-
-    @Override
-    public void keyPressed(GUI.ACTION action) {
-        switch (action) {
-        }
     }
 }

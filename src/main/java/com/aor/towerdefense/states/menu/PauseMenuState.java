@@ -1,9 +1,10 @@
 package com.aor.towerdefense.states;
 
 import com.aor.towerdefense.audio.AudioService;
-import com.aor.towerdefense.gui.Button;
+import com.aor.towerdefense.controller.menu.PauseMenuController;
+import com.aor.towerdefense.gui.widgets.Button;
 import com.aor.towerdefense.gui.GUI;
-import com.aor.towerdefense.gui.MouseClickListener;
+import com.aor.towerdefense.gui.input.MouseClickListener;
 import com.aor.towerdefense.model.Position;
 import com.aor.towerdefense.viewer.Color;
 import com.aor.towerdefense.viewer.menu.MenuImages;
@@ -13,6 +14,7 @@ import java.io.IOException;
 
 public class PauseMenuState extends StateWithButtons implements MouseClickListener {
     private final PauseMenuViewer viewer;
+    private final PauseMenuController controller;
 
     public PauseMenuState(GUI gui, Navigator navigator, AudioService audio) {
         super(gui, navigator, audio);
@@ -23,7 +25,7 @@ public class PauseMenuState extends StateWithButtons implements MouseClickListen
             throw new RuntimeException("Error loading final menu image", e);
         }
 
-        //when everything is created/done, initialize buttons
+        this.controller = new PauseMenuController(gui, navigator, audio);
         initButtons();
     }
 
@@ -31,25 +33,25 @@ public class PauseMenuState extends StateWithButtons implements MouseClickListen
     protected void setupButtons() {
         //resume game
         Button resumegameBtn = new Button(new Position(40, 18), "RESUME LEVEL", () -> {
-            navigator.popState();
+            controller.onResume();
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(resumegameBtn);
 
         //change map
         Button changemapBtn = new Button(new Position(40, 21), "RESTART/CHANGE MAP", () -> {
-            navigator.changeState(new ChooseMapMenuState(gui, navigator, audio));
+            controller.onRestartOrChangeMap();
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(changemapBtn);
 
         //options
         Button optionsBtn = new Button(new Position(40, 24), "OPTIONS", () -> {
-            navigator.pushState(new OptionsMenuState(gui, navigator, audio));
+            controller.onOptions();
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(optionsBtn);
 
         //exit game
         Button exitgameBtn = new Button(new Position(40, 27), "EXIT GAME", () -> {
-            navigator.quit();
+            controller.onQuit();
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(exitgameBtn);
     }
@@ -59,21 +61,9 @@ public class PauseMenuState extends StateWithButtons implements MouseClickListen
         viewer.draw(gui);
     }
 
-    /*
-    @Override
-    public void onMouseClick(Position mousePosition) {
-        handleButtonsClick(mousePosition);
-    }
-    */
-
     @Override
     public void keyPressed(GUI.ACTION action) {
-
-        //temporary implementation
-        switch (action) {
-            case PAUSE -> navigator.popState();
-            default -> {
-            }
-        }
+        if (action == GUI.ACTION.PAUSE) controller.onResume();
     }
+
 }
