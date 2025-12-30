@@ -1,16 +1,26 @@
 package com.aor.towerdefense.gui;
 
+import com.aor.towerdefense.gui.input.MouseClickListener;
 import com.aor.towerdefense.model.Position;
 import com.aor.towerdefense.viewer.Color;
+import com.googlecode.lanterna.TerminalPosition;
+import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.TextCharacter;
+import com.googlecode.lanterna.TextColor;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.input.KeyStroke;
 import com.googlecode.lanterna.input.KeyType;
 import com.googlecode.lanterna.screen.Screen;
+import com.googlecode.lanterna.terminal.swing.AWTTerminalFrame;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.awt.*;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
 import java.io.IOException;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
@@ -22,6 +32,26 @@ public class LanternaGUITest {
     private Screen screen;
     private TextGraphics graphics;
     private LanternaGUI gui;
+
+    private static void setField(Object target, String name, Object value) {
+        try {
+            Field f = target.getClass().getDeclaredField(name);
+            f.setAccessible(true);
+            f.set(target, value);
+        } catch (Exception e) {
+            throw new AssertionError(e);
+        }
+    }
+
+    private static void invokeSetupMouseListener(LanternaGUI gui) {
+        try {
+            Method m = LanternaGUI.class.getDeclaredMethod("setupMouseListener");
+            m.setAccessible(true);
+            m.invoke(gui);
+        } catch (Exception e) {
+            throw new AssertionError(e);
+        }
+    }
 
     @BeforeEach
     public void setUp() {
@@ -118,7 +148,7 @@ public class LanternaGUITest {
 
         when(screen.pollInput())
                 .thenReturn(escape)  // PAUSE
-                .thenReturn(eof)     // NONE (no mapping in your code)
+                .thenReturn(eof)     // NONE
                 .thenReturn(qKey)    // NONE
                 .thenReturn(oneKey)  // NONE
                 .thenReturn(xKey)    // CANCEL_TOWER
@@ -133,4 +163,138 @@ public class LanternaGUITest {
 
         verify(screen, times(6)).pollInput();
     }
+
+    @Test
+    public void drawChar_setsBackgroundColorWhenBackCharacterExists() throws Exception {
+        Position position = new Position(75, 15);
+
+        TextColor bg = new TextColor.RGB(1, 2, 3);
+        TextCharacter back = new TextCharacter(' ', TextColor.ANSI.WHITE, bg);
+
+        when(screen.getBackCharacter(eq(new TerminalPosition(75, 15)))).thenReturn(back);
+
+        gui.drawChar(position, 'X', Color.RED);
+
+        verify(graphics).setBackgroundColor(eq(bg));
+        verify(graphics).setForegroundColor(Color.RED.toTextColor());
+        verify(graphics).putString(75, 15, "X");
+    }
+
+    @Test
+    public void drawChar_doesNotSetBackgroundColorWhenBackCharacterIsNull() throws Exception {
+        Position position = new Position(75, 15);
+
+        when(screen.getBackCharacter(eq(new TerminalPosition(75, 15)))).thenReturn(null);
+
+        gui.drawChar(position, 'X', Color.RED);
+
+        verify(graphics, never()).setBackgroundColor(any(TextColor.class));
+        verify(graphics).setForegroundColor(Color.RED.toTextColor());
+        verify(graphics).putString(75, 15, "X");
+    }
+
+    @Test
+    public void drawButton_drawsRectangleAndTextWithPadding() throws IOException {
+        Position pos = new Position(20, 10);
+
+        gui.drawButton(pos, "OK", false, Color.WHITE, Color.BLACK);
+
+        verify(graphics).fillRectangle(
+                eq(new TerminalPosition(20, 10)),
+                eq(new TerminalSize(4, 1)),
+                eq(' ')
+        );
+
+        verify(graphics).putString(21, 10, "OK");
+    }
+
+    @Test
+    void mouseClickIsTranslatedToCellCoordinatesAndDelegated() {
+        Screen screen = mock(Screen.class);
+        TextGraphics graphics = mock(TextGraphics.class);
+
+        LanternaGUI gui = new LanternaGUI(screen, graphics, 80, 25);
+
+        AWTTerminalFrame terminal = mock(AWTTerminalFrame.class);
+        Component component = mock(Component.class);
+
+        when(terminal.getComponent(0)).thenReturn(component);
+        when(terminal.getTerminalSize()).thenReturn(new TerminalSize(10, 5));
+
+        when(component.getWidth()).thenReturn(100);
+        when(component.getHeight()).thenReturn(50);
+
+        when(component.getLocationOnScreen()).thenReturn(new Point(0, 0));
+
+        MouseClickListener listener = mock(MouseClickListener.class);
+        gui.setMouseClickListener(listener);
+
+        setField(gui, "terminal", terminal);
+        invokeSetupMouseListener(gui);
+
+        var cap = org.mockito.ArgumentCaptor.forClass(MouseListener.class);
+        verify(component).addMouseListener(cap.capture());
+
+        MouseListener registered = cap.getValue();
+
+        MouseEvent ev = new MouseEvent(
+                component,
+                MouseEvent.MOUSE_CLICKED,
+                System.currentTimeMillis(),
+                0,
+                25,
+                35,
+                1,
+                false,
+                MouseEvent.BUTTON1
+        );
+
+        registered.mouseClicked(ev);
+
+        verify(listener).onMouseClick(new Position(2, 3));
+    }
+
+    @Test
+    void nonLeftClickDoesNotCallListener() {
+        Screen screen = mock(Screen.class);
+        TextGraphics graphics = mock(TextGraphics.class);
+        LanternaGUI gui = new LanternaGUI(screen, graphics, 80, 25);
+
+        AWTTerminalFrame terminal = mock(AWTTerminalFrame.class);
+        Component component = mock(Component.class);
+
+        when(terminal.getComponent(0)).thenReturn(component);
+        when(terminal.getTerminalSize()).thenReturn(new TerminalSize(10, 5));
+
+        when(component.getWidth()).thenReturn(100);
+        when(component.getHeight()).thenReturn(50);
+
+        when(component.getLocationOnScreen()).thenReturn(new Point(0, 0));
+
+        MouseClickListener listener = mock(MouseClickListener.class);
+        gui.setMouseClickListener(listener);
+
+        setField(gui, "terminal", terminal);
+        invokeSetupMouseListener(gui);
+
+        var cap = org.mockito.ArgumentCaptor.forClass(MouseListener.class);
+        verify(component).addMouseListener(cap.capture());
+
+        MouseEvent ev = new MouseEvent(
+                component,
+                MouseEvent.MOUSE_CLICKED,
+                System.currentTimeMillis(),
+                0,
+                25,
+                35,
+                1,
+                false,
+                MouseEvent.BUTTON3
+        );
+
+        cap.getValue().mouseClicked(ev);
+
+        verifyNoInteractions(listener);
+    }
+
 }
