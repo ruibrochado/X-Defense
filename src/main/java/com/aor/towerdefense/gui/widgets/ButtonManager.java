@@ -8,28 +8,28 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * controla todos butões, deteta quando são ativados e dá run no onClick dos mesmos
+ * controls all buttons, detects when they've been activated and runs their onClick runnable
  */
 public class ButtonManager {
-    private final List<Button> buttons = new ArrayList<>(); // lista de todos os botões
-    private Button activeButton = null; // se != null guarda a informação do botão que vai ser usado no próximo click
+    private final List<Button> buttons = new ArrayList<>(); // list of all buttons
+    private Button activeButton = null; // if != null stores the button information that will be used in the next click
 
     public void addButton(Button button) {
         buttons.add(button);
     }
 
     /**
-     * ativar os onClicks
+     * activates onClicks
      */
     public void handleMouseClick(Position clickPos) {
-        // verificar se o click foi num botão
+        // verifies if the click was inside a button
         for (Button button : buttons) {
             if (button.contains(clickPos)) {
-                // desativa o botão anterior
+                // deactivates the previous button
                 if (activeButton != null && activeButton != button) {
                     activeButton.setActive(false);
                 }
-                // ativa o novo botão
+                // activates the new button
                 button.setActive(true);
                 activeButton = button;
                 button.click();
@@ -42,9 +42,6 @@ public class ButtonManager {
         }
     }
 
-    /**
-     * draw a todos os botões
-     */
     public void drawButtons(GUI gui) throws IOException {
         for (Button button : buttons) {
             button.draw(gui);

@@ -65,7 +65,7 @@ public class MapController {
                 placingType = null;
                 preview = null;
                 invalidFlashUntilMs = 0;
-                selectedTower = null; // garante que não fica overlay de seleção
+                selectedTower = null; // assures you can't select more than one tower type at a time
             } else {
                 invalidFlashUntilMs = nowMS + INVALID_FLASH_DURATION_MS;
 

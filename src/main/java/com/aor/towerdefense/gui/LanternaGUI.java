@@ -82,14 +82,6 @@ public class LanternaGUI implements GUI {
     @Override
     public void drawButton(Position position, String text, boolean isActive, Color textColor, Color bgColor) {
         int buttonWidth = text.length() + 2;
-        /*quando souber como pintar separadamente o botao ativo volto a implementar
-        if (isActive) {
-            bgColor = Color.GREEN;
-            textColor = Color.WHITE;
-        }
-        */
-
-
         drawRectangle(position, buttonWidth, 1, bgColor);
         drawText(new Position(position.getX() + 1, position.getY()), text, textColor, bgColor);
     }

@@ -33,23 +33,19 @@ public class Arena {
     }
 
     public void cleanupAndComputeFrameResult() {
-        damageTakenThisFrame = 0; // dá "reset" ao contador de dano do frame
-        coinsEarnedThisFrame = 0; // dá "reset" ao contador de moedas do frame
+        damageTakenThisFrame = 0; // resets the damage counter for this frame
+        coinsEarnedThisFrame = 0; // resets the coin counter for this frame
 
-        // remove se o inimigo:
         enemies.removeIf(enemy -> {
-            //já chegou ao fim e deu dano
             if (enemy.hasReachedEnd()) {
-                damageTakenThisFrame += enemy.getHealth(); // inimigo dá dano
-                return true; // remove o inimigo da lista
+                damageTakenThisFrame += enemy.getHealth();
+                return true;
             }
-            //já morreu
             if (enemy.isDead()) {
-                //adicionar moedas
                 coinsEarnedThisFrame += enemy.getType().getReward();
-                return true; //remove da lista
+                return true;
             }
-            return false; // mantém inimigo
+            return false;
         });
     }
 
