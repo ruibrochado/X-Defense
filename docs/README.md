@@ -120,6 +120,25 @@ Consequences of using this pattern:
 
 ## Code Smells
 
+After a careful re-analysis of the final codebase, we identified a small number of code smells that reflect trade-offs made during development and time constraints. While the overall architecture follows a clear separation of concerns, the following aspects could be improved with additional refactoring time:
+
+### God Class (GameManager)
+
+The GameManager class concentrates several responsibilities related to application flow control, including state transitions, input delegation, and global coordination of the game loop. This centralization makes the class harder to extend and reason about, as changes to input handling or state activation logic tend to impact the same class. 
+
+**Possible solution:** introducing a more explicit state interface (e.g., exposing input listeners polymorphically) and reducing the need for type checks inside the manager.
+
+### Mixed UI and Game Logic in Controllers
+
+The MapController is responsible not only for translating user input into game actions (such as tower placement and upgrades), but also for managing user-facing feedback, including UI messages and time-based visual effects (e.g., invalid placement flashes). This leads to a controller that mixes decision logic with presentation concerns, increasing coupling between the controller and the UI. 
+
+**Possible solution:** separate UI feedback into a dedicated model or event-based mechanism, allowing the controller to remain focused solely on gameplay decisions.
+
+### Hardcoded Game Configuration (Waves and Maps)
+
+Several core gameplay parameters are hardcoded directly into the codebase, particularly in WaveManager, where enemy compositions, spawn intervals, and wave structures are defined using fixed values and conditional logic per map. While acceptable for a limited-scope project, this reduces flexibility and makes balancing changes more error-prone. 
+
+**Possible solution:** create a data-driven approach (e.g., external configuration files or dedicated configuration classes) would improve maintainability and scalability without altering core game logic.
 
 ## Testing
 
@@ -139,6 +158,7 @@ Consequences of using this pattern:
 - Gonçalo Pacheco: 34%
 - Ricardo Alves: 33%
 - Rui Brochado: 33%
+
 
 
 
