@@ -19,7 +19,7 @@
 
 <div align="center">
   
-![Main gif](docs/mockups/xdefense.gif)
+![Main gif](docs/images/maingameplay.gif)
 
 </div>
 
