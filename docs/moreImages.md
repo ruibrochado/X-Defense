@@ -71,6 +71,14 @@
 
 </div>
 
+### Final Menu
+
+<div align="center">
+  
+![Image](images/finalmenu.png)
+
+</div>
+
 ## Mockups
 
 ### Initial Menu
