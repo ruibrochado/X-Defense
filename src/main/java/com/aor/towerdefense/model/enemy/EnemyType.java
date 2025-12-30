@@ -16,10 +16,6 @@ public enum EnemyType {
     }
 
     // Getters
-    public int getSpeed() {
-        return speed;
-    }
-
     public int getMaxHealth() {
         return maxHealth;
     }

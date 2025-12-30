@@ -18,7 +18,7 @@ public class Enemy extends Element {
 
     public Enemy(EnemyType type, List<Position> path) {
         //Obtém ou cria(se for o primeiro a fazer isto) o caminho completo
-        super(path.get(0).getX(), path.get(0).getY());
+        super(path.getFirst().getX(), path.getFirst().getY());
 
         this.type = type;
         this.health = type.getMaxHealth();

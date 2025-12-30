@@ -80,26 +80,26 @@ public class MapController {
         selectedTower = session.getTowerAt(p);
     }
 
-    public boolean upgradeSelected(UpgradeType type, long nowMS) {
-        if (selectedTower == null) return false;
-        if (!session.isBetweenWaves()) return false;
-        if (!selectedTower.canUpgrade(type)) return false;
+    public void upgradeSelected(UpgradeType type, long nowMS) {
+        if (selectedTower == null) return;
+        if (!session.isBetweenWaves()) return;
+        if (!selectedTower.canUpgrade(type)) return;
 
         int cost = selectedTower.getNextUpgradeCost(type);
         if (cost > session.getCoins()) {
             flashMessage("NO COINS", nowMS);
-            return false;
+            return;
         }
 
-        return session.upgradeTower(selectedTower, type);
+        session.upgradeTower(selectedTower, type);
     }
 
-    public boolean upgradeSelectedDamage(long nowMS) {
-        return upgradeSelected(UpgradeType.DAMAGE, nowMS);
+    public void upgradeSelectedDamage(long nowMS) {
+        upgradeSelected(UpgradeType.DAMAGE, nowMS);
     }
 
-    public boolean upgradeSelectedAttackSpeed(long nowMS) {
-        return upgradeSelected(UpgradeType.ATTACK_SPEED, nowMS);
+    public void upgradeSelectedAttackSpeed(long nowMS) {
+        upgradeSelected(UpgradeType.ATTACK_SPEED, nowMS);
     }
 
     public boolean isInvalidFlashActive(long nowMS) {
@@ -112,8 +112,8 @@ public class MapController {
         return phase == 0;
     }
 
-    public boolean startWave() {
-        return session.startNextWave();
+    public void startWave() {
+        session.startNextWave();
     }
 
     private void flashMessage(String msg, long nowMS) {
