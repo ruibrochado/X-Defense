@@ -43,15 +43,13 @@ public class MapModel {
                 break;
         }
 
+        assert sprite != null;
         buildable = new boolean[sprite.getHeight()][sprite.getWidth()];
         for (int y = 0; y < sprite.getHeight(); y++) {
             for (int x = 0; x < sprite.getWidth(); x++) {
                 int argb = sprite.getRGB(x, y);
 
                 int alpha = (argb >> 24) & 0xFF;
-                int red = (argb >> 16) & 0xFF;
-                int green = (argb >> 8) & 0xFF;
-                int blue = argb & 0xFF;
 
                 if (alpha == 0) {
                     buildable[y][x] = false;
