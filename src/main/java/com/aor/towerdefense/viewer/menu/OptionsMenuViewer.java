@@ -9,7 +9,6 @@ import java.io.IOException;
 
 public class OptionsMenuViewer {
     private final Position origin;
-    private MenuImages currentMenu;
     private SpriteViewer spriteViewer;
 
     public OptionsMenuViewer(MenuImages optionsMenu, Position origin) throws IOException {
@@ -18,13 +17,9 @@ public class OptionsMenuViewer {
     }
 
     public void setMenu(MenuImages newMenu) throws IOException {
-        this.currentMenu = newMenu;
         this.spriteViewer = new SpriteViewer(newMenu.getResourcePath(), origin);
     }
 
-    public MenuImages getCurrentMap() {
-        return currentMenu;
-    }
 
     public void draw(GUI gui) {
         spriteViewer.draw(gui);
