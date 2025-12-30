@@ -19,7 +19,7 @@
 
 <div align="center">
   
-![Main gif](docs/images/maingame.gif)
+![Main gif](docs/images/maingameplay.gif)
 
 </div>
 
