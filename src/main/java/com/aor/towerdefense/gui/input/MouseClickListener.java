@@ -1,4 +1,4 @@
-package com.aor.towerdefense.gui;
+package com.aor.towerdefense.gui.input;
 
 import com.aor.towerdefense.model.Position;
 

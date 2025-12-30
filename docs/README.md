@@ -120,23 +120,78 @@ Consequences of using this pattern:
 
 ## Code Smells
 
+After a careful re-analysis of the final codebase, we identified a small number of code smells that reflect trade-offs made during development and time constraints. While the overall architecture follows a clear separation of concerns, the following aspects could be improved with additional refactoring time:
+
+### God Class (GameManager)
+
+The GameManager class concentrates several responsibilities related to application flow control, including state transitions, input delegation, and global coordination of the game loop. This centralization makes the class harder to extend and reason about, as changes to input handling or state activation logic tend to impact the same class. 
+
+**Possible solution:** introducing a more explicit state interface (e.g., exposing input listeners polymorphically) and reducing the need for type checks inside the manager.
+
+### Mixed UI and Game Logic in Controllers
+
+The MapController is responsible not only for translating user input into game actions (such as tower placement and upgrades), but also for managing user-facing feedback, including UI messages and time-based visual effects (e.g., invalid placement flashes). This leads to a controller that mixes decision logic with presentation concerns, increasing coupling between the controller and the UI. 
+
+**Possible solution:** separate UI feedback into a dedicated model or event-based mechanism, allowing the controller to remain focused solely on gameplay decisions.
+
+### Hardcoded Game Configuration (Waves and Maps)
+
+Several core gameplay parameters are hardcoded directly into the codebase, particularly in WaveManager, where enemy compositions, spawn intervals, and wave structures are defined using fixed values and conditional logic per map. While acceptable for a limited-scope project, this reduces flexibility and makes balancing changes more error-prone. 
+
+**Possible solution:** create a data-driven approach (e.g., external configuration files or dedicated configuration classes) would improve maintainability and scalability without altering core game logic.
 
 ## Testing
 
 
 ## General Structure
 
+### High-Level Architecture UML
+
 <div align="center">
 
-![Image](https://github.com/user-attachments/assets/2872478d-fc4a-447f-b6ef-0869970cab25)
+![Image](images/XDefenseUML_HIGHLEVEL.png)
 
 </div>
+
+#### UML Color Legend
+
+**Red — Core Model (Domain Logic)**
+Represents the core game entities and rules, such as towers, enemies, waves, arena, map model, positions, and game session. These classes encapsulate gameplay logic and are independent from rendering and input frameworks.
+
+**Pink — Strategy Pattern (Behavioral Logic)**
+Represents strategy interfaces and concrete strategy implementations, such as tower attack strategies and pathfinding strategies. These classes encapsulate interchangeable algorithms and behaviors selected at runtime.
+
+**Yellow — Enumerations (Configuration & Types)**
+Represents enums used to define fixed sets of values, such as enemy types, tower types, upgrade types, and map identifiers.
+
+**Green — State Pattern (Application Flow)**
+Represents application states and state-related classes (menus, gameplay, pause, win/lose screens). Each state controls behavior, input handling, and screen coordination for a specific phase of the game.
+
+**Purple — Controllers**
+Represents controller classes responsible for translating user input into game actions and coordinating interactions between the UI and the game model, without performing rendering.
+
+**Blue — Viewers / GUI Layer**
+Represents rendering and UI-related classes, including GUI abstractions and viewer classes responsible for drawing the game state on screen.
+
+**Gray — Routing**
+Represents auxiliary infrastructure components, such as routing logic.
+
+Patterns that are properties of a class (Singleton) or method structure (Template Method) are annotated using UML stereotypes (<<Singleton> and <<template>>) instead of a dedicated color.
+
+### Detailed Class UML Diagram
 
 ## Self-Evaluation
 
 - Gonçalo Pacheco: 34%
 - Ricardo Alves: 33%
 - Rui Brochado: 33%
+
+<div align="center">
+  <img width="1155" height="25" alt="Image" src="https://github.com/user-attachments/assets/b54d44ce-4add-4102-8e65-1cd1d0909b51" />
+</div>
+
+
+
 
 
 

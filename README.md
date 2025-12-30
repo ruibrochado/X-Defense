@@ -4,7 +4,11 @@
 
 # LDTS_t08-g02: X Defense
 
-> X Defense is a strategic tower defense game where you gather coins and upgrade your towers to stop waves of enemies from reaching the end of the path.
+> **X Defense** is a strategic tower defense game where you defend your base from consecutive waves of enemies.
+>
+> Depending on the selected map, enemies either follow a fixed route across the arena (Maps 1 and 2) or take a more unpredictable path (Map 3), which forces you to adapt your placements instead of relying on a single "best" setup. The game features four enemy types (Red, Blue, Green and Yellow), each with different speed, health and coin rewards, so each wave can require a different approach. You can build your defense using three tower types (Close-range, Long-range and AoE) and preview each tower´s attack range before placing it, making positioning a key part of success. By defeating enemies, you earn coins that can be spent to upgrade towers, improving attack speed and damage to handle stronger enemies and larger waves. 
+>
+>  Strategy comes from choosing the right tower types, placing them to maximize coverage under different path behaviors, and managing your coins efficiently as difficult increases across maps and waves. 
 
 ### project developed by:
 - **Gonçalo Pacheco** (up202405159)

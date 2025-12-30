@@ -1,9 +1,12 @@
-package com.aor.towerdefense.states;
+package com.aor.towerdefense.states.menu;
 
 import com.aor.towerdefense.audio.AudioService;
-import com.aor.towerdefense.gui.Button;
+import com.aor.towerdefense.controller.menu.OptionsMenuController;
+import com.aor.towerdefense.gui.widgets.Button;
 import com.aor.towerdefense.gui.GUI;
 import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.states.Navigator;
+import com.aor.towerdefense.states.StateWithButtons;
 import com.aor.towerdefense.viewer.Color;
 import com.aor.towerdefense.viewer.menu.MenuImages;
 import com.aor.towerdefense.viewer.menu.OptionsMenuViewer;
@@ -12,7 +15,7 @@ import java.io.IOException;
 
 public class OptionsMenuState extends StateWithButtons {
     private final OptionsMenuViewer viewer;
-    private int volume;
+    private final OptionsMenuController volume;
 
     public OptionsMenuState(GUI gui, Navigator navigator, AudioService audio) {
         super(gui, navigator, audio);
@@ -23,9 +26,7 @@ public class OptionsMenuState extends StateWithButtons {
             throw new RuntimeException("Error loading final menu image", e);
         }
 
-        this.volume = audio.getVolume();
-
-        //when everything is created/done, initialize buttons
+        this.volume = new OptionsMenuController(audio);
         initButtons();
     }
 
@@ -39,13 +40,13 @@ public class OptionsMenuState extends StateWithButtons {
 
         //volume down
         Button volumedownBtn = new Button(new Position(35, 22), "-", () -> {
-            setVolume(volume - 1);
+            volume.decrease();
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(volumedownBtn);
 
         //volume up
         Button volumeupBtn = new Button(new Position(54, 22), "+", () -> {
-            setVolume(volume + 1);
+            volume.increase();
         }, Color.WHITE, Color.BLACK);
         buttonManager.addButton(volumeupBtn);
     }
@@ -53,19 +54,6 @@ public class OptionsMenuState extends StateWithButtons {
     @Override
     protected void drawBackground() throws IOException {
         viewer.draw(gui);
-        viewer.drawVolumeBar(gui, volume);
-    }
-
-    @Override
-    public void keyPressed(GUI.ACTION action) {
-        switch (action) {
-            default -> {
-            }
-        }
-    }
-
-    private void setVolume(int newVolume) {
-        volume = Math.max(0, Math.min(100, newVolume));
-        audio.setVolume(volume);
+        viewer.drawVolumeBar(gui, volume.getVolume());
     }
 }

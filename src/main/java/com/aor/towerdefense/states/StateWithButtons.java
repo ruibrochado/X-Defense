@@ -1,9 +1,9 @@
 package com.aor.towerdefense.states;
 
 import com.aor.towerdefense.audio.AudioService;
-import com.aor.towerdefense.gui.ButtonManager;
+import com.aor.towerdefense.gui.widgets.ButtonManager;
 import com.aor.towerdefense.gui.GUI;
-import com.aor.towerdefense.gui.MouseClickListener;
+import com.aor.towerdefense.gui.input.MouseClickListener;
 import com.aor.towerdefense.model.Position;
 
 import java.io.IOException;

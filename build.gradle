@@ -12,17 +12,7 @@ repositories {
 }
 pitest {
     junit5PluginVersion = '1.2.0'
-    targetClasses = ['com.aor.towerdefense.model.*',
-                     'com.aor.towerdefense.controller.*'
-    ]
-    excludedClasses = [
-            'com.aor.towerdefense.gui.*',
-            'com.aor.towerdefense.viewer.*',
-            'com.aor.towerdefense.audio.*',
-            'com.aor.towerdefense.states.*',
-            'com.aor.towerdefense.Application*',
-            'com.aor.towerdefense.Game*'
-    ]
+    targetClasses = ['com.aor.towerdefense.*']
 }
 
 dependencies {
