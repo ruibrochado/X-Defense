@@ -8,9 +8,9 @@ import java.io.IOException;
 
 public class Button {
     private final Position position;
-    private final Runnable onClick;   // código a correr quando clicas no botão
+    private final Runnable onClick;   // code that runs when you click the button
     private String text;
-    private boolean isActive = false; // este botão foi clicado?
+    private boolean isActive = false; // has this button been clicked?
     private boolean visible = true;
     private boolean enabled = true;
     private final Color textColor;

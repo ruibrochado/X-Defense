@@ -21,7 +21,6 @@ public abstract class StateWithButtons implements GameState, MouseClickListener 
         this.audio = audio;
     }
 
-    //check this!!!
     protected final void initButtons() {
         setupButtons();
     }

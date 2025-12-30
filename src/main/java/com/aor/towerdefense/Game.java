@@ -51,7 +51,7 @@ public class Game {
                 }
             }
 
-            //ajudar no debug
+            //helps in debugging
             catch (Exception e) {
                 System.err.println("CRASH DETECTED:");
                 e.printStackTrace();
