@@ -126,9 +126,11 @@ Consequences of using this pattern:
 
 ## General Structure
 
+### Low-version UML
+
 <div align="center">
 
-![Image](https://github.com/user-attachments/assets/2872478d-fc4a-447f-b6ef-0869970cab25)
+![Image](/images/XDefenseUML_HIGHLEVEL.png)
 
 </div>
 
@@ -137,6 +139,7 @@ Consequences of using this pattern:
 - Gonçalo Pacheco: 34%
 - Ricardo Alves: 33%
 - Rui Brochado: 33%
+
 
 
 
