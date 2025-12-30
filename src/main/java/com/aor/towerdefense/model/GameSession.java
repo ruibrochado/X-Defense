@@ -8,7 +8,6 @@ import com.aor.towerdefense.model.tower.TowerType;
 import com.aor.towerdefense.model.tower.upgrade.UpgradeType;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class GameSession {
@@ -64,7 +63,7 @@ public class GameSession {
     }
 
     public List<Tower> getTowersSnapshot() {
-        return Collections.unmodifiableList(new ArrayList<>(towers));
+        return List.copyOf(towers);
     }
 
     public boolean canPlaceTower(Position p, TowerType type) {
@@ -91,8 +90,8 @@ public class GameSession {
         return true;
     }
 
-    public boolean startNextWave() {
-        return waveManager.startNextWave();
+    public void startNextWave() {
+        waveManager.startNextWave();
     }
 
     public FrameResult update(long nowMs) {
@@ -136,19 +135,18 @@ public class GameSession {
         return waveManager.getCurrentWaveNumber() > 0 && !waveManager.isWaveActive();
     }
 
-    public boolean upgradeTower(Tower tower, UpgradeType upgrade) {
-        if (tower == null) return false;
-        if (!isBetweenWaves()) return false;
+    public void upgradeTower(Tower tower, UpgradeType upgrade) {
+        if (tower == null) return;
+        if (!isBetweenWaves()) return;
 
-        if (!tower.canUpgrade(upgrade)) return false;
+        if (!tower.canUpgrade(upgrade)) return;
 
         int cost = tower.getNextUpgradeCost(upgrade);
-        if (cost < 0 || coins < cost) return false;
+        if (cost < 0 || coins < cost) return;
 
         boolean ok = tower.applyUpgrade(upgrade);
         if (ok) coins -= cost;
 
-        return ok;
     }
 
 }

@@ -26,9 +26,7 @@ public class PreGameMenuState extends StateWithButtons {
 
     @Override
     protected void setupButtons() {
-        Button startBtn = new Button(new Position(40, 30), "CHOOSE MENU", () -> {
-            controller.onChooseMap();
-        }, Color.WHITE, Color.BLACK);
+        Button startBtn = new Button(new Position(40, 30), "CHOOSE MENU", controller::onChooseMap, Color.WHITE, Color.BLACK);
         buttonManager.addButton(startBtn);
     }
 

@@ -31,8 +31,7 @@ public class LanternaGUI implements GUI {
     private MouseClickListener mouseClickListener;
 
     public LanternaGUI(int width, int height) throws IOException, URISyntaxException, FontFormatException {
-        Terminal ter = createTerminal(width, height);
-        this.terminal = ter;
+        this.terminal = createTerminal(width, height);
         Screen scr = createScreen(terminal);
         this.screen = scr;
         this.graphics = scr.newTextGraphics();
@@ -194,20 +193,14 @@ public class LanternaGUI implements GUI {
         KeyType type = key.getKeyType();
         Character c = key.getCharacter();
 
-        switch (type) {
-            case Escape:
-                return ACTION.PAUSE;
-            default:
-                break;
+        if (type == KeyType.Escape) {
+            return ACTION.PAUSE;
         }
 
 
         if (c != null) {
-            switch (Character.toLowerCase(c)) {
-                case 'x':
-                    return ACTION.CANCEL_TOWER;
-                default:
-                    break;
+            if (Character.toLowerCase(c) == 'x') {
+                return ACTION.CANCEL_TOWER;
             }
         }
 

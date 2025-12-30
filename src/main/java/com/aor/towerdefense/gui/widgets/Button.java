@@ -24,36 +24,16 @@ public class Button {
         this.bgColor = bgColor;
     }
 
-    public String getText() {
-        return text;
-    }
-
     public void setText(String text) {
         this.text = text;
-    }
-
-    public boolean isVisible() {
-        return visible;
     }
 
     public void setVisible(boolean visible) {
         this.visible = visible;
     }
 
-    public boolean isEnabled() {
-        return enabled;
-    }
-
     public void setEnabled(boolean enabled) {
         this.enabled = enabled;
-    }
-
-    public Color getTextColor() {
-        return textColor;
-    }
-
-    public Color getBgColor() {
-        return bgColor;
     }
 
     //verify if clickPos is inside the button limits

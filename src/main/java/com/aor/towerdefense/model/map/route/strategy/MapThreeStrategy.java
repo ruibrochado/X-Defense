@@ -18,7 +18,6 @@ public class MapThreeStrategy implements PathStrategy {
         int choice = random.nextInt(4); // Gera 0, 1, 2 ou 3
 
         return switch (choice) {
-            case 0 -> createRoute1();
             case 1 -> createRoute2();
             case 2 -> createRoute3();
             case 3 -> createRoute4();

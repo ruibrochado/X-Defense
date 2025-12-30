@@ -22,7 +22,7 @@ public abstract class Route {
         List<Position> refPoints = defineReferencePoints();
         //adiciona o primeiro ponto
         if (!refPoints.isEmpty()) {
-            fullPath.add(refPoints.get(0));
+            fullPath.add(refPoints.getFirst());
         }
 
         // itera por todos os pontos-chave e adiciona os segmentos entre eles

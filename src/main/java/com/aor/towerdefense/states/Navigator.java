@@ -13,8 +13,6 @@ public interface Navigator {
 
     void popState();
 
-    void clearHistory();
-
     void onLevelWon(MapNumber mapNumber);
 
     void resetCampaign();
