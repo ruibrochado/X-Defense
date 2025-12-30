@@ -18,11 +18,7 @@ public class OptionsMenuController {
     }
 
     public void setVolume(int newVolume) {
-        int v = newVolume;
-        if (v < 0) v = 0;
-        if (v > 100) v = 100;
-
-        volume = v;
+        volume = Math.max(0, Math.min(100, newVolume));
         audio.setVolume(volume);
     }
 

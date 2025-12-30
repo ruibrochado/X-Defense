@@ -1,4 +1,4 @@
-package com.aor.towerdefense;
+package com.aor.towerdefense.audio;
 
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;

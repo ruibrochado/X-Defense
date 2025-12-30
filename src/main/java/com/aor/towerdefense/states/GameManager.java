@@ -25,7 +25,7 @@ public final class GameManager implements Navigator {
 
     public GameManager(GUI gui, AudioService audio) {
         this.gui = Objects.requireNonNull(gui, "gui");
-        this.audio = Objects.requireNonNull(audio, "com/aor/towerdefense/audio");
+        this.audio = Objects.requireNonNull(audio, "com/aor/towerdefense");
         resetCampaign();
         changeState(new MainMenuState(this.gui, this, this.audio));
     }
