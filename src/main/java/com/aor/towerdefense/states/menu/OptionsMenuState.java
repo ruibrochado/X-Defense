@@ -33,21 +33,15 @@ public class OptionsMenuState extends StateWithButtons {
     @Override
     protected void setupButtons() {
         //back
-        Button backBtn = new Button(new Position(43, 29), "BACK", () -> {
-            navigator.popState();
-        }, Color.WHITE, Color.BLACK);
+        Button backBtn = new Button(new Position(43, 29), "BACK", navigator::popState, Color.WHITE, Color.BLACK);
         buttonManager.addButton(backBtn);
 
         //volume down
-        Button volumedownBtn = new Button(new Position(35, 22), "-", () -> {
-            volume.decrease();
-        }, Color.WHITE, Color.BLACK);
+        Button volumedownBtn = new Button(new Position(35, 22), "-", volume::decrease, Color.WHITE, Color.BLACK);
         buttonManager.addButton(volumedownBtn);
 
         //volume up
-        Button volumeupBtn = new Button(new Position(54, 22), "+", () -> {
-            volume.increase();
-        }, Color.WHITE, Color.BLACK);
+        Button volumeupBtn = new Button(new Position(54, 22), "+", volume::increase, Color.WHITE, Color.BLACK);
         buttonManager.addButton(volumeupBtn);
     }
 

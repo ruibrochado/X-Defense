@@ -25,19 +25,13 @@ public class MainMenuState extends StateWithButtons {
 
     @Override
     protected void setupButtons() {
-        Button playBtn = new Button(new Position(40, 20), "PLAY", () -> {
-            controller.onPlay();
-        }, Color.WHITE, Color.BLACK);
+        Button playBtn = new Button(new Position(40, 20), "PLAY", controller::onPlay, Color.WHITE, Color.BLACK);
         buttonManager.addButton(playBtn);
 
-        Button optionsBtn = new Button(new Position(40, 24), "OPTIONS", () -> {
-            controller.onOptions();
-        }, Color.WHITE, Color.BLACK);
+        Button optionsBtn = new Button(new Position(40, 24), "OPTIONS", controller::onOptions, Color.WHITE, Color.BLACK);
         buttonManager.addButton(optionsBtn);
 
-        Button quitBtn = new Button(new Position(40, 28), "EXIT GAME", () -> {
-            controller.onQuit();
-        }, Color.WHITE, Color.BLACK);
+        Button quitBtn = new Button(new Position(40, 28), "EXIT GAME", controller::onQuit, Color.WHITE, Color.BLACK);
         buttonManager.addButton(quitBtn);
     }
 

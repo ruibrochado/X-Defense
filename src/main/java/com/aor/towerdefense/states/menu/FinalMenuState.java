@@ -32,14 +32,11 @@ public class FinalMenuState extends StateWithButtons {
 
     @Override
     protected void setupButtons() {
-        Button tryAgainBtn = new Button(new Position(40, 29), "TRY AGAIN", () -> {
-            controller.onResetCampaignAndBackToMapSelect();
-        }, Color.WHITE, Color.BLUE1);
+        Button tryAgainBtn = new Button(new Position(40, 29), "TRY AGAIN", controller::onResetCampaignAndBackToMapSelect
+                , Color.WHITE, Color.BLUE1);
         buttonManager.addButton(tryAgainBtn);
 
-        Button quitBtn = new Button(new Position(42, 31), "QUIT", () -> {
-            controller.onQuit();
-        }, Color.WHITE, Color.BLUE1);
+        Button quitBtn = new Button(new Position(42, 31), "QUIT", controller::onQuit, Color.WHITE, Color.BLUE1);
         buttonManager.addButton(quitBtn);
     }
 
