@@ -1,7 +1,7 @@
+package com.aor.towerdefense.viewer;
+
 import com.aor.towerdefense.gui.GUI;
 import com.aor.towerdefense.model.Position;
-import com.aor.towerdefense.viewer.menu.MenuImages;
-import com.aor.towerdefense.viewer.menu.PauseMenuViewer;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -10,14 +10,15 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.*;
 
-public class PauseMenuViewerTest {
+public class MainMenuViewerTest {
 
     @Test
-    public void testPauseMenuDrawRendersPixels() throws IOException {
+    public void testMainMenuDrawRendersPixels() throws IOException {
         GUI gui = mock(GUI.class);
+        when(gui.getWidth()).thenReturn(80);
 
-        PauseMenuViewer viewer = new PauseMenuViewer(MenuImages.PAUSE, new Position(0, 0));
-        viewer.draw(gui);
+        MainMenuViewer viewer = new MainMenuViewer(gui);
+        viewer.draw();
 
         verify(gui, atLeastOnce()).drawPixel(any(Position.class), anyInt(), anyInt(), anyInt());
         verify(gui, never()).clear();

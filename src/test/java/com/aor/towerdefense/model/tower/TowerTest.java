@@ -1,7 +1,5 @@
-import com.aor.towerdefense.model.Position;
-import com.aor.towerdefense.model.tower.Tower;
-import com.aor.towerdefense.model.tower.TowerFactory;
-import com.aor.towerdefense.model.tower.TowerType;
+package com.aor.towerdefense.model;
+
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

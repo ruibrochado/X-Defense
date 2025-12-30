@@ -1,5 +1,5 @@
-import com.aor.towerdefense.gui.GUI;
-import com.aor.towerdefense.gui.LanternaGUI;
+package com.aor.towerdefense.gui;
+
 import com.aor.towerdefense.model.Position;
 import com.aor.towerdefense.viewer.Color;
 import com.googlecode.lanterna.TextCharacter;

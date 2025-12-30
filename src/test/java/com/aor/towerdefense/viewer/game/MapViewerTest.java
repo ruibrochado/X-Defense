@@ -1,8 +1,9 @@
+package com.aor.towerdefense.viewer;
+
 import com.aor.towerdefense.gui.GUI;
 import com.aor.towerdefense.model.Position;
 import com.aor.towerdefense.model.map.MapModel;
 import com.aor.towerdefense.model.map.MapNumber;
-import com.aor.towerdefense.viewer.game.MapViewer;
 import org.junit.jupiter.api.Test;
 
 import java.awt.image.BufferedImage;

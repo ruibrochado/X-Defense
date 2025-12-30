@@ -1,4 +1,5 @@
-import com.aor.towerdefense.viewer.render.FontLoader;
+package com.aor.towerdefense.viewer;
+
 import org.junit.jupiter.api.Test;
 
 import java.awt.*;

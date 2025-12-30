@@ -1,4 +1,5 @@
-import com.aor.towerdefense.model.Position;
+package com.aor.towerdefense.model;
+
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
