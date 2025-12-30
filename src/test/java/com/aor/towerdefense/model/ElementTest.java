@@ -5,16 +5,6 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
-class TestElement extends Element {
-    public TestElement(Position position) {
-        super(position);
-    }
-
-    public TestElement(int x, int y) {
-        super(x, y);
-    }
-}
-
 public class ElementTest {
 
     @Test
@@ -37,5 +27,15 @@ public class ElementTest {
 
         assertEquals(7, e.getX());
         assertEquals(9, e.getY());
+    }
+
+    class TestElement extends Element {
+        public TestElement(Position position) {
+            super(position);
+        }
+
+        public TestElement(int x, int y) {
+            super(x, y);
+        }
     }
 }
