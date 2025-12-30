@@ -1,4 +1,4 @@
-package com.aor.towerdefense.viewer;
+package com.aor.towerdefense.viewer.render;
 
 import org.junit.jupiter.api.Test;
 

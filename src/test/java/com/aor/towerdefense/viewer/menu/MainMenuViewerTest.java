@@ -1,27 +1,54 @@
-package com.aor.towerdefense.viewer;
+package com.aor.towerdefense.viewer.menu;
 
 import com.aor.towerdefense.gui.GUI;
 import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.testutil.FakeGUI;
 import org.junit.jupiter.api.Test;
 
+import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.lang.reflect.Field;
 
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyInt;
-import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 public class MainMenuViewerTest {
 
+    private static BufferedImage spriteOf(MainMenuViewer v) throws Exception {
+        Field f = MainMenuViewer.class.getDeclaredField("sprite");
+        f.setAccessible(true);
+        return (BufferedImage) f.get(v);
+    }
+
+    private static Position originOf(MainMenuViewer v) throws Exception {
+        Field f = MainMenuViewer.class.getDeclaredField("origin");
+        f.setAccessible(true);
+        return (Position) f.get(v);
+    }
+
     @Test
-    public void testMainMenuDrawRendersPixels() throws IOException {
-        GUI gui = mock(GUI.class);
-        when(gui.getWidth()).thenReturn(80);
+    void constructorCentersBannerHorizontally() throws Exception {
+        int screenWidth = 10_000;
+
+        GUI gui = new FakeGUI(screenWidth, 40);
+        MainMenuViewer viewer = new MainMenuViewer(gui);
+
+        BufferedImage sprite = spriteOf(viewer);
+        Position origin = originOf(viewer);
+
+        int expectedX = (screenWidth - sprite.getWidth()) / 2;
+
+        assertEquals(expectedX, origin.getX());
+        assertEquals(5, origin.getY());
+    }
+
+    @Test
+    void drawRendersSomePixels() throws IOException {
+        FakeGUI gui = new FakeGUI(10_000, 40);
 
         MainMenuViewer viewer = new MainMenuViewer(gui);
         viewer.draw();
 
-        verify(gui, atLeastOnce()).drawPixel(any(Position.class), anyInt(), anyInt(), anyInt());
-        verify(gui, never()).clear();
-        verify(gui, never()).refresh();
+        assertFalse(gui.drawPixels.isEmpty());
     }
 }

@@ -1,7 +1,8 @@
-package com.aor.towerdefense.viewer;
+package com.aor.towerdefense.viewer.menu;
 
 import com.aor.towerdefense.gui.GUI;
 import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.viewer.Color;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
