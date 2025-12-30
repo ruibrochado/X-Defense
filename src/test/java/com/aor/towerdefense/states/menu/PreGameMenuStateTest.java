@@ -1,8 +1,9 @@
-package com.aor.towerdefense.states;
+package com.aor.towerdefense.states.menu;
 
-import com.aor.towerdefense.AudioService;
+import com.aor.towerdefense.audio.AudioService;
 import com.aor.towerdefense.gui.GUI;
 import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.states.Navigator;
 import com.aor.towerdefense.viewer.Color;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -41,7 +42,6 @@ public class PreGameMenuStateTest {
     public void mouseClickOnChooseMenuNavigatesToChooseMapMenuState() {
         PreGameMenuState state = new PreGameMenuState(gui, navigator, audio);
 
-        // botão está em (40,30)
         state.onMouseClick(new Position(40, 30));
 
         verify(navigator, times(1)).changeState(isA(ChooseMapMenuState.class));
@@ -55,4 +55,26 @@ public class PreGameMenuStateTest {
             assertDoesNotThrow(() -> state.keyPressed(a));
         }
     }
+
+    @Test
+    public void renderDrawsPreGameBackgroundText() throws IOException {
+        PreGameMenuState state = new PreGameMenuState(gui, navigator, audio);
+
+        state.render();
+
+        verify(gui, atLeastOnce()).drawText(
+                eq(new Position(10, 5)),
+                eq("MAIN GOAL"),
+                eq(Color.WHITE),
+                eq(Color.BLACK)
+        );
+        
+        verify(gui, atLeastOnce()).drawText(
+                eq(new Position(10, 17)),
+                eq("CONTROLS"),
+                eq(Color.WHITE),
+                eq(Color.BLACK)
+        );
+    }
+
 }
