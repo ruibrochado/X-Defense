@@ -19,13 +19,13 @@
 
 <div align="center">
   
-![Main gif](docs/mockups/xdefense.gif)
+![Main gif](docs/images/maingame.gif)
 
 </div>
 
 You can read more about our game [here](docs/README.md)
 
-To see more images/gifs [here](docs/moreImages.md)
+To see more images [here](docs/moreImages.md)
 
 <div align="center">
   <img width="1155" height="25" alt="Image" src="https://github.com/user-attachments/assets/b54d44ce-4add-4102-8e65-1cd1d0909b51" />
