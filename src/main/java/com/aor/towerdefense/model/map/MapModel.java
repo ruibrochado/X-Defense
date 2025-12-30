@@ -43,6 +43,7 @@ public class MapModel {
                 break;
         }
 
+        assert sprite != null;
         buildable = new boolean[sprite.getHeight()][sprite.getWidth()];
         for (int y = 0; y < sprite.getHeight(); y++) {
             for (int x = 0; x < sprite.getWidth(); x++) {

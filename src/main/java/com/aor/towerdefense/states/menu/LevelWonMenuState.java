@@ -32,14 +32,10 @@ public class LevelWonMenuState extends StateWithButtons {
 
     @Override
     protected void setupButtons() {
-        Button playBtn = new Button(new Position(40, 21), "NEXT MAP", () -> {
-            controller.onBackToMapSelect();
-        }, Color.WHITE, Color.BLACK);
+        Button playBtn = new Button(new Position(40, 21), "NEXT MAP", controller::onBackToMapSelect, Color.WHITE, Color.BLACK);
         buttonManager.addButton(playBtn);
 
-        Button quitBtn = new Button(new Position(42, 24), "QUIT", () -> {
-            controller.onQuit();
-        }, Color.WHITE, Color.BLACK);
+        Button quitBtn = new Button(new Position(42, 24), "QUIT", controller::onQuit, Color.WHITE, Color.BLACK);
         buttonManager.addButton(quitBtn);
     }
 

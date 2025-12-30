@@ -159,21 +159,17 @@ public class MapState extends StateWithButtons {
         }, Color.BLACK, Color.WHITE);
         buttonManager.addButton(aoetowerBtn);
 
-        dmgUpgradeBtn = new Button(new Position(75, 22), "DAMAGE +", () -> {
-            controller.upgradeSelectedDamage(nowMS);
-        }, Color.BLACK, Color.WHITE);
+        dmgUpgradeBtn = new Button(new Position(75, 22), "DAMAGE +", () ->
+            controller.upgradeSelectedDamage(nowMS), Color.BLACK, Color.WHITE);
         dmgUpgradeBtn.setVisible(false);
         buttonManager.addButton(dmgUpgradeBtn);
 
-        spdUpgradeBtn = new Button(new Position(75, 24), "ATK SPD +", () -> {
-            controller.upgradeSelectedAttackSpeed(nowMS);
-        }, Color.BLACK, Color.WHITE);
+        spdUpgradeBtn = new Button(new Position(75, 24), "ATK SPD +", () ->
+            controller.upgradeSelectedAttackSpeed(nowMS), Color.BLACK, Color.WHITE);
         spdUpgradeBtn.setVisible(false);
         buttonManager.addButton(spdUpgradeBtn);
 
-        startBtn = new Button(new Position(78, 33), "START", () -> {
-            controller.startWave();
-        }, Color.BLACK, Color.WHITE);
+        startBtn = new Button(new Position(78, 33), "START", controller::startWave, Color.BLACK, Color.WHITE);
         buttonManager.addButton(startBtn);
     }
 

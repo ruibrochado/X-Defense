@@ -14,7 +14,7 @@ public class Game {
     private final AudioService audio;
     private boolean running = true;
 
-    public Game(GUI gui, AudioService audio) throws IOException {
+    public Game(GUI gui, AudioService audio) {
         this.gui = gui;
         this.audio = audio;
         this.gameManager = new GameManager(gui, audio);
@@ -51,7 +51,7 @@ public class Game {
                 }
             }
 
-            //ajudar no debug
+            //helps in debugging
             catch (Exception e) {
                 System.err.println("CRASH DETECTED:");
                 e.printStackTrace();

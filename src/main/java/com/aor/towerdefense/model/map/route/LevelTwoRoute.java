@@ -6,6 +6,7 @@ import java.util.List;
 
 public class LevelTwoRoute extends Route {
 
+    // key-points in the map (hand-picked)
     @Override
     protected List<Position> defineReferencePoints() {
         return List.of(

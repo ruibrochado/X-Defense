@@ -66,10 +66,10 @@ public class WaveManager {
         return hasNextWave() && !isWaveActive();
     }
 
-    public boolean startNextWave() {
+    public void startNextWave() {
         if (!canStartNextWave()) {
             System.out.println("Wave " + (currentWave + 1) + " em andamento");
-            return false;
+            return;
         }
 
         currentWave++;
@@ -79,7 +79,6 @@ public class WaveManager {
         timeSinceLastSpawn = SPAWN_INTERVAL;
 
         System.out.println("Wave " + (currentWave + 1) + " começou");
-        return true;
     }
 
     public void update(long t_ms) {

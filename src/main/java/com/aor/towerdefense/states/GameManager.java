@@ -79,11 +79,6 @@ public final class GameManager implements Navigator {
     }
 
     @Override
-    public void clearHistory() {
-        stack.clear();
-    }
-
-    @Override
     public void resetCampaign() {
         completedMaps.clear();
     }
