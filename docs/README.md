@@ -145,19 +145,48 @@ Several core gameplay parameters are hardcoded directly into the codebase, parti
 
 ## General Structure
 
-### Low-version UML
+### High-Level Architecture UML
 
 <div align="center">
 
-![Image](/images/XDefenseUML_HIGHLEVEL.png)
+![Image](images/XDefenseUML_HIGHLEVEL.png)
 
 </div>
+
+### Detailed Class UML Diagram
+
+
+#### UML Color Legend
+
+**Red — Core Model (Domain Logic)**
+Represents the core game entities and rules, such as towers, enemies, waves, arena, map model, positions, and game session. These classes encapsulate gameplay logic and are independent from rendering and input frameworks.
+
+**Pink — Strategy Pattern (Behavioral Logic)**
+Represents strategy interfaces and concrete strategy implementations, such as tower attack strategies and pathfinding strategies. These classes encapsulate interchangeable algorithms and behaviors selected at runtime.
+
+**Yellow — Enumerations (Configuration & Types)**
+Represents enums used to define fixed sets of values, such as enemy types, tower types, upgrade types, and map identifiers.
+
+**Green — State Pattern (Application Flow)**
+Represents application states and state-related classes (menus, gameplay, pause, win/lose screens). Each state controls behavior, input handling, and screen coordination for a specific phase of the game.
+
+**Purple — Controllers**
+Represents controller classes responsible for translating user input into game actions and coordinating interactions between the UI and the game model, without performing rendering.
+
+**Blue — Viewers / GUI Layer**
+Represents rendering and UI-related classes, including GUI abstractions and viewer classes responsible for drawing the game state on screen.
+
+**Gray — Routing**
+Represents auxiliary infrastructure components, such as routing logic.
+
+Patterns that are properties of a class (Singleton) or method structure (Template Method) are annotated using UML stereotypes (<<Singleton> and <<template>>) instead of a dedicated color.
 
 ## Self-Evaluation
 
 - Gonçalo Pacheco: 34%
 - Ricardo Alves: 33%
 - Rui Brochado: 33%
+
 
 
 
