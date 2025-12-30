@@ -10,6 +10,8 @@ Strategy comes from choosing the right tower types, placing them to maximize cov
 
 > This project was developed by *Gonçalo Pacheco* (*up202405159@fe.up.pt*), *Ricardo Alves* (*up202404099@fe.up.pt*) and *Rui Brochado* (*up202405335@fe.up.pt*) for LDTS 2025⁄26.
 
+To see more images/gifs [here](/docs/moreImagesAndGifs.md)
+
 ## Implemented Features
 
 - **Towers** - Choose from three tower types (Close-range, Long-range, and AoE). Place them strategically to cover the path and counter different enemy waves.
@@ -189,6 +191,7 @@ Patterns that are properties of a class (Singleton) or method structure (Templat
 <div align="center">
   <img width="1155" height="25" alt="Image" src="https://github.com/user-attachments/assets/b54d44ce-4add-4102-8e65-1cd1d0909b51" />
 </div>
+
 
 
 
