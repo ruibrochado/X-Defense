@@ -10,8 +10,6 @@ import com.aor.towerdefense.states.menu.MainMenuState;
 import com.aor.towerdefense.testutil.FakeGUI;
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class GameManagerTest {
@@ -99,24 +97,6 @@ class GameManagerTest {
     }
 
     @Test
-    void clearHistoryPreventsGoingBack() {
-        FakeGUI gui = new FakeGUI(90, 35);
-        GameManager gm = new GameManager(gui, new StubAudio());
-
-        PlainState base = new PlainState();
-        gm.changeState(base);
-
-        ClickState top = new ClickState();
-        gm.pushState(top);
-        assertSame(top, gm.getState());
-
-        gm.clearHistory();
-        gm.popState();
-
-        assertSame(top, gm.getState());
-    }
-
-    @Test
     void resetCampaignClearsCompletedMapsAndIsMapCompletedReflectsThat() {
         FakeGUI gui = new FakeGUI(90, 35);
         GameManager gm = new GameManager(gui, new StubAudio());
@@ -148,7 +128,7 @@ class GameManagerTest {
     }
 
     @Test
-    void startMapChangesStateToMapState() throws IOException {
+    void startMapChangesStateToMapState() {
         FakeGUI gui = new FakeGUI(90, 35);
         GameManager gm = new GameManager(gui, new StubAudio());
 

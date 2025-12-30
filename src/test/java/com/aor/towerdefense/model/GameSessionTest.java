@@ -51,7 +51,7 @@ class GameSessionTest {
     @Test
     void placeTowerConsumesCoinsAndPreventsOverlapAndBorders() throws IOException {
         MapModel map = new MapModel(MapNumber.MAP1);
-        GameSession s = new GameSession(map, new TowerFactory(), 10_000, 100);
+        GameSession s = new GameSession(map, new TowerFactory(), 10000, 100);
 
         Position p = TestUtils.findBuildable(map);
 
@@ -69,30 +69,34 @@ class GameSessionTest {
     @Test
     void upgradeTowerOnlyBetweenWavesAndConsumesCoins() throws IOException {
         MapModel map = new MapModel(MapNumber.MAP1);
-        GameSession s = new GameSession(map, new TowerFactory(), 10_000, 100);
+        GameSession s = new GameSession(map, new TowerFactory(), 10000, 100);
 
         Position p = TestUtils.findBuildable(map);
         assertTrue(s.placeTower(p, TowerType.CLOSE_RANGE));
         Tower t = s.getTowerAt(p);
         assertNotNull(t);
 
-        assertFalse(s.upgradeTower(t, UpgradeType.DAMAGE));
+        int coinsBefore = s.getCoins();
+        s.upgradeTower(t, UpgradeType.DAMAGE);
+        assertEquals(0, t.getDamageLevel());
+        assertEquals(coinsBefore, s.getCoins());
 
-        assertTrue(s.startNextWave());
+        // startNextWave agora é void
+        s.startNextWave();
 
-        long now = 1_000;
+        long now = 1000;
         s.update(now);
-        s.update(now + 20_000);
+        s.update(now + 20000);
 
         for (var e : s.getArena().getEnemiesSnapshot()) e.takeDamage(9999);
-        s.update(now + 20_001);
+        s.update(now + 20001);
 
         assertTrue(s.isBetweenWaves());
 
         int cost = t.getNextUpgradeCost(UpgradeType.DAMAGE);
         int coins0 = s.getCoins();
 
-        assertTrue(s.upgradeTower(t, UpgradeType.DAMAGE));
+        s.upgradeTower(t, UpgradeType.DAMAGE);
         assertEquals(1, t.getDamageLevel());
         assertEquals(coins0 - cost, s.getCoins());
     }
@@ -116,7 +120,7 @@ class GameSessionTest {
 
     @Test
     void canPlaceTowerRejectsBordersEvenIfMapSaysBuildable() {
-        GameSession s = newSessionWithStubMap(10_000, 100);
+        GameSession s = newSessionWithStubMap(10000, 100);
 
         assertFalse(s.canPlaceTower(new Position(0, 1), TowerType.CLOSE_RANGE));
         assertFalse(s.canPlaceTower(new Position(4, 1), TowerType.CLOSE_RANGE));
@@ -148,7 +152,7 @@ class GameSessionTest {
 
     @Test
     void updateMustCallTowerAttackSystemSoEnemyTakesDamage() {
-        GameSession s = newSessionWithStubMap(10_000, 100);
+        GameSession s = newSessionWithStubMap(10000, 100);
 
         WaveManager wm = mock(WaveManager.class);
         when(wm.isWaveActive()).thenReturn(false);
@@ -210,15 +214,17 @@ class GameSessionTest {
     }
 
     @Test
-    void startNextWaveMustPropagateFalseWhenWaveManagerRejects() {
+    void startNextWaveDelegatesToWaveManager() {
         GameSession s = newSessionWithStubMap(0, 100);
 
         WaveManager wm = mock(WaveManager.class);
-        when(wm.startNextWave()).thenReturn(true, false);
+        doNothing().when(wm).startNextWave();
         setField(s, "waveManager", wm);
 
-        assertTrue(s.startNextWave());
-        assertFalse(s.startNextWave());
+        s.startNextWave();
+        s.startNextWave();
+
+        verify(wm, times(2)).startNextWave();
     }
 
     static class CountingEnemy extends Enemy {

@@ -22,14 +22,13 @@ public class ChooseMapMenuStateTest {
             FakeGUI gui,
             Position pos,
             String text,
-            Color textColor,
-            Color bgColor
+            Color textColor
     ) {
         assertTrue(gui.drawButtons.stream().anyMatch(b ->
                 b.pos().equals(pos) &&
                         b.text().equals(text) &&
                         b.textColor().equals(textColor) &&
-                        b.bgColor().equals(bgColor)
+                        b.bgColor().equals(Color.BLACK)
         ));
     }
 
@@ -56,22 +55,19 @@ public class ChooseMapMenuStateTest {
         assertHasButton(gui,
                 new Position(38, 15),
                 "[ ] MAP 1 (EASY)",
-                Color.WHITE,
-                Color.BLACK
+                Color.WHITE
         );
 
         assertHasButton(gui,
                 new Position(38, 18),
                 "[X] MAP 2 (MEDIUM)",
-                Color.GREEN,
-                Color.BLACK
+                Color.GREEN
         );
 
         assertHasButton(gui,
                 new Position(38, 21),
                 "[ ] MAP 3 (HARD)",
-                Color.WHITE,
-                Color.BLACK
+                Color.WHITE
         );
     }
 
@@ -123,9 +119,6 @@ public class ChooseMapMenuStateTest {
         public void popState() {
         }
 
-        @Override
-        public void clearHistory() {
-        }
 
         @Override
         public void onLevelWon(MapNumber mapNumber) {

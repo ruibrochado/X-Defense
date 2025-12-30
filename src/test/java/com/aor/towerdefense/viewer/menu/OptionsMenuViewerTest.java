@@ -8,11 +8,17 @@ import org.mockito.ArgumentCaptor;
 
 import java.io.IOException;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 public class OptionsMenuViewerTest {
+
+    private static Object getPrivateField(Object target) throws Exception {
+        var f = target.getClass().getDeclaredField("spriteViewer");
+        f.setAccessible(true);
+        return f.get(target);
+    }
 
     @Test
     public void testDrawRendersPixels() throws IOException {
@@ -59,8 +65,20 @@ public class OptionsMenuViewerTest {
     }
 
     @Test
-    void getCurrentMapReturnsMenuPassedInConstructor() throws IOException {
+    void setMenuReplacesSpriteViewerUsingNewMenuResource() throws Exception {
         OptionsMenuViewer viewer = new OptionsMenuViewer(MenuImages.OPTIONS, new Position(0, 0));
-        assertEquals(MenuImages.OPTIONS, viewer.getCurrentMap());
+
+        Object sv1 = getPrivateField(viewer);
+        assertNotNull(sv1);
+
+        viewer.setMenu(MenuImages.GAMEOVER);
+
+        Object sv2 = getPrivateField(viewer);
+        assertNotNull(sv2);
+
+
+        assertNotSame(sv1, sv2);
+
     }
+
 }

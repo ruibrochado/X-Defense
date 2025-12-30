@@ -14,7 +14,7 @@ public class MapThreeStrategyTest {
         return new Random() {
             @Override
             public int nextInt(int bound) {
-                return value;
+                return Math.floorMod(value, bound);
             }
         };
     }

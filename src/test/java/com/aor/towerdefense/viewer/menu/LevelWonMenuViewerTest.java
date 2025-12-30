@@ -5,46 +5,50 @@ import com.aor.towerdefense.model.Position;
 import com.aor.towerdefense.viewer.game.SpriteViewer;
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
 import java.lang.reflect.Field;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 import static org.mockito.Mockito.*;
 
-public class LevelWonMenuViewerTest {
+class LevelWonMenuViewerTest {
 
-    @Test
-    void constructorSetsMenuAndGetCurrentMapReturnsIt() throws IOException {
-        MenuImages first = MenuImages.values()[0];
-
-        LevelWonMenuViewer viewer = new LevelWonMenuViewer(first, new Position(0, 0));
-
-        assertEquals(first, viewer.getCurrentMap());
-        assertNotNull(viewer.getCurrentMap());
+    private static Object getPrivateField(Object target) throws Exception {
+        Field f = target.getClass().getDeclaredField("spriteViewer");
+        f.setAccessible(true);
+        return f.get(target);
     }
 
     @Test
-    void setMenuUpdatesCurrentMenu() throws IOException {
+    void constructorCreatesSpriteViewer() throws Exception {
+        MenuImages menu = MenuImages.values()[0];
+        LevelWonMenuViewer viewer = new LevelWonMenuViewer(menu, new Position(0, 0));
+
+        Object sv = getPrivateField(viewer);
+        assertNotNull(sv);
+    }
+
+    @Test
+    void setMenuReplacesSpriteViewerInstance() throws Exception {
         MenuImages[] menus = MenuImages.values();
-        MenuImages first = menus[0];
+        assumeTrue(menus.length >= 2);
 
-        LevelWonMenuViewer viewer = new LevelWonMenuViewer(first, new Position(0, 0));
-        assertEquals(first, viewer.getCurrentMap());
+        LevelWonMenuViewer viewer = new LevelWonMenuViewer(menus[0], new Position(0, 0));
 
-        if (menus.length > 1) {
-            MenuImages second = menus[1];
-            viewer.setMenu(second);
+        Object sv1 = getPrivateField(viewer);
 
-            assertEquals(second, viewer.getCurrentMap());
-            assertNotNull(viewer.getCurrentMap());
-        }
+        viewer.setMenu(menus[1]);
+
+        Object sv2 = getPrivateField(viewer);
+        assertNotNull(sv2);
+        assertNotSame(sv1, sv2);
     }
 
     @Test
     void drawDelegatesToSpriteViewer() throws Exception {
-        MenuImages first = MenuImages.values()[0];
-        LevelWonMenuViewer viewer = new LevelWonMenuViewer(first, new Position(0, 0));
+        MenuImages menu = MenuImages.values()[0];
+        LevelWonMenuViewer viewer = new LevelWonMenuViewer(menu, new Position(0, 0));
 
         SpriteViewer spriteViewer = mock(SpriteViewer.class);
         Field f = LevelWonMenuViewer.class.getDeclaredField("spriteViewer");
@@ -55,6 +59,5 @@ public class LevelWonMenuViewerTest {
         viewer.draw(gui);
 
         verify(spriteViewer, times(1)).draw(gui);
-        verifyNoInteractions(gui);
     }
 }

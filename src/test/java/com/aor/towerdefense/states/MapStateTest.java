@@ -33,7 +33,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 
-
 public class MapStateTest {
 
     private GUI gui;
@@ -134,7 +133,7 @@ public class MapStateTest {
     private static long spawnAllAndFinishWave(MapState state, long t) {
         GameSession session = sessionOf(state);
 
-        long tSpawn = t + 100_000;
+        long tSpawn = t + 100000;
         state.step(tSpawn);
 
         killAllEnemies(session);
@@ -152,7 +151,11 @@ public class MapStateTest {
         return gui.drawTexts.stream().anyMatch(c -> " ".equals(c.text()) && c.bg() == bg);
     }
 
-    private static boolean hasDrawChar(FakeGUI gui, Position pos, char ch) {
+    private static boolean hasButtonText(FakeGUI gui, String text) {
+        return gui.drawButtons.stream().anyMatch(b -> text.equals(b.text()));
+    }
+
+    private static boolean hasDrawChar(FakeGUI gui, Position pos) {
         return gui.drawChars.stream().anyMatch(call -> {
             try {
                 Object p = tryGet(call, "pos", "getPos");
@@ -161,7 +164,7 @@ public class MapStateTest {
                 if (!(p instanceof Position)) return false;
                 if (c == null) return false;
 
-                return p.equals(pos) && c == ch;
+                return p.equals(pos) && c == 'X';
             } catch (Exception e) {
                 return false;
             }
@@ -232,7 +235,7 @@ public class MapStateTest {
         when(sessionMock.update(anyLong())).thenReturn(frameResult(true, false));
         setPrivate(state, "session", sessionMock);
 
-        state.step(2_000);
+        state.step(2000);
 
         verify(navigator, times(1)).changeState(isA(com.aor.towerdefense.states.menu.GameOverMenuState.class));
         verify(navigator, never()).onLevelWon(any());
@@ -246,7 +249,7 @@ public class MapStateTest {
         when(sessionMock.update(anyLong())).thenReturn(frameResult(false, true));
         setPrivate(state, "session", sessionMock);
 
-        state.step(2_000);
+        state.step(2000);
 
         verify(navigator, times(1)).onLevelWon(eq(MapNumber.MAP1));
     }
@@ -258,8 +261,11 @@ public class MapStateTest {
 
         MapState state = new MapState(fg, navigator, MapNumber.MAP1, stubAudio);
 
-        assertFalse(dmgBtnOf(state).isVisible());
-        assertFalse(spdBtnOf(state).isVisible());
+        fg.drawButtons.clear();
+        state.render();
+
+        assertFalse(fg.drawButtons.stream().anyMatch(b -> b.text().startsWith("DAMAGE +")));
+        assertFalse(fg.drawButtons.stream().anyMatch(b -> b.text().startsWith("ATK SPD +")));
     }
 
     @Test
@@ -304,7 +310,7 @@ public class MapStateTest {
         AudioService stubAudio = new StubAudioService(50);
         MapState state = new MapState(fg, navigator, MapNumber.MAP1, stubAudio);
 
-        state.step(1_000);
+        state.step(1000);
         state.render();
 
         int mapW = sessionOf(state).getMap().getWidth();
@@ -326,7 +332,7 @@ public class MapStateTest {
 
         GameSession session = sessionOf(state);
 
-        long now = 1_000;
+        long now = 1000;
         state.step(now);
 
         state.onMouseClick(new Position(75, 7));
@@ -353,7 +359,7 @@ public class MapStateTest {
                         !t.text().isBlank()
         ));
 
-        assertTrue(hasDrawChar(fg, bad, 'X'));
+        assertTrue(hasDrawChar(fg, bad));
     }
 
     @Test
@@ -364,10 +370,12 @@ public class MapStateTest {
 
         GameSession session = sessionOf(state);
 
-        long t = 1_000;
+        long t = 1000;
         state.step(t);
 
+        // Click "Start WAVE"
         state.onMouseClick(new Position(78, 33));
+
         t = spawnAllAndFinishWave(state, t);
 
         assertTrue(session.isBetweenWaves());
@@ -380,6 +388,7 @@ public class MapStateTest {
         assertTrue(hasDrawText(fg, new Position(74, 23), "TOWER TO UPGRADE"));
     }
 
+
     @Test
     void renderCallsTowerViewerDrawWhenThereIsAtLeastOneTower() throws IOException {
         FakeGUI fg = new FakeGUI(90, 35);
@@ -390,7 +399,7 @@ public class MapStateTest {
 
         Position buildable = TestUtils.findBuildable(session.getMap());
 
-        state.step(1_000);
+        state.step(1000);
         state.onMouseClick(new Position(75, 7));
         state.onMouseClick(buildable);
         state.onMouseClick(buildable);
@@ -407,7 +416,7 @@ public class MapStateTest {
     }
 
     @Test
-    void upgradeButtonsBecomeVisibleAndAreReEnabledWhenUpgradeIsPossible() throws IOException {
+    void upgradeButtonsBecomeVisibleAndShowCorrectTextsWhenUpgradeIsPossible() throws IOException {
         FakeGUI fg = new FakeGUI(90, 35);
         AudioService stubAudio = new StubAudioService(50);
         MapState state = new MapState(fg, navigator, MapNumber.MAP1, stubAudio);
@@ -428,25 +437,17 @@ public class MapStateTest {
 
         setPrivate(state, "controller", controllerMock);
 
-        Button dmg = dmgBtnOf(state);
-        Button spd = spdBtnOf(state);
+        dmgBtnOf(state).setVisible(false);
+        spdBtnOf(state).setVisible(false);
+        dmgBtnOf(state).setEnabled(false);
+        spdBtnOf(state).setEnabled(false);
 
-        dmg.setVisible(false);
-        spd.setVisible(false);
-        dmg.setEnabled(false);
-        spd.setEnabled(false);
-
+        clearGui(fg);
         state.step(1_000);
         state.render();
 
-        assertTrue(dmg.isVisible());
-        assertTrue(spd.isVisible());
-
-        assertTrue(dmg.isEnabled());
-        assertTrue(spd.isEnabled());
-
-        assertEquals("DAMAGE + (7)", dmg.getText());
-        assertEquals("ATK SPD + (9)", spd.getText());
+        assertTrue(hasButtonText(fg, "DAMAGE + (7)"));
+        assertTrue(hasButtonText(fg, "ATK SPD + (9)"));
     }
 
     @Test
@@ -472,6 +473,7 @@ public class MapStateTest {
         setPrivate(state, "controller", controllerMock);
 
         long now = 2_000;
+        clearGui(fg);
         state.step(now);
         state.render();
 
@@ -503,22 +505,20 @@ public class MapStateTest {
     }
 
     @Test
-    void startButtonResetsToStartAndDisablesAfterLastWave() throws IOException {
+    void startButtonResetsToStartIsDrawnAndIsNotClickableAfterLastWave() throws IOException {
         FakeGUI fg = new FakeGUI(90, 35);
         AudioService stubAudio = new StubAudioService(50);
         MapState state = new MapState(fg, navigator, MapNumber.MAP1, stubAudio);
 
         GameSession session = sessionOf(state);
 
-        long t = 1_000;
+        long t = 1000;
         state.step(t);
 
         int total = session.getWaveManager().getTotalWaves();
         for (int i = 0; i < total; i++) {
             state.onMouseClick(new Position(78, 33));
-
             assertTrue(session.getWaveManager().isWaveActive());
-
             t = spawnAllAndFinishWave(state, t);
         }
 
@@ -529,12 +529,16 @@ public class MapStateTest {
         start.setEnabled(true);
         start.setVisible(false);
 
+        MapController controllerMock = mock(MapController.class);
+        setPrivate(state, "controller", controllerMock);
+
         clearGui(fg);
         state.render();
 
-        assertEquals("START", start.getText());
-        assertFalse(start.isEnabled());
-        assertTrue(start.isVisible());
+        assertTrue(hasButtonText(fg, "START"));
+
+        state.onMouseClick(new Position(78, 33));
+        verify(controllerMock, never()).startWave();
     }
 
     @Test

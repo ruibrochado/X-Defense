@@ -29,7 +29,7 @@ public class ElementTest {
         assertEquals(9, e.getY());
     }
 
-    class TestElement extends Element {
+    static class TestElement extends Element {
         public TestElement(Position position) {
             super(position);
         }

@@ -36,4 +36,47 @@ public class RouteTest {
         assertEquals(new Position(1, 30), path.get(0));
         assertEquals(new Position(73, 4), path.get(path.size() - 1));
     }
+
+    @Test
+    void getFullPath_isCached_sameInstanceReturned() {
+        class CountingRoute extends Route {
+            int calls = 0;
+            @Override
+            protected List<Position> defineReferencePoints() {
+                calls++;
+                return List.of(new Position(1, 1), new Position(3, 1));
+            }
+        }
+
+        CountingRoute r = new CountingRoute();
+
+        List<Position> p1 = r.getFullPath();
+        List<Position> p2 = r.getFullPath();
+
+        assertSame(p1, p2);
+        assertEquals(1, r.calls);
+    }
+
+    @Test
+    void getFullPath_whenReferencePointsEmpty_returnsEmptyAndCaches() {
+        class EmptyRoute extends Route {
+            int calls = 0;
+            @Override
+            protected List<Position> defineReferencePoints() {
+                calls++;
+                return List.of();
+            }
+        }
+
+        EmptyRoute r = new EmptyRoute();
+
+        List<Position> p1 = r.getFullPath();
+        List<Position> p2 = r.getFullPath();
+
+        assertNotNull(p1);
+        assertTrue(p1.isEmpty());
+        assertSame(p1, p2);
+        assertEquals(1, r.calls);
+    }
+
 }

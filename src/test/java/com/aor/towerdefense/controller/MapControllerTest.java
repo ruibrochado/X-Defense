@@ -21,7 +21,7 @@ public class MapControllerTest {
     @Test
     void firstClickPreviewsSecondClickPlacesTower() throws IOException {
         MapModel map = new MapModel(MapNumber.MAP1);
-        GameSession s = new GameSession(map, new TowerFactory(), 10_000, 100);
+        GameSession s = new GameSession(map, new TowerFactory(), 10000, 100);
         MapController c = new MapController(s);
 
         Position p = TestUtils.findBuildable(map);
@@ -30,11 +30,11 @@ public class MapControllerTest {
         assertEquals(TowerType.CLOSE_RANGE, c.getPlacingType());
         assertNull(c.getPreview());
 
-        c.onMapClick(p, 1_000);
+        c.onMapClick(p, 1000);
         assertEquals(p, c.getPreview());
         assertEquals(TowerType.CLOSE_RANGE, c.getPlacingType());
 
-        c.onMapClick(p, 1_010);
+        c.onMapClick(p, 1010);
         assertNull(c.getPreview());
         assertNull(c.getPlacingType());
 
@@ -44,18 +44,17 @@ public class MapControllerTest {
     @Test
     void invalidPlacementFlashesAndShowsMessage() throws IOException {
         MapModel map = new MapModel(MapNumber.MAP1);
-        GameSession s = new GameSession(map, new TowerFactory(), 10_000, 100);
+        GameSession s = new GameSession(map, new TowerFactory(), 10000, 100);
         MapController c = new MapController(s);
 
         Position bad = TestUtils.findNonBuildable(map);
 
-        long now = 2_000;
+        long now = 2000;
         c.selectTower(TowerType.CLOSE_RANGE);
         c.onMapClick(bad, now);
         c.onMapClick(bad, now);
 
         assertTrue(c.isInvalidFlashActive(now));
-        assertNotNull(c.getUiMessage(now));
         assertEquals("INVALID", c.getUiMessage(now));
     }
 
@@ -67,7 +66,7 @@ public class MapControllerTest {
 
         Position p = TestUtils.findBuildable(map);
 
-        long now = 3_000;
+        long now = 3000;
         c.selectTower(TowerType.CLOSE_RANGE);
         c.onMapClick(p, now);
         c.onMapClick(p, now);
@@ -79,7 +78,7 @@ public class MapControllerTest {
     @Test
     void selectingTowerAndUpgradingBetweenWaves() throws IOException {
         MapModel map = new MapModel(MapNumber.MAP1);
-        GameSession s = new GameSession(map, new TowerFactory(), 10_000, 100);
+        GameSession s = new GameSession(map, new TowerFactory(), 10000, 100);
         MapController c = new MapController(s);
 
         Position p = TestUtils.findBuildable(map);
@@ -88,25 +87,27 @@ public class MapControllerTest {
         Tower t = s.getTowerAt(p);
         assertNotNull(t);
 
-        assertTrue(s.startNextWave());
+        s.startNextWave();
+        assertTrue(s.getWaveManager().isWaveActive());
 
-        long now = 10_000;
+        long now = 10000;
         s.update(now);
-        s.update(now + 20_000);
+        s.update(now + 20000);
 
         for (var e : s.getArena().getEnemiesSnapshot()) e.takeDamage(9999);
-        s.update(now + 20_001);
+        s.update(now + 20001);
 
         assertTrue(s.isBetweenWaves());
 
-        c.onMapClick(p, now + 20_010);
+        c.onMapClick(p, now + 20010);
         assertNotNull(c.getSelectedTower());
         assertTrue(c.shouldShowUpgrades());
 
         int coinsBefore = s.getCoins();
         int cost = t.getNextUpgradeCost(UpgradeType.DAMAGE);
 
-        assertTrue(c.upgradeSelectedDamage(now + 20_020));
+        c.upgradeSelectedDamage(now + 20020);
+
         assertEquals(1, t.getDamageLevel());
         assertEquals(coinsBefore - cost, s.getCoins());
     }
@@ -114,26 +115,27 @@ public class MapControllerTest {
     @Test
     void upgradeDeniedWhenNoCoinsShowsMessage() throws IOException {
         MapModel map = new MapModel(MapNumber.MAP1);
-        GameSession s = new GameSession(map, new TowerFactory(), 10_000, 100);
+        GameSession s = new GameSession(map, new TowerFactory(), 10000, 100);
         MapController c = new MapController(s);
 
         Position p = TestUtils.findBuildable(map);
         assertTrue(s.placeTower(p, TowerType.CLOSE_RANGE));
         Tower t = s.getTowerAt(p);
 
-        assertTrue(s.startNextWave());
-        long now = 50_000;
+        s.startNextWave();
+        long now = 50000;
         s.update(now);
-        s.update(now + 20_000);
+        s.update(now + 20000);
         for (var e : s.getArena().getEnemiesSnapshot()) e.takeDamage(9999);
-        s.update(now + 20_001);
+        s.update(now + 20001);
 
-        c.onMapClick(p, now + 20_010);
+        c.onMapClick(p, now + 20010);
 
         TestUtils.setPrivateInt(s, "coins", 0);
 
-        assertFalse(c.upgradeSelectedDamage(now + 20_020));
-        assertEquals("NO COINS", c.getUiMessage(now + 20_020));
+        c.upgradeSelectedDamage(now + 20020);
+
+        assertEquals("NO COINS", c.getUiMessage(now + 20020));
         assertEquals(0, t.getDamageLevel());
     }
 
@@ -168,12 +170,10 @@ public class MapControllerTest {
 
         long now = 1000;
 
-        // 1º clique: preview
         c.onMapClick(p, now);
 
-        // 2º clique: tenta colocar mas falha
         when(session.placeTower(p, type)).thenReturn(false);
-        when(session.getCoins()).thenReturn(type.getCost()); // coins == cost
+        when(session.getCoins()).thenReturn(type.getCost());
 
         c.onMapClick(p, now);
 
@@ -195,15 +195,13 @@ public class MapControllerTest {
         c.onMapClick(p, now);
 
         when(session.placeTower(p, type)).thenReturn(false);
-        when(session.getCoins()).thenReturn(0); // força NO COINS para também cobrir mensagem
+        when(session.getCoins()).thenReturn(0);
 
         c.onMapClick(p, now);
 
-        // INVALID_FLASH_DURATION_MS = 600 no código
         long flashEnd = now + 600;
         assertFalse(c.isInvalidFlashActive(flashEnd));
 
-        // UI_MESSAGE_DURATION_MS = 1200 no código
         long msgEnd = now + 1200;
         assertNull(c.getUiMessage(msgEnd));
     }
@@ -227,7 +225,6 @@ public class MapControllerTest {
 
         c.onMapClick(p, now);
 
-        // Dentro do flash (0..599)
         assertTrue(c.isInvalidBlinkOn(0));
         assertFalse(c.isInvalidBlinkOn(120));
         assertTrue(c.isInvalidBlinkOn(240));
@@ -235,7 +232,7 @@ public class MapControllerTest {
     }
 
     @Test
-    void upgradeAllowsWhenCostEqualsCoins_andReturnMustMatchSessionResult() {
+    void upgradeAllowsWhenCostEqualsCoins_andNoCoinsPreventsCall() {
         GameSession session = mock(GameSession.class);
         Tower tower = mock(Tower.class);
 
@@ -247,26 +244,36 @@ public class MapControllerTest {
         when(tower.canUpgrade(UpgradeType.DAMAGE)).thenReturn(true);
         when(tower.getNextUpgradeCost(UpgradeType.DAMAGE)).thenReturn(50);
 
-        when(session.getCoins()).thenReturn(50);
-
         MapController c = new MapController(session);
-        c.onMapClick(p, 10_000);
+        c.onMapClick(p, 10000);
 
-        when(session.upgradeTower(tower, UpgradeType.DAMAGE)).thenReturn(true);
-        assertTrue(c.upgradeSelectedDamage(10_010));
+        // cost == coins
+        when(session.getCoins()).thenReturn(50);
+        c.upgradeSelectedDamage(10010);
+        verify(session).upgradeTower(tower, UpgradeType.DAMAGE);
 
-        when(session.upgradeTower(tower, UpgradeType.DAMAGE)).thenReturn(false);
-        assertFalse(c.upgradeSelectedDamage(10_020));
+        // cost > coins
+        reset(session);
+        when(session.getTowerAt(p)).thenReturn(tower);
+        when(session.isBetweenWaves()).thenReturn(true);
+        when(session.getCoins()).thenReturn(49);
+        when(tower.canUpgrade(UpgradeType.DAMAGE)).thenReturn(true);
+        when(tower.getNextUpgradeCost(UpgradeType.DAMAGE)).thenReturn(50);
+
+        c.onMapClick(p, 10020);
+        c.upgradeSelectedDamage(10020);
+
+        verify(session, never()).upgradeTower(any(), any());
+        assertEquals("NO COINS", c.getUiMessage(10020));
     }
 
     @Test
-    void startWaveReturnIsDelegated() {
+    void startWaveDelegatesToSession() {
         GameSession session = mock(GameSession.class);
-        when(session.startNextWave()).thenReturn(false);
-
         MapController c = new MapController(session);
 
-        assertFalse(c.startWave());
+        c.startWave();
+
         verify(session).startNextWave();
     }
 }
