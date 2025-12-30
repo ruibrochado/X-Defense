@@ -6,8 +6,6 @@ import com.aor.towerdefense.model.Position;
 import java.awt.image.BufferedImage;
 
 public final class ImageRenderer {
-    private ImageRenderer() {
-    }
 
     public static void draw(GUI gui, BufferedImage sprite, Position origin) {
         if (sprite == null) return;
