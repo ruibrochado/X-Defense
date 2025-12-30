@@ -10,12 +10,12 @@ public final class FontLoader {
 
     public Font loadFont(String fontName) throws URISyntaxException, IOException, FontFormatException {
         URL resource = FontLoader.class.getClassLoader().getResource("fonts/" + fontName);
+        assert resource != null;
         File fontFile = new File(resource.toURI());
         Font font = Font.createFont(Font.TRUETYPE_FONT, fontFile);
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
         ge.registerFont(font);
-        Font newfont = font.deriveFont(Font.PLAIN, 15);
 
-        return newfont;
+        return font.deriveFont(Font.PLAIN, 15);
     }
 }
