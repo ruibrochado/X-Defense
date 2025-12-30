@@ -178,7 +178,7 @@ Represents rendering and UI-related classes, including GUI abstractions and view
 **Gray — Routing**
 Represents auxiliary infrastructure components, such as routing logic.
 
-Patterns that are properties of a class (Singleton) or method structure (Template Method) are annotated using UML stereotypes (<<Singleton> and <<template>>) instead of a dedicated color.
+Patterns that are properties of a class (Singleton) or method structure (Template Method) are annotated using UML stereotypes (<< Singleton >> and << template >>) instead of a dedicated color.
 
 ### Detailed Class UML Diagram
 
@@ -191,6 +191,7 @@ Patterns that are properties of a class (Singleton) or method structure (Templat
 <div align="center">
   <img width="1155" height="25" alt="Image" src="https://github.com/user-attachments/assets/b54d44ce-4add-4102-8e65-1cd1d0909b51" />
 </div>
+
 
 
 
