@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MapModel.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">towerdefense</a> &gt; <a href="index.source.html" class="el_package">com.aor.towerdefense.model.map</a> &gt; <span class="el_source">MapModel.java</span></div><h1>MapModel.java</h1><pre class="source lang-java linenums">package com.aor.towerdefense.model.map;
+
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.model.map.route.LevelOneRoute;
+import com.aor.towerdefense.model.map.route.LevelTwoRoute;
+import com.aor.towerdefense.model.map.route.strategy.FixedPathStrategy;
+import com.aor.towerdefense.model.map.route.strategy.MapThreeStrategy;
+import com.aor.towerdefense.model.map.route.strategy.PathStrategy;
+
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Random;
+
+<span class="fc" id="L16">public class MapModel {</span>
+    private MapNumber currentMap;
+    private BufferedImage sprite;
+    private boolean[][] buildable;
+    private PathStrategy pathStrategy;
+
+<span class="fc" id="L22">    public MapModel(MapNumber initialMap) throws IOException {</span>
+<span class="fc" id="L23">        setMap(initialMap);</span>
+<span class="fc" id="L24">    }</span>
+
+    public PathStrategy getPathStrategy() {
+<span class="fc" id="L27">        return pathStrategy;</span>
+    }
+
+    public void setMap(MapNumber newMap) throws IOException {
+<span class="fc" id="L31">        this.currentMap = newMap;</span>
+<span class="fc" id="L32">        this.sprite = loadSprite(newMap.getResourcePath());</span>
+
+<span class="pc bpc" id="L34" title="1 of 4 branches missed.">        switch (newMap) {</span>
+            case MAP1:
+<span class="fc" id="L36">                this.pathStrategy = new FixedPathStrategy(new LevelOneRoute().getFullPath());</span>
+<span class="fc" id="L37">                break;</span>
+            case MAP2:
+<span class="fc" id="L39">                this.pathStrategy = new FixedPathStrategy(new LevelTwoRoute().getFullPath());</span>
+<span class="fc" id="L40">                break;</span>
+            case MAP3:
+<span class="fc" id="L42">                this.pathStrategy = new MapThreeStrategy(new Random());</span>
+                break;
+        }
+
+<span class="pc bpc" id="L46" title="1 of 2 branches missed.">        assert sprite != null;</span>
+<span class="fc" id="L47">        buildable = new boolean[sprite.getHeight()][sprite.getWidth()];</span>
+<span class="fc bfc" id="L48" title="All 2 branches covered.">        for (int y = 0; y &lt; sprite.getHeight(); y++) {</span>
+<span class="fc bfc" id="L49" title="All 2 branches covered.">            for (int x = 0; x &lt; sprite.getWidth(); x++) {</span>
+<span class="fc" id="L50">                int argb = sprite.getRGB(x, y);</span>
+
+<span class="fc" id="L52">                int alpha = (argb &gt;&gt; 24) &amp; 0xFF;</span>
+
+<span class="pc bpc" id="L54" title="1 of 2 branches missed.">                if (alpha == 0) {</span>
+<span class="nc" id="L55">                    buildable[y][x] = false;</span>
+<span class="nc" id="L56">                    continue;</span>
+                }
+
+<span class="fc" id="L59">                int rgb = argb &amp; 0x00FFFFFF; // 0xRRGGBB</span>
+<span class="fc bfc" id="L60" title="All 2 branches covered.">                buildable[y][x] = !currentMap.getForbiddenRgb().contains(rgb);</span>
+            }
+        }
+<span class="fc" id="L63">    }</span>
+
+    private BufferedImage loadSprite(String resourcePath) throws IOException {
+<span class="fc" id="L66">        InputStream is = getClass().getClassLoader().getResourceAsStream(resourcePath);</span>
+<span class="pc bpc" id="L67" title="1 of 2 branches missed.">        if (is == null) throw new IllegalStateException(&quot;Map image not found. Path &quot; + resourcePath);</span>
+<span class="fc" id="L68">        return ImageIO.read(is);</span>
+    }
+
+    public BufferedImage getSprite() {
+<span class="fc" id="L72">        return sprite;</span>
+    }
+
+    public int getWidth() {
+<span class="fc" id="L76">        return sprite.getWidth();</span>
+    }
+
+    public int getHeight() {
+<span class="fc" id="L80">        return sprite.getHeight();</span>
+    }
+
+    public MapNumber getCurrentMap() {
+<span class="fc" id="L84">        return currentMap;</span>
+    }
+
+    public boolean isBuildable(Position p) {
+<span class="fc" id="L88">        int x = p.getX(), y = p.getY();</span>
+<span class="fc bfc" id="L89" title="All 4 branches covered.">        if (y &lt; 0 || y &gt;= buildable.length) return false;</span>
+<span class="fc bfc" id="L90" title="All 4 branches covered.">        if (x &lt; 0 || x &gt;= buildable[0].length) return false;</span>
+<span class="fc" id="L91">        return buildable[y][x];</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

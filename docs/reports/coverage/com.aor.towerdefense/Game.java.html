@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Game.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">towerdefense</a> &gt; <a href="index.source.html" class="el_package">com.aor.towerdefense</a> &gt; <span class="el_source">Game.java</span></div><h1>Game.java</h1><pre class="source lang-java linenums">package com.aor.towerdefense;
+
+import com.aor.towerdefense.audio.AudioService;
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.states.GameManager;
+import com.aor.towerdefense.states.GameState;
+
+import java.io.IOException;
+
+public class Game {
+    private static final String BackgroundMusic = &quot;/music/music1.wav&quot;;
+    private final GUI gui;
+    private final GameManager gameManager;
+    private final AudioService audio;
+<span class="nc" id="L15">    private boolean running = true;</span>
+
+<span class="nc" id="L17">    public Game(GUI gui, AudioService audio) {</span>
+<span class="nc" id="L18">        this.gui = gui;</span>
+<span class="nc" id="L19">        this.audio = audio;</span>
+<span class="nc" id="L20">        this.gameManager = new GameManager(gui, audio);</span>
+<span class="nc" id="L21">    }</span>
+
+    public void run() throws IOException {
+<span class="nc" id="L24">        int fps = 60;</span>
+<span class="nc" id="L25">        int frameTime = 1000 / fps;</span>
+
+<span class="nc" id="L27">        audio.playLoop(BackgroundMusic);</span>
+
+<span class="nc bnc" id="L29" title="All 2 branches missed.">        while (running) {</span>
+            try {
+<span class="nc" id="L31">                long now = System.currentTimeMillis();</span>
+<span class="nc" id="L32">                GameState state = gameManager.getState();</span>
+<span class="nc bnc" id="L33" title="All 2 branches missed.">                if (state == null) break;</span>
+
+<span class="nc" id="L35">                GUI.ACTION action = gui.getNextAction();</span>
+<span class="nc" id="L36">                state.keyPressed(action);</span>
+
+<span class="nc" id="L38">                state.step(now);</span>
+<span class="nc" id="L39">                state.render();</span>
+
+<span class="nc bnc" id="L41" title="All 2 branches missed.">                if (gameManager.quitRequest()) {</span>
+<span class="nc" id="L42">                    running = false;</span>
+                }
+
+<span class="nc" id="L45">                long elapsedTime = System.currentTimeMillis() - now;</span>
+<span class="nc" id="L46">                long sleepTime = frameTime - elapsedTime;</span>
+
+                try {
+<span class="nc bnc" id="L49" title="All 2 branches missed.">                    if (sleepTime &gt; 0) Thread.sleep(sleepTime);</span>
+<span class="nc" id="L50">                } catch (InterruptedException ignored) {</span>
+<span class="nc" id="L51">                }</span>
+            }
+
+            //helps in debugging
+<span class="nc" id="L55">            catch (Exception e) {</span>
+<span class="nc" id="L56">                System.err.println(&quot;CRASH DETECTED:&quot;);</span>
+<span class="nc" id="L57">                e.printStackTrace();</span>
+<span class="nc" id="L58">                running = false;</span>
+<span class="nc" id="L59">            }</span>
+        }
+<span class="nc" id="L61">        audio.stop();</span>
+<span class="nc" id="L62">        gui.close();</span>
+<span class="nc" id="L63">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

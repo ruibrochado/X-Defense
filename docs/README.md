@@ -144,6 +144,24 @@ Several core gameplay parameters are hardcoded directly into the codebase, parti
 
 ## Testing
 
+This project was validated with automated tests and coverage analysis to ensure correctness and to quantify how much of the codebase is exercised by the test suite. The testing work focuses mainly on unit tests over the core game logic (Model) and the decision layer (Controllers), while also including tests over state flow and selected viewer/GUI behaviors when feasible.
+
+### [Test Coverage Report](docs/reports/coverage/index.html)
+
+<div align="center">
+
+![JaCoCo Coverage Report](docs/images/TestCoverage.png)
+
+</div>
+
+### [Test Mutation Report](docs/reports/pitest/index.html)
+
+<div align="center">
+
+![PIT Mutation Report](docs/images/TestMutation.png)
+
+</div>
+
 
 ## General Structure
 
@@ -181,6 +199,12 @@ Represents auxiliary infrastructure components, such as routing logic.
 Patterns that are properties of a class (Singleton) or method structure (Template Method) are annotated using UML stereotypes (<< Singleton >> and << template >>) instead of a dedicated color.
 
 ### Detailed Class UML Diagram
+
+<div align="center">
+
+![Detailed Class UML Diagram](docs/images/DetailedClassUMLDiagram.png)
+
+</div>
 
 ## Self-Evaluation
 

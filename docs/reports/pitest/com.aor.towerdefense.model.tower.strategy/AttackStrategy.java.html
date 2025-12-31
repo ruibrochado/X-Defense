@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>AttackStrategy.java</h1>
+
+<table class="src">
+
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package com.aor.towerdefense.model.tower.strategy;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import com.aor.towerdefense.model.Position;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import com.aor.towerdefense.model.enemy.Enemy;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.ArrayList;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.List;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>public interface AttackStrategy {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    List&#60;Enemy&#62; selectTargets(Position towerPos, int range, List&#60;Enemy&#62; enemies);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    default int dist2(Position a, Position b) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_13'/>
+13
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_13'>1</a>
+<span>
+1. dist2 : Replaced integer subtraction with addition &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        int dx = a.getX() - b.getX();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_14'/>
+14
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_14'>1</a>
+<span>
+1. dist2 : Replaced integer subtraction with addition &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        int dy = a.getY() - b.getY();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_15'/>
+15
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_15'>4</a>
+<span>
+1. dist2 : replaced int return with 0 for com/aor/towerdefense/model/tower/strategy/AttackStrategy::dist2 &rarr; KILLED<br/>
+2. dist2 : Replaced integer multiplication with division &rarr; KILLED<br/>
+3. dist2 : Replaced integer multiplication with division &rarr; KILLED<br/>
+4. dist2 : Replaced integer addition with subtraction &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return dx * dx + dy * dy;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    default List&#60;Enemy&#62; livingInRange(Position towerPos, int range, List&#60;Enemy&#62; enemies) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        List&#60;Enemy&#62; out = new ArrayList&#60;&#62;();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_20'/>
+20
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_20'>1</a>
+<span>
+1. livingInRange : Replaced integer multiplication with division &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        int r2 = range * range;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        for (Enemy e : enemies) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_23'/>
+23
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_23'>2</a>
+<span>
+1. livingInRange : negated conditional &rarr; KILLED<br/>
+2. livingInRange : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            if (e == null || e.isDead()) continue;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            Position ep = e.getPosition();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_26'/>
+26
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_26'>2</a>
+<span>
+1. livingInRange : changed conditional boundary &rarr; KILLED<br/>
+2. livingInRange : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            if (dist2(towerPos, ep) &#60;= r2) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_27'/>
+27
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_27'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                out.add(e);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_29'/>
+29
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_29'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_30'/>
+30
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_30'>1</a>
+<span>
+1. livingInRange : replaced return value with Collections.emptyList for com/aor/towerdefense/model/tower/strategy/AttackStrategy::livingInRange &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return out;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_31'/>
+31
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_31'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_32'/>
+32
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_32'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_33'/>
+33
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_33'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    default List&#60;Enemy&#62; pickOneInRange(Position towerPos, int range, List&#60;Enemy&#62; enemies, boolean pickClosest) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_34'/>
+34
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_34'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        List&#60;Enemy&#62; candidates = livingInRange(towerPos, range, enemies);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_35'/>
+35
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_35'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_36'/>
+36
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_36'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        Enemy best = null;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_37'/>
+37
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_37'>1</a>
+<span>
+1. pickOneInRange : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        int bestD2 = pickClosest ? Integer.MAX_VALUE : -1;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_38'/>
+38
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_38'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_39'/>
+39
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_39'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        for (Enemy e : candidates) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_40'/>
+40
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_40'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            int d2 = dist2(towerPos, e.getPosition());</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_41'/>
+41
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_41'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_42'/>
+42
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_42'>1</a>
+<span>
+1. pickOneInRange : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            if (pickClosest) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_43'/>
+43
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_43'>2</a>
+<span>
+1. pickOneInRange : changed conditional boundary &rarr; KILLED<br/>
+2. pickOneInRange : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                if (d2 &#60; bestD2) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_44'/>
+44
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_44'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                    bestD2 = d2;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_45'/>
+45
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_45'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                    best = e;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_46'/>
+46
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_46'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_47'/>
+47
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_47'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            } else {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_48'/>
+48
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_48'>2</a>
+<span>
+1. pickOneInRange : changed conditional boundary &rarr; KILLED<br/>
+2. pickOneInRange : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                if (d2 &#62; bestD2) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_49'/>
+49
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_49'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                    bestD2 = d2;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_50'/>
+50
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_50'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                    best = e;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_51'/>
+51
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_51'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_52'/>
+52
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_52'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_53'/>
+53
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_53'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_54'/>
+54
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_54'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_55'/>
+55
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_55'>2</a>
+<span>
+1. pickOneInRange : replaced return value with Collections.emptyList for com/aor/towerdefense/model/tower/strategy/AttackStrategy::pickOneInRange &rarr; KILLED<br/>
+2. pickOneInRange : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return best == null ? List.of() : List.of(best);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_56'/>
+56
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_56'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_57'/>
+57
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_57'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@47f04e4d_58'/>
+58
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_58'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@47f04e4d_13'>13</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_13'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>dist2<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.strategy.AoeRangeTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AoeRangeTest]/[method:selectTargets_returnsLivingEnemiesInRange_andIncludesBoundary()]</span></span> Replaced integer subtraction with addition &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@47f04e4d_14'>14</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_14'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>dist2<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.strategy.AoeRangeTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AoeRangeTest]/[method:selectTargets_returnsLivingEnemiesInRange_andIncludesBoundary()]</span></span> Replaced integer subtraction with addition &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@47f04e4d_15'>15</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_15'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>dist2<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.strategy.AttackStrategyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AttackStrategyTest]/[method:livingInRange_includesEnemyAtExactRangeBoundary_andExcludesOutside()]</span></span> replaced int return with 0 for com/aor/towerdefense/model/tower/strategy/AttackStrategy::dist2 &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>dist2<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.strategy.AttackStrategyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AttackStrategyTest]/[method:livingInRange_includesEnemyAtExactRangeBoundary_andExcludesOutside()]</span></span> Replaced integer multiplication with division &rarr; KILLED</p> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>dist2<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.strategy.AttackStrategyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AttackStrategyTest]/[method:livingInRange_includesEnemyAtExactRangeBoundary_andExcludesOutside()]</span></span> Replaced integer multiplication with division &rarr; KILLED</p> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>dist2<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.TowerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.TowerTest]/[method:updateDoesNothingWhenNoTargets()]</span></span> Replaced integer addition with subtraction &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@47f04e4d_20'>20</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_20'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>livingInRange<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.strategy.AttackStrategyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AttackStrategyTest]/[method:livingInRange_includesEnemyAtExactRangeBoundary_andExcludesOutside()]</span></span> Replaced integer multiplication with division &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@47f04e4d_23'>23</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_23'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>livingInRange<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.strategy.AttackStrategyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AttackStrategyTest]/[method:livingInRange_includesEnemyAtExactRangeBoundary_andExcludesOutside()]</span></span> negated conditional &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>livingInRange<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.strategy.AttackStrategyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AttackStrategyTest]/[method:livingInRange_includesEnemyAtExactRangeBoundary_andExcludesOutside()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@47f04e4d_26'>26</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_26'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>livingInRange<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.strategy.AttackStrategyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AttackStrategyTest]/[method:livingInRange_includesEnemyAtExactRangeBoundary_andExcludesOutside()]</span></span> changed conditional boundary &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>livingInRange<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.strategy.AttackStrategyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AttackStrategyTest]/[method:livingInRange_includesEnemyAtExactRangeBoundary_andExcludesOutside()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@47f04e4d_30'>30</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_30'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>livingInRange<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.strategy.AttackStrategyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AttackStrategyTest]/[method:livingInRange_includesEnemyAtExactRangeBoundary_andExcludesOutside()]</span></span> replaced return value with Collections.emptyList for com/aor/towerdefense/model/tower/strategy/AttackStrategy::livingInRange &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@47f04e4d_37'>37</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_37'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>pickOneInRange<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.strategy.AttackStrategyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AttackStrategyTest]/[method:pickClosest_breaksTiesByFirstEncountered()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@47f04e4d_42'>42</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_42'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>pickOneInRange<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.strategy.AttackStrategyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AttackStrategyTest]/[method:pickClosest_breaksTiesByFirstEncountered()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@47f04e4d_43'>43</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_43'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>pickOneInRange<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.strategy.AttackStrategyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AttackStrategyTest]/[method:pickClosest_breaksTiesByFirstEncountered()]</span></span> changed conditional boundary &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>pickOneInRange<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.strategy.AttackStrategyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AttackStrategyTest]/[method:pickClosest_breaksTiesByFirstEncountered()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@47f04e4d_48'>48</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_48'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>pickOneInRange<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.strategy.AttackStrategyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AttackStrategyTest]/[method:pickFarthest_breaksTiesByFirstEncountered_andCoversElseBranch()]</span></span> changed conditional boundary &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>pickOneInRange<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.strategy.AttackStrategyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AttackStrategyTest]/[method:pickFarthest_breaksTiesByFirstEncountered_andCoversElseBranch()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@47f04e4d_55'>55</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@47f04e4d_55'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>pickOneInRange<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.strategy.AttackStrategyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AttackStrategyTest]/[method:pickClosest_breaksTiesByFirstEncountered()]</span></span> replaced return value with Collections.emptyList for com/aor/towerdefense/model/tower/strategy/AttackStrategy::pickOneInRange &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>pickOneInRange<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.strategy.AttackStrategyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AttackStrategyTest]/[method:pickClosest_breaksTiesByFirstEncountered()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+<li class='mutator'>EMPTY_RETURNS</li>
+<li class='mutator'>FALSE_RETURNS</li>
+<li class='mutator'>INCREMENTS</li>
+<li class='mutator'>INVERT_NEGS</li>
+<li class='mutator'>MATH</li>
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+<li class='mutator'>NULL_RETURNS</li>
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+<li class='mutator'>TRUE_RETURNS</li>
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>com.aor.towerdefense.model.tower.strategy.AttackStrategyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AttackStrategyTest]/[method:livingInRange_includesEnemyAtExactRangeBoundary_andExcludesOutside()] (0 ms)</li><li>com.aor.towerdefense.model.tower.strategy.AttackStrategyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AttackStrategyTest]/[method:pickClosest_breaksTiesByFirstEncountered()] (0 ms)</li><li>com.aor.towerdefense.model.tower.strategy.AttackStrategyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AttackStrategyTest]/[method:pickFarthest_breaksTiesByFirstEncountered_andCoversElseBranch()] (0 ms)</li><li>com.aor.towerdefense.model.tower.strategy.AoeRangeTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AoeRangeTest]/[method:selectTargets_returnsLivingEnemiesInRange_andIncludesBoundary()] (0 ms)</li><li>com.aor.towerdefense.model.tower.TowerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.TowerTest]/[method:updateDoesNothingWhenNoTargets()] (0 ms)</li><li>com.aor.towerdefense.model.tower.strategy.LongRangeTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.LongRangeTest]/[method:selectTargets_returnsExactlyOneLivingEnemyInRange_andNotEmpty()] (0 ms)</li><li>com.aor.towerdefense.model.tower.TowerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.TowerTest]/[method:nonPositiveAttacksPerSecondMustCreateHugeCooldownSoItAttacksOnlyOnce()] (0 ms)</li><li>com.aor.towerdefense.model.tower.strategy.CloseRangeTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.CloseRangeTest]/[method:closeRangeTowerDamagesEnemyInRange()] (0 ms)</li><li>com.aor.towerdefense.model.tower.TowerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.TowerTest]/[method:whenNoTargetsTowerMustNotEnterCooldownAndMustAttackImmediatelyWhenTargetAppears()] (0 ms)</li><li>com.aor.towerdefense.model.tower.TowerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.TowerTest]/[method:negativeDtKillsCooldownBoundaryMutantByMakingCooldownObservable()] (0 ms)</li><li>com.aor.towerdefense.model.tower.TowerBehaviorTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.TowerBehaviorTest]/[method:towerAttacksThenRespectsCooldownThenAttacksAgain()] (0 ms)</li><li>com.aor.towerdefense.model.tower.TowerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.TowerTest]/[method:updateAttacksThenRespectsCooldown()] (0 ms)</li><li>com.aor.towerdefense.model.GameSessionTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.GameSessionTest]/[method:updateMustCallTowerAttackSystemSoEnemyTakesDamage()] (0 ms)</li><li>com.aor.towerdefense.controller.MapControllerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.controller.MapControllerTest]/[method:upgradeDeniedWhenNoCoinsShowsMessage()] (1 ms)</li><li>com.aor.towerdefense.model.GameSessionTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.GameSessionTest]/[method:upgradeTowerOnlyBetweenWavesAndConsumesCoins()] (1 ms)</li><li>com.aor.towerdefense.controller.MapControllerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.controller.MapControllerTest]/[method:selectingTowerAndUpgradingBetweenWaves()] (2 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.15.0
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ButtonManager.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">towerdefense</a> &gt; <a href="index.source.html" class="el_package">com.aor.towerdefense.gui.widgets</a> &gt; <span class="el_source">ButtonManager.java</span></div><h1>ButtonManager.java</h1><pre class="source lang-java linenums">package com.aor.towerdefense.gui.widgets;
+
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.model.Position;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * controls all buttons, detects when they've been activated and runs their onClick runnable
+ */
+<span class="fc" id="L13">public class ButtonManager {</span>
+<span class="fc" id="L14">    private final List&lt;Button&gt; buttons = new ArrayList&lt;&gt;(); // list of all buttons</span>
+<span class="fc" id="L15">    private Button activeButton = null; // if != null stores the button information that will be used in the next click</span>
+
+    public void addButton(Button button) {
+<span class="fc" id="L18">        buttons.add(button);</span>
+<span class="fc" id="L19">    }</span>
+
+    /**
+     * activates onClicks
+     */
+    public void handleMouseClick(Position clickPos) {
+        // verifies if the click was inside a button
+<span class="fc bfc" id="L26" title="All 2 branches covered.">        for (Button button : buttons) {</span>
+<span class="fc bfc" id="L27" title="All 2 branches covered.">            if (button.contains(clickPos)) {</span>
+                // deactivates the previous button
+<span class="fc bfc" id="L29" title="All 4 branches covered.">                if (activeButton != null &amp;&amp; activeButton != button) {</span>
+<span class="fc" id="L30">                    activeButton.setActive(false);</span>
+                }
+                // activates the new button
+<span class="fc" id="L33">                button.setActive(true);</span>
+<span class="fc" id="L34">                activeButton = button;</span>
+<span class="fc" id="L35">                button.click();</span>
+<span class="fc" id="L36">                return;</span>
+            }
+<span class="fc" id="L38">        }</span>
+<span class="fc bfc" id="L39" title="All 2 branches covered.">        if (activeButton != null) {</span>
+<span class="fc" id="L40">            activeButton.setActive(false);</span>
+<span class="fc" id="L41">            activeButton = null;</span>
+        }
+<span class="fc" id="L43">    }</span>
+
+    public void drawButtons(GUI gui) throws IOException {
+<span class="fc bfc" id="L46" title="All 2 branches covered.">        for (Button button : buttons) {</span>
+<span class="fc" id="L47">            button.draw(gui);</span>
+<span class="fc" id="L48">        }</span>
+<span class="fc" id="L49">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

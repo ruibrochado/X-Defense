@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LanternaGUI.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">towerdefense</a> &gt; <a href="index.source.html" class="el_package">com.aor.towerdefense.gui</a> &gt; <span class="el_source">LanternaGUI.java</span></div><h1>LanternaGUI.java</h1><pre class="source lang-java linenums">package com.aor.towerdefense.gui;
+
+import com.aor.towerdefense.gui.input.MouseClickListener;
+import com.googlecode.lanterna.TerminalPosition;
+import com.googlecode.lanterna.TerminalSize;
+import com.googlecode.lanterna.TextCharacter;
+import com.googlecode.lanterna.TextColor;
+import com.googlecode.lanterna.graphics.TextGraphics;
+import com.googlecode.lanterna.input.KeyStroke;
+import com.googlecode.lanterna.input.KeyType;
+import com.googlecode.lanterna.screen.Screen;
+import com.googlecode.lanterna.screen.TerminalScreen;
+import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
+import com.googlecode.lanterna.terminal.Terminal;
+import com.googlecode.lanterna.terminal.swing.AWTTerminalFontConfiguration;
+import com.googlecode.lanterna.terminal.swing.AWTTerminalFrame;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.viewer.Color;
+import com.aor.towerdefense.viewer.render.FontLoader;
+
+import java.awt.*;
+import java.io.IOException;
+import java.net.URISyntaxException;
+
+public class LanternaGUI implements GUI {
+    private final Screen screen;
+    private final TextGraphics graphics;
+    private final int width;
+    private final int height;
+    private Terminal terminal;
+    private MouseClickListener mouseClickListener;
+
+<span class="nc" id="L33">    public LanternaGUI(int width, int height) throws IOException, URISyntaxException, FontFormatException {</span>
+<span class="nc" id="L34">        this.terminal = createTerminal(width, height);</span>
+<span class="nc" id="L35">        Screen scr = createScreen(terminal);</span>
+<span class="nc" id="L36">        this.screen = scr;</span>
+<span class="nc" id="L37">        this.graphics = scr.newTextGraphics();</span>
+
+<span class="nc" id="L39">        TerminalSize size = scr.getTerminalSize();</span>
+<span class="nc" id="L40">        this.width = size.getColumns();</span>
+<span class="nc" id="L41">        this.height = size.getRows();</span>
+<span class="nc" id="L42">        setupMouseListener();</span>
+<span class="nc" id="L43">    }</span>
+
+    //For Tests
+<span class="fc" id="L46">    public LanternaGUI(Screen screen, TextGraphics graphics, int width, int height) {</span>
+<span class="fc" id="L47">        this.screen = screen;</span>
+<span class="fc" id="L48">        this.graphics = graphics;</span>
+<span class="fc" id="L49">        this.width = width;</span>
+<span class="fc" id="L50">        this.height = height;</span>
+<span class="fc" id="L51">    }</span>
+
+    private void setupMouseListener() {
+<span class="pc bpc" id="L54" title="1 of 2 branches missed.">        if (terminal instanceof AWTTerminalFrame awtTerminal) {</span>
+<span class="fc" id="L55">            java.awt.Component component = awtTerminal.getComponent(0);</span>
+
+<span class="fc" id="L57">            component.addMouseListener(new java.awt.event.MouseAdapter() {</span>
+                @Override
+                public void mouseClicked(java.awt.event.MouseEvent e) {
+<span class="fc" id="L60">                    int cellWidth = component.getWidth() / awtTerminal.getTerminalSize().getColumns();</span>
+<span class="fc" id="L61">                    int cellHeight = component.getHeight() / awtTerminal.getTerminalSize().getRows();</span>
+
+<span class="fc" id="L63">                    int cellX = e.getX() / cellWidth;</span>
+<span class="fc" id="L64">                    int cellY = e.getY() / cellHeight;</span>
+<span class="fc" id="L65">                    Position clickPos = new Position(cellX, cellY);</span>
+
+<span class="fc bfc" id="L67" title="All 2 branches covered.">                    if (e.getButton() == java.awt.event.MouseEvent.BUTTON1) {</span>
+<span class="pc bpc" id="L68" title="1 of 2 branches missed.">                        if (mouseClickListener != null) {</span>
+<span class="fc" id="L69">                            mouseClickListener.onMouseClick(clickPos);</span>
+                        }
+                    }
+<span class="fc" id="L72">                }</span>
+            });
+        }
+<span class="fc" id="L75">    }</span>
+
+    @Override
+    public void setMouseClickListener(MouseClickListener listener) {
+<span class="fc" id="L79">        this.mouseClickListener = listener;</span>
+<span class="fc" id="L80">    }</span>
+
+    @Override
+    public void drawButton(Position position, String text, boolean isActive, Color textColor, Color bgColor) {
+<span class="fc" id="L84">        int buttonWidth = text.length() + 2;</span>
+<span class="fc" id="L85">        drawRectangle(position, buttonWidth, 1, bgColor);</span>
+<span class="fc" id="L86">        drawText(new Position(position.getX() + 1, position.getY()), text, textColor, bgColor);</span>
+<span class="fc" id="L87">    }</span>
+
+    private Terminal createTerminal(int width, int height)
+            throws IOException, URISyntaxException, FontFormatException {
+
+<span class="nc" id="L92">        AWTTerminalFontConfiguration fontConfig = loadSquareFont();</span>
+
+<span class="nc" id="L94">        DefaultTerminalFactory factory = new DefaultTerminalFactory()</span>
+<span class="nc" id="L95">                .setInitialTerminalSize(new TerminalSize(width, height))</span>
+<span class="nc" id="L96">                .setTerminalEmulatorFontConfiguration(fontConfig)</span>
+<span class="nc" id="L97">                .setForceAWTOverSwing(true)</span>
+<span class="nc" id="L98">                .setTerminalEmulatorTitle(&quot;X DEFENSE&quot;);</span>
+
+<span class="nc" id="L100">        return factory.createTerminal();</span>
+    }
+
+    private Screen createScreen(Terminal terminal) throws IOException {
+<span class="nc" id="L104">        Screen scr = new TerminalScreen(terminal);</span>
+<span class="nc" id="L105">        scr.setCursorPosition(null);</span>
+<span class="nc" id="L106">        scr.startScreen();</span>
+<span class="nc" id="L107">        scr.doResizeIfNecessary();</span>
+
+<span class="nc" id="L109">        return scr;</span>
+    }
+
+    private AWTTerminalFontConfiguration loadSquareFont()
+            throws URISyntaxException, IOException, FontFormatException {
+
+<span class="nc" id="L115">        FontLoader loader = new FontLoader();</span>
+<span class="nc" id="L116">        Font baseFont = loader.loadFont(&quot;square.ttf&quot;);</span>
+
+<span class="nc" id="L118">        return AWTTerminalFontConfiguration.newInstance(baseFont);</span>
+    }
+
+    @Override
+    public void clear() {
+<span class="fc" id="L123">        screen.clear();</span>
+<span class="fc" id="L124">    }</span>
+
+    @Override
+    public void refresh() throws IOException {
+<span class="fc" id="L128">        screen.doResizeIfNecessary();</span>
+<span class="fc" id="L129">        screen.refresh();</span>
+<span class="fc" id="L130">    }</span>
+
+    @Override
+    public void close() throws IOException {
+<span class="fc" id="L134">        screen.close();</span>
+<span class="fc" id="L135">    }</span>
+
+    @Override
+    public int getWidth() {
+<span class="fc" id="L139">        return width;</span>
+    }
+
+    @Override
+    public int getHeight() {
+<span class="fc" id="L144">        return height;</span>
+    }
+
+    @Override
+    public void drawChar(Position position, char c, Color color) {
+<span class="fc" id="L149">        TextColor bg = null;</span>
+        try {
+<span class="fc" id="L151">            TextCharacter back = screen.getBackCharacter(</span>
+<span class="fc" id="L152">                    new TerminalPosition(position.getX(), position.getY())</span>
+            );
+<span class="fc bfc" id="L154" title="All 2 branches covered.">            if (back != null) bg = back.getBackgroundColor();</span>
+<span class="nc" id="L155">        } catch (Exception ignored) {</span>
+<span class="fc" id="L156">        }</span>
+
+<span class="fc bfc" id="L158" title="All 2 branches covered.">        if (bg != null) graphics.setBackgroundColor(bg);</span>
+
+<span class="fc" id="L160">        graphics.setForegroundColor(color.toTextColor());</span>
+<span class="fc" id="L161">        graphics.putString(position.getX(), position.getY(), String.valueOf(c));</span>
+<span class="fc" id="L162">    }</span>
+
+    public void drawText(Position position, String text, Color textcolor, Color backgroundcolor) {
+<span class="fc" id="L165">        graphics.setBackgroundColor(backgroundcolor.toTextColor());</span>
+<span class="fc" id="L166">        graphics.setForegroundColor(textcolor.toTextColor());</span>
+<span class="fc" id="L167">        graphics.putString(position.getX(), position.getY(), text);</span>
+<span class="fc" id="L168">    }</span>
+
+    @Override
+    public void drawRectangle(Position position, int width, int height, Color color) {
+<span class="fc" id="L172">        graphics.setBackgroundColor(color.toTextColor());</span>
+<span class="fc" id="L173">        graphics.fillRectangle(</span>
+<span class="fc" id="L174">                new TerminalPosition(position.getX(), position.getY()),</span>
+                new TerminalSize(width, height),
+                ' '
+        );
+<span class="fc" id="L178">    }</span>
+
+    @Override
+    public ACTION getNextAction() throws IOException {
+<span class="fc" id="L182">        KeyStroke key = screen.pollInput();</span>
+<span class="fc bfc" id="L183" title="All 2 branches covered.">        if (key == null) return ACTION.NONE;</span>
+
+<span class="fc" id="L185">        KeyType type = key.getKeyType();</span>
+<span class="fc" id="L186">        Character c = key.getCharacter();</span>
+
+<span class="fc bfc" id="L188" title="All 2 branches covered.">        if (type == KeyType.Escape) {</span>
+<span class="fc" id="L189">            return ACTION.PAUSE;</span>
+        }
+
+
+<span class="fc bfc" id="L193" title="All 2 branches covered.">        if (c != null) {</span>
+<span class="fc bfc" id="L194" title="All 2 branches covered.">            if (Character.toLowerCase(c) == 'x') {</span>
+<span class="fc" id="L195">                return ACTION.CANCEL_TOWER;</span>
+            }
+        }
+
+<span class="fc" id="L199">        return ACTION.NONE;</span>
+    }
+
+    //TextCharacter ch = new TextCharacter(' ', color, color);
+    @Override
+    public void drawPixel(Position position, int r, int g, int b) {
+<span class="fc" id="L205">        TextColor.RGB color = new TextColor.RGB(r, g, b);</span>
+<span class="fc" id="L206">        TextCharacter ch = TextCharacter.fromCharacter(' ', color, color)[0];</span>
+<span class="fc" id="L207">        graphics.setCharacter(position.getX(), position.getY(), ch);</span>
+<span class="fc" id="L208">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

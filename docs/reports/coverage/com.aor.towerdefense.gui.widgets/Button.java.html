@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Button.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">towerdefense</a> &gt; <a href="index.source.html" class="el_package">com.aor.towerdefense.gui.widgets</a> &gt; <span class="el_source">Button.java</span></div><h1>Button.java</h1><pre class="source lang-java linenums">package com.aor.towerdefense.gui.widgets;
+
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.viewer.Color;
+
+import java.io.IOException;
+
+public class Button {
+    private final Position position;
+    private final Runnable onClick;   // code that runs when you click the button
+    private String text;
+<span class="fc" id="L13">    private boolean isActive = false; // has this button been clicked?</span>
+<span class="fc" id="L14">    private boolean visible = true;</span>
+<span class="fc" id="L15">    private boolean enabled = true;</span>
+    private final Color textColor;
+    private final Color bgColor;
+
+<span class="fc" id="L19">    public Button(Position position, String text, Runnable onClick, Color textColor, Color bgColor) {</span>
+<span class="fc" id="L20">        this.position = position;</span>
+<span class="fc" id="L21">        this.text = text;</span>
+<span class="fc" id="L22">        this.onClick = onClick;</span>
+<span class="fc" id="L23">        this.textColor = textColor;</span>
+<span class="fc" id="L24">        this.bgColor = bgColor;</span>
+<span class="fc" id="L25">    }</span>
+
+    public void setText(String text) {
+<span class="fc" id="L28">        this.text = text;</span>
+<span class="fc" id="L29">    }</span>
+
+    public void setVisible(boolean visible) {
+<span class="fc" id="L32">        this.visible = visible;</span>
+<span class="fc" id="L33">    }</span>
+
+    public void setEnabled(boolean enabled) {
+<span class="fc" id="L36">        this.enabled = enabled;</span>
+<span class="fc" id="L37">    }</span>
+
+    //verify if clickPos is inside the button limits
+    public boolean contains(Position clickPos) {
+<span class="fc bfc" id="L41" title="All 4 branches covered.">        if (!visible || !enabled) return false;</span>
+
+<span class="fc" id="L43">        int buttonWidth = text.length() + 2; // Text + padding</span>
+<span class="fc bfc" id="L44" title="All 2 branches covered.">        return clickPos.getX() &gt;= position.getX() &amp;&amp;</span>
+<span class="fc bfc" id="L45" title="All 2 branches covered.">                clickPos.getX() &lt;= position.getX() + buttonWidth &amp;&amp;</span>
+<span class="pc bpc" id="L46" title="1 of 2 branches missed.">                clickPos.getY() &gt;= position.getY() - 1 &amp;&amp;</span>
+<span class="fc bfc" id="L47" title="All 2 branches covered.">                clickPos.getY() &lt;= position.getY() + 1; // Buttons are 3 rows high now</span>
+    }
+
+    public void draw(GUI gui) throws IOException {
+<span class="fc bfc" id="L51" title="All 2 branches covered.">        if (!visible) return;</span>
+<span class="fc" id="L52">        gui.drawButton(position, text, isActive, textColor, bgColor);</span>
+<span class="fc" id="L53">    }</span>
+
+    public void setActive(boolean active) {
+<span class="pc bpc" id="L56" title="2 of 6 branches missed.">        this.isActive = active &amp;&amp; visible &amp;&amp; enabled;</span>
+<span class="fc" id="L57">    }</span>
+
+    public void click() {
+<span class="fc bfc" id="L60" title="All 4 branches covered.">        if (!visible || !enabled) return;</span>
+<span class="pc bpc" id="L61" title="1 of 2 branches missed.">        if (onClick != null) onClick.run();</span>
+<span class="fc" id="L62">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

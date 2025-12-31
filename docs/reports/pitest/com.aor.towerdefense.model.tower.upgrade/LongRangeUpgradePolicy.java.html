@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>LongRangeUpgradePolicy.java</h1>
+
+<table class="src">
+
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package com.aor.towerdefense.model.tower.upgrade;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>public class LongRangeUpgradePolicy implements TowerUpgradePolicy {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private static final int MAX = 3;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    private static final double[] DMG_MUL = {1.00, 1.25, 1.55, 1.90};</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    private static final double[] SPD_MUL = {1.00, 1.12, 1.28, 1.48};</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    private static final int[] DMG_COST = {0, 55, 95, 150};</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    private static final int[] SPD_COST = {0, 50, 90, 140};</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    @Override</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public int maxLevel() {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_14'/>
+14
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_14'>1</a>
+<span>
+1. maxLevel : replaced int return with 0 for com/aor/towerdefense/model/tower/upgrade/LongRangeUpgradePolicy::maxLevel &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return MAX;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    @Override</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public int cost(UpgradeType type, int nextLevel) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_19'/>
+19
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_19'>5</a>
+<span>
+1. cost : replaced int return with 0 for com/aor/towerdefense/model/tower/upgrade/LongRangeUpgradePolicy::cost &rarr; KILLED<br/>
+2. cost : changed conditional boundary &rarr; KILLED<br/>
+3. cost : negated conditional &rarr; KILLED<br/>
+4. cost : negated conditional &rarr; KILLED<br/>
+5. cost : changed conditional boundary &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (nextLevel &#60; 1 || nextLevel &#62; MAX) return Integer.MAX_VALUE;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_20'/>
+20
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_20'>2</a>
+<span>
+1. cost : replaced int return with 0 for com/aor/towerdefense/model/tower/upgrade/LongRangeUpgradePolicy::cost &rarr; KILLED<br/>
+2. cost : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return type == UpgradeType.DAMAGE ? DMG_COST[nextLevel] : SPD_COST[nextLevel];</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    @Override</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public double multiplier(UpgradeType type, int level) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        int lv = Math.max(0, Math.min(MAX, level));</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_26'/>
+26
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_26'>2</a>
+<span>
+1. multiplier : negated conditional &rarr; KILLED<br/>
+2. multiplier : replaced double return with 0.0d for com/aor/towerdefense/model/tower/upgrade/LongRangeUpgradePolicy::multiplier &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return type == UpgradeType.DAMAGE ? DMG_MUL[lv] : SPD_MUL[lv];</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_27'/>
+27
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_27'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@642a16aa_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@642a16aa_14'>14</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_14'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>maxLevel<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.upgrade.UpgradePoliciesTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.upgrade.UpgradePoliciesTest]/[method:maxLevelIsThree()]</span></span> replaced int return with 0 for com/aor/towerdefense/model/tower/upgrade/LongRangeUpgradePolicy::maxLevel &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@642a16aa_19'>19</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_19'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>cost<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.upgrade.LongRangeUpgradePolicyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.upgrade.LongRangeUpgradePolicyTest]/[method:costCoversInvalidAndValidLevelsForBothTypes()]</span></span> replaced int return with 0 for com/aor/towerdefense/model/tower/upgrade/LongRangeUpgradePolicy::cost &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>cost<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.upgrade.LongRangeUpgradePolicyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.upgrade.LongRangeUpgradePolicyTest]/[method:costCoversInvalidAndValidLevelsForBothTypes()]</span></span> changed conditional boundary &rarr; KILLED</p> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>cost<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.upgrade.LongRangeUpgradePolicyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.upgrade.LongRangeUpgradePolicyTest]/[method:costCoversInvalidAndValidLevelsForBothTypes()]</span></span> negated conditional &rarr; KILLED</p> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>cost<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.upgrade.LongRangeUpgradePolicyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.upgrade.LongRangeUpgradePolicyTest]/[method:costCoversInvalidAndValidLevelsForBothTypes()]</span></span> negated conditional &rarr; KILLED</p> <p class='KILLED'><span class='pop'>5.<span><b>5</b><br/><b>Location : </b>cost<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.upgrade.LongRangeUpgradePolicyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.upgrade.LongRangeUpgradePolicyTest]/[method:costCoversInvalidAndValidLevelsForBothTypes()]</span></span> changed conditional boundary &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@642a16aa_20'>20</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_20'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>cost<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.upgrade.LongRangeUpgradePolicyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.upgrade.LongRangeUpgradePolicyTest]/[method:costCoversInvalidAndValidLevelsForBothTypes()]</span></span> replaced int return with 0 for com/aor/towerdefense/model/tower/upgrade/LongRangeUpgradePolicy::cost &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>cost<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.upgrade.LongRangeUpgradePolicyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.upgrade.LongRangeUpgradePolicyTest]/[method:costCoversInvalidAndValidLevelsForBothTypes()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@642a16aa_26'>26</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@642a16aa_26'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>multiplier<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.upgrade.LongRangeUpgradePolicyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.upgrade.LongRangeUpgradePolicyTest]/[method:multiplierReturnsExpectedValuesAndClampsLevel()]</span></span> negated conditional &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>multiplier<br/><b>Killed by : </b>com.aor.towerdefense.model.tower.upgrade.LongRangeUpgradePolicyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.upgrade.LongRangeUpgradePolicyTest]/[method:multiplierReturnsExpectedValuesAndClampsLevel()]</span></span> replaced double return with 0.0d for com/aor/towerdefense/model/tower/upgrade/LongRangeUpgradePolicy::multiplier &rarr; KILLED</p> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+<li class='mutator'>EMPTY_RETURNS</li>
+<li class='mutator'>FALSE_RETURNS</li>
+<li class='mutator'>INCREMENTS</li>
+<li class='mutator'>INVERT_NEGS</li>
+<li class='mutator'>MATH</li>
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+<li class='mutator'>NULL_RETURNS</li>
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+<li class='mutator'>TRUE_RETURNS</li>
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>com.aor.towerdefense.model.tower.upgrade.LongRangeUpgradePolicyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.upgrade.LongRangeUpgradePolicyTest]/[method:multiplierReturnsExpectedValuesAndClampsLevel()] (0 ms)</li><li>com.aor.towerdefense.model.tower.upgrade.UpgradePoliciesTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.upgrade.UpgradePoliciesTest]/[method:multiplierClampsLevelToRange()] (0 ms)</li><li>com.aor.towerdefense.model.tower.TowerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.TowerTest]/[method:effectiveStatsIncreaseWithUpgrades()] (0 ms)</li><li>com.aor.towerdefense.model.tower.upgrade.LongRangeUpgradePolicyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.upgrade.LongRangeUpgradePolicyTest]/[method:costCoversInvalidAndValidLevelsForBothTypes()] (0 ms)</li><li>com.aor.towerdefense.model.tower.upgrade.UpgradePoliciesTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.upgrade.UpgradePoliciesTest]/[method:maxLevelIsThree()] (0 ms)</li><li>com.aor.towerdefense.model.tower.TowerBehaviorTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.TowerBehaviorTest]/[method:upgradesStopAtMaxAndCostBecomesMinusOneWhenMaxed()] (0 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.15.0
+
+</body>
+</html>

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>EnemyType.java</h1>
+
+<table class="src">
+
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package com.aor.towerdefense.model.enemy;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>public enum EnemyType {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    RED(2, 14, 5),</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    BLUE(3, 30, 10),</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    GREEN(4, 12, 7),</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    YELLOW(6, 20, 15);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private final int speed;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private final int maxHealth;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private final int reward;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    EnemyType(int speed, int maxHealth, int reward) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        this.speed = speed;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        this.maxHealth = maxHealth;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        this.reward = reward;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    // Getters</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public int getMaxHealth() {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_20'/>
+20
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_20'>1</a>
+<span>
+1. getMaxHealth : replaced int return with 0 for com/aor/towerdefense/model/enemy/EnemyType::getMaxHealth &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return maxHealth;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public int getReward() {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_24'/>
+24
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_24'>1</a>
+<span>
+1. getReward : replaced int return with 0 for com/aor/towerdefense/model/enemy/EnemyType::getReward &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return reward;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_27'/>
+27
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_27'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public long getMoveDelay() {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_28'/>
+28
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_28'>2</a>
+<span>
+1. getMoveDelay : replaced long return with 0 for com/aor/towerdefense/model/enemy/EnemyType::getMoveDelay &rarr; KILLED<br/>
+2. getMoveDelay : Replaced integer division with multiplication &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return 1000 / speed;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_29'/>
+29
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_29'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@72a2312e_30'/>
+30
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_30'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@72a2312e_20'>20</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_20'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>getMaxHealth<br/><b>Killed by : </b>com.aor.towerdefense.model.enemy.EnemyTypeTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.enemy.EnemyTypeTest]/[method:gettersExposeConfiguredValues()]</span></span> replaced int return with 0 for com/aor/towerdefense/model/enemy/EnemyType::getMaxHealth &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@72a2312e_24'>24</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_24'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>getReward<br/><b>Killed by : </b>com.aor.towerdefense.model.enemy.EnemyTypeTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.enemy.EnemyTypeTest]/[method:gettersExposeConfiguredValues()]</span></span> replaced int return with 0 for com/aor/towerdefense/model/enemy/EnemyType::getReward &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@72a2312e_28'>28</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@72a2312e_28'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>getMoveDelay<br/><b>Killed by : </b>com.aor.towerdefense.model.enemy.EnemyTypeTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.enemy.EnemyTypeTest]/[method:gettersExposeConfiguredValues()]</span></span> replaced long return with 0 for com/aor/towerdefense/model/enemy/EnemyType::getMoveDelay &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>getMoveDelay<br/><b>Killed by : </b>com.aor.towerdefense.model.enemy.EnemyTypeTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.enemy.EnemyTypeTest]/[method:moveDelayIsPositiveAndDecreasesWhenEnemyIsFaster()]</span></span> Replaced integer division with multiplication &rarr; KILLED</p> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+<li class='mutator'>EMPTY_RETURNS</li>
+<li class='mutator'>FALSE_RETURNS</li>
+<li class='mutator'>INCREMENTS</li>
+<li class='mutator'>INVERT_NEGS</li>
+<li class='mutator'>MATH</li>
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+<li class='mutator'>NULL_RETURNS</li>
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+<li class='mutator'>TRUE_RETURNS</li>
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>com.aor.towerdefense.model.enemy.EnemyTypeTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.enemy.EnemyTypeTest]/[method:gettersExposeConfiguredValues()] (0 ms)</li><li>com.aor.towerdefense.model.enemy.EnemyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.enemy.EnemyTest]/[method:reachedEndTrueForSingleTilePath()] (0 ms)</li><li>com.aor.towerdefense.model.ArenaTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.ArenaTest]/[method:addEnemyIgnoresNullAndSnapshotsAreImmutable()] (0 ms)</li><li>com.aor.towerdefense.viewer.game.ViewersTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.viewer.game.ViewersTest]/[method:enemyViewerDrawsXWithCorrectColor()] (0 ms)</li><li>com.aor.towerdefense.model.enemy.EnemyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.enemy.EnemyTest]/[method:takeDamageGuardsAndClamps()] (0 ms)</li><li>com.aor.towerdefense.model.enemy.EnemyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.enemy.EnemyTest]/[method:movesOnlyWhenDelayPassed()] (0 ms)</li><li>com.aor.towerdefense.model.tower.strategy.AttackStrategyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AttackStrategyTest]/[method:livingInRange_includesEnemyAtExactRangeBoundary_andExcludesOutside()] (0 ms)</li><li>com.aor.towerdefense.model.ArenaTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.ArenaTest]/[method:moveEnemiesDelegatesToEnemyMove()] (0 ms)</li><li>com.aor.towerdefense.model.tower.strategy.AttackStrategyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AttackStrategyTest]/[method:pickClosest_breaksTiesByFirstEncountered()] (0 ms)</li><li>com.aor.towerdefense.model.ArenaTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.ArenaTest]/[method:cleanupRemovesDeadAndReachedEndAndComputesFrameResult()] (0 ms)</li><li>com.aor.towerdefense.model.tower.strategy.AttackStrategyTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AttackStrategyTest]/[method:pickFarthest_breaksTiesByFirstEncountered_andCoversElseBranch()] (0 ms)</li><li>com.aor.towerdefense.model.tower.strategy.AoeRangeTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.AoeRangeTest]/[method:selectTargets_returnsLivingEnemiesInRange_andIncludesBoundary()] (0 ms)</li><li>com.aor.towerdefense.model.tower.TowerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.TowerTest]/[method:updateDoesNothingWhenNoTargets()] (0 ms)</li><li>com.aor.towerdefense.model.tower.strategy.LongRangeTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.LongRangeTest]/[method:selectTargets_returnsExactlyOneLivingEnemyInRange_andNotEmpty()] (0 ms)</li><li>com.aor.towerdefense.model.tower.TowerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.TowerTest]/[method:nonPositiveAttacksPerSecondMustCreateHugeCooldownSoItAttacksOnlyOnce()] (0 ms)</li><li>com.aor.towerdefense.model.tower.TowerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.TowerTest]/[method:whenNoTargetsTowerMustNotEnterCooldownAndMustAttackImmediatelyWhenTargetAppears()] (0 ms)</li><li>com.aor.towerdefense.model.tower.strategy.CloseRangeTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.strategy.CloseRangeTest]/[method:closeRangeTowerDamagesEnemyInRange()] (0 ms)</li><li>com.aor.towerdefense.model.tower.TowerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.TowerTest]/[method:negativeDtKillsCooldownBoundaryMutantByMakingCooldownObservable()] (0 ms)</li><li>com.aor.towerdefense.model.tower.TowerBehaviorTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.TowerBehaviorTest]/[method:towerAttacksThenRespectsCooldownThenAttacksAgain()] (0 ms)</li><li>com.aor.towerdefense.model.tower.TowerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.tower.TowerTest]/[method:updateAttacksThenRespectsCooldown()] (0 ms)</li><li>com.aor.towerdefense.model.WaveManagerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.WaveManagerTest]/[method:startsWaveAndSpawnsEnemiesOverTime()] (0 ms)</li><li>com.aor.towerdefense.model.GameSessionTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.GameSessionTest]/[method:updateMustCallMoveEnemiesMakingEnemyMoveObservable()] (0 ms)</li><li>com.aor.towerdefense.model.GameSessionTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.GameSessionTest]/[method:updateMustCallTowerAttackSystemSoEnemyTakesDamage()] (0 ms)</li><li>com.aor.towerdefense.controller.MapControllerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.controller.MapControllerTest]/[method:upgradeDeniedWhenNoCoinsShowsMessage()] (1 ms)</li><li>com.aor.towerdefense.model.GameSessionTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.GameSessionTest]/[method:upgradeTowerOnlyBetweenWavesAndConsumesCoins()] (1 ms)</li><li>com.aor.towerdefense.controller.MapControllerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.controller.MapControllerTest]/[method:selectingTowerAndUpgradingBetweenWaves()] (2 ms)</li><li>com.aor.towerdefense.states.MapStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.MapStateTest]/[method:betweenWavesWithNoSelectedTowerShowsUpgradeHintTexts()] (1 ms)</li><li>com.aor.towerdefense.states.MapStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.MapStateTest]/[method:startButtonResetsToStartIsDrawnAndIsNotClickableAfterLastWave()] (3 ms)</li><li>com.aor.towerdefense.model.enemy.EnemyTypeTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.model.enemy.EnemyTypeTest]/[method:moveDelayIsPositiveAndDecreasesWhenEnemyIsFaster()] (0 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.15.0
+
+</body>
+</html>

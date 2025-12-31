@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MainMenuState.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">towerdefense</a> &gt; <a href="index.source.html" class="el_package">com.aor.towerdefense.states.menu</a> &gt; <span class="el_source">MainMenuState.java</span></div><h1>MainMenuState.java</h1><pre class="source lang-java linenums">package com.aor.towerdefense.states.menu;
+
+import com.aor.towerdefense.audio.AudioService;
+import com.aor.towerdefense.controller.menu.MainMenuController;
+import com.aor.towerdefense.gui.widgets.Button;
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.states.Navigator;
+import com.aor.towerdefense.states.StateWithButtons;
+import com.aor.towerdefense.viewer.Color;
+import com.aor.towerdefense.viewer.menu.MainMenuViewer;
+
+import java.io.IOException;
+
+public class MainMenuState extends StateWithButtons {
+    private final MainMenuViewer viewer;
+    private final MainMenuController controller;
+
+    public MainMenuState(GUI gui, Navigator navigator, AudioService audio) {
+<span class="fc" id="L20">        super(gui, navigator, audio);</span>
+<span class="fc" id="L21">        this.viewer = new MainMenuViewer(gui);</span>
+<span class="fc" id="L22">        this.controller = new MainMenuController(gui, navigator, audio);</span>
+<span class="fc" id="L23">        initButtons();</span>
+<span class="fc" id="L24">    }</span>
+
+    @Override
+    protected void setupButtons() {
+<span class="fc" id="L28">        Button playBtn = new Button(new Position(40, 20), &quot;PLAY&quot;, controller::onPlay, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L29">        buttonManager.addButton(playBtn);</span>
+
+<span class="fc" id="L31">        Button optionsBtn = new Button(new Position(40, 24), &quot;OPTIONS&quot;, controller::onOptions, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L32">        buttonManager.addButton(optionsBtn);</span>
+
+<span class="fc" id="L34">        Button quitBtn = new Button(new Position(40, 28), &quot;EXIT GAME&quot;, controller::onQuit, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L35">        buttonManager.addButton(quitBtn);</span>
+<span class="fc" id="L36">    }</span>
+
+    @Override
+    protected void drawBackground() throws IOException {
+<span class="fc" id="L40">        viewer.draw();</span>
+<span class="fc" id="L41">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>
