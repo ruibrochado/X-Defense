@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PauseMenuState.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">towerdefense</a> &gt; <a href="index.source.html" class="el_package">com.aor.towerdefense.states.menu</a> &gt; <span class="el_source">PauseMenuState.java</span></div><h1>PauseMenuState.java</h1><pre class="source lang-java linenums">package com.aor.towerdefense.states.menu;
+
+import com.aor.towerdefense.audio.AudioService;
+import com.aor.towerdefense.controller.menu.PauseMenuController;
+import com.aor.towerdefense.gui.widgets.Button;
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.gui.input.MouseClickListener;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.states.Navigator;
+import com.aor.towerdefense.states.StateWithButtons;
+import com.aor.towerdefense.viewer.Color;
+import com.aor.towerdefense.viewer.menu.MenuImages;
+import com.aor.towerdefense.viewer.menu.PauseMenuViewer;
+
+import java.io.IOException;
+
+public class PauseMenuState extends StateWithButtons implements MouseClickListener {
+    private final PauseMenuViewer viewer;
+    private final PauseMenuController controller;
+
+    public PauseMenuState(GUI gui, Navigator navigator, AudioService audio) {
+<span class="fc" id="L22">        super(gui, navigator, audio);</span>
+
+        try {
+<span class="fc" id="L25">            this.viewer = new PauseMenuViewer(MenuImages.PAUSE, new Position(0, 0));</span>
+<span class="nc" id="L26">        } catch (IOException e) {</span>
+<span class="nc" id="L27">            throw new RuntimeException(&quot;Error loading final menu image&quot;, e);</span>
+<span class="fc" id="L28">        }</span>
+
+<span class="fc" id="L30">        this.controller = new PauseMenuController(gui, navigator, audio);</span>
+<span class="fc" id="L31">        initButtons();</span>
+<span class="fc" id="L32">    }</span>
+
+    @Override
+    protected void setupButtons() {
+        //resume game
+<span class="fc" id="L37">        Button resumegameBtn = new Button(new Position(40, 18), &quot;RESUME LEVEL&quot;, () -&gt; {</span>
+<span class="fc" id="L38">            controller.onResume();</span>
+<span class="fc" id="L39">        }, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L40">        buttonManager.addButton(resumegameBtn);</span>
+
+        //change map
+<span class="fc" id="L43">        Button changemapBtn = new Button(new Position(40, 21), &quot;RESTART/CHANGE MAP&quot;, () -&gt; {</span>
+<span class="fc" id="L44">            controller.onRestartOrChangeMap();</span>
+<span class="fc" id="L45">        }, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L46">        buttonManager.addButton(changemapBtn);</span>
+
+        //options
+<span class="fc" id="L49">        Button optionsBtn = new Button(new Position(40, 24), &quot;OPTIONS&quot;, () -&gt; {</span>
+<span class="fc" id="L50">            controller.onOptions();</span>
+<span class="fc" id="L51">        }, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L52">        buttonManager.addButton(optionsBtn);</span>
+
+        //exit game
+<span class="fc" id="L55">        Button exitgameBtn = new Button(new Position(40, 27), &quot;EXIT GAME&quot;, () -&gt; {</span>
+<span class="fc" id="L56">            controller.onQuit();</span>
+<span class="fc" id="L57">        }, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L58">        buttonManager.addButton(exitgameBtn);</span>
+<span class="fc" id="L59">    }</span>
+
+    @Override
+    protected void drawBackground() throws IOException {
+<span class="fc" id="L63">        viewer.draw(gui);</span>
+<span class="fc" id="L64">    }</span>
+
+    @Override
+    public void keyPressed(GUI.ACTION action) {
+<span class="fc bfc" id="L68" title="All 2 branches covered.">        if (action == GUI.ACTION.PAUSE) controller.onResume();</span>
+<span class="fc" id="L69">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PreGameMenuState.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">towerdefense</a> &gt; <a href="index.source.html" class="el_package">com.aor.towerdefense.states.menu</a> &gt; <span class="el_source">PreGameMenuState.java</span></div><h1>PreGameMenuState.java</h1><pre class="source lang-java linenums">package com.aor.towerdefense.states.menu;
+
+import com.aor.towerdefense.audio.AudioService;
+import com.aor.towerdefense.controller.menu.PreGameMenuController;
+import com.aor.towerdefense.gui.widgets.Button;
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.states.Navigator;
+import com.aor.towerdefense.states.StateWithButtons;
+import com.aor.towerdefense.viewer.Color;
+import com.aor.towerdefense.viewer.menu.PreGameMenuViewer;
+
+import java.io.IOException;
+
+public class PreGameMenuState extends StateWithButtons {
+    private final PreGameMenuViewer viewer;
+    private final PreGameMenuController controller;
+
+    public PreGameMenuState(GUI gui, Navigator navigator, AudioService audio) {
+<span class="fc" id="L20">        super(gui, navigator, audio);</span>
+<span class="fc" id="L21">        this.viewer = new PreGameMenuViewer(gui);</span>
+<span class="fc" id="L22">        this.controller = new PreGameMenuController(gui, navigator, audio);</span>
+        //when everything is created/done, initialize buttons
+<span class="fc" id="L24">        initButtons();</span>
+<span class="fc" id="L25">    }</span>
+
+    @Override
+    protected void setupButtons() {
+<span class="fc" id="L29">        Button startBtn = new Button(new Position(40, 30), &quot;CHOOSE MENU&quot;, controller::onChooseMap, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L30">        buttonManager.addButton(startBtn);</span>
+<span class="fc" id="L31">    }</span>
+
+    @Override
+    protected void drawBackground() throws IOException {
+<span class="fc" id="L35">        viewer.draw();</span>
+<span class="fc" id="L36">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ImageRenderer.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">towerdefense</a> &gt; <a href="index.source.html" class="el_package">com.aor.towerdefense.viewer.render</a> &gt; <span class="el_source">ImageRenderer.java</span></div><h1>ImageRenderer.java</h1><pre class="source lang-java linenums">package com.aor.towerdefense.viewer.render;
+
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.model.Position;
+
+import java.awt.image.BufferedImage;
+
+<span class="nc" id="L8">public final class ImageRenderer {</span>
+
+    public static void draw(GUI gui, BufferedImage sprite, Position origin) {
+<span class="fc bfc" id="L11" title="All 2 branches covered.">        if (sprite == null) return;</span>
+
+<span class="fc bfc" id="L13" title="All 2 branches covered.">        for (int y = 0; y &lt; sprite.getHeight(); y++) {</span>
+<span class="fc bfc" id="L14" title="All 2 branches covered.">            for (int x = 0; x &lt; sprite.getWidth(); x++) {</span>
+<span class="fc" id="L15">                int argb = sprite.getRGB(x, y);</span>
+<span class="fc" id="L16">                int alpha = (argb &gt;&gt;&gt; 24) &amp; 0xFF;</span>
+<span class="fc bfc" id="L17" title="All 2 branches covered.">                if (alpha == 0) continue;</span>
+
+<span class="fc" id="L19">                int red = (argb &gt;&gt;&gt; 16) &amp; 0xFF;</span>
+<span class="fc" id="L20">                int green = (argb &gt;&gt;&gt; 8) &amp; 0xFF;</span>
+<span class="fc" id="L21">                int blue = argb &amp; 0xFF;</span>
+
+<span class="fc" id="L23">                gui.drawPixel(new Position(origin.getX() + x, origin.getY() + y), red, green, blue);</span>
+            }
+        }
+<span class="fc" id="L26">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

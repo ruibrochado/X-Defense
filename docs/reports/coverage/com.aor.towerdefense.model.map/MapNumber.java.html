@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MapNumber.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">towerdefense</a> &gt; <a href="index.source.html" class="el_package">com.aor.towerdefense.model.map</a> &gt; <span class="el_source">MapNumber.java</span></div><h1>MapNumber.java</h1><pre class="source lang-java linenums">package com.aor.towerdefense.model.map;
+
+import java.util.Set;
+
+<span class="fc" id="L5">public enum MapNumber {</span>
+<span class="fc" id="L6">    MAP1(&quot;maps/map1.png&quot;, Set.of(0x000000, 0x1680DA, 0x116EBD), 300, 100),</span>
+<span class="fc" id="L7">    MAP2(&quot;maps/map2.png&quot;, Set.of(0xFFFFFF, 0xBABABA, 0x292929, 0x343232, 0x9D9D9D, 0x434343), 250, 100),</span>
+<span class="fc" id="L8">    MAP3(&quot;maps/map3.png&quot;, Set.of(0x000000), 200, 80);</span>
+
+    private final String resourcePath;
+    private final Set&lt;Integer&gt; forbiddenRgb;
+    private final int startingCoins;
+    private final int startingBaseHp;
+
+<span class="fc" id="L15">    MapNumber(String resourcePath, Set&lt;Integer&gt; forbiddenRgb, int startingCoins, int startingBaseHp) {</span>
+<span class="fc" id="L16">        this.resourcePath = resourcePath;</span>
+<span class="fc" id="L17">        this.forbiddenRgb = forbiddenRgb;</span>
+<span class="fc" id="L18">        this.startingCoins = startingCoins;</span>
+<span class="fc" id="L19">        this.startingBaseHp = startingBaseHp;</span>
+<span class="fc" id="L20">    }</span>
+
+    public String getResourcePath() {
+<span class="fc" id="L23">        return resourcePath;</span>
+    }
+
+    public Set&lt;Integer&gt; getForbiddenRgb() {
+<span class="fc" id="L27">        return forbiddenRgb;</span>
+    }
+
+    public int getStartingCoins() {
+<span class="fc" id="L31">        return startingCoins;</span>
+    }
+
+    public int getStartingBaseHp() {
+<span class="fc" id="L35">        return startingBaseHp;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

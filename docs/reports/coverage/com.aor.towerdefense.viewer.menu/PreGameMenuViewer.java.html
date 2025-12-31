@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PreGameMenuViewer.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">towerdefense</a> &gt; <a href="index.source.html" class="el_package">com.aor.towerdefense.viewer.menu</a> &gt; <span class="el_source">PreGameMenuViewer.java</span></div><h1>PreGameMenuViewer.java</h1><pre class="source lang-java linenums">package com.aor.towerdefense.viewer.menu;
+
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.viewer.Color;
+
+import java.io.IOException;
+
+public class PreGameMenuViewer {
+    private final GUI gui;
+
+<span class="fc" id="L12">    public PreGameMenuViewer(GUI gui) {</span>
+<span class="fc" id="L13">        this.gui = gui;</span>
+<span class="fc" id="L14">    }</span>
+
+    public void draw() throws IOException {
+        //main goal
+<span class="fc" id="L18">        gui.drawText(new Position(10, 5), &quot;MAIN GOAL&quot;, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L19">        gui.drawText(new Position(11, 7), &quot;survive successive waves per level across easy, medium, and hard by stopping&quot;, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L20">        gui.drawText(new Position(11, 8), &quot;enemies from reaching the end of the path&quot;, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L21">        gui.drawText(new Position(11, 10), &quot;use your starting resources to place towers then upgrade strategically as &quot;, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L22">        gui.drawText(new Position(11, 11), &quot;waves get harder&quot;, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L23">        gui.drawText(new Position(11, 13), &quot;spend your coins wisely to build a defense that can handle every wave&quot;, Color.WHITE, Color.BLACK);</span>
+
+        //essential keys
+<span class="fc" id="L26">        gui.drawText(new Position(10, 17), &quot;CONTROLS&quot;, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L27">        gui.drawText(new Position(11, 19), &quot;mouse - click to preview a towers range. click again on the same tile&quot;, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L28">        gui.drawText(new Position(11, 20), &quot;to place it; click start to begin the wave and click in upgrade buttons to&quot;, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L29">        gui.drawText(new Position(11, 21), &quot;improve the selected tower&quot;, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L30">        gui.drawText(new Position(11, 23), &quot;esc - pause the game&quot;, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L31">        gui.drawText(new Position(11, 25), &quot;pause menu - open options to adjust the volume&quot;, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L32">        gui.drawText(new Position(11, 27), &quot;x - cancel tower&quot;, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L33">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

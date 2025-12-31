@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>OptionsMenuState.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">towerdefense</a> &gt; <a href="index.source.html" class="el_package">com.aor.towerdefense.states.menu</a> &gt; <span class="el_source">OptionsMenuState.java</span></div><h1>OptionsMenuState.java</h1><pre class="source lang-java linenums">package com.aor.towerdefense.states.menu;
+
+import com.aor.towerdefense.audio.AudioService;
+import com.aor.towerdefense.controller.menu.OptionsMenuController;
+import com.aor.towerdefense.gui.widgets.Button;
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.states.Navigator;
+import com.aor.towerdefense.states.StateWithButtons;
+import com.aor.towerdefense.viewer.Color;
+import com.aor.towerdefense.viewer.menu.MenuImages;
+import com.aor.towerdefense.viewer.menu.OptionsMenuViewer;
+
+import java.io.IOException;
+
+public class OptionsMenuState extends StateWithButtons {
+    private final OptionsMenuViewer viewer;
+    private final OptionsMenuController volume;
+
+    public OptionsMenuState(GUI gui, Navigator navigator, AudioService audio) {
+<span class="fc" id="L21">        super(gui, navigator, audio);</span>
+
+        try {
+<span class="fc" id="L24">            this.viewer = new OptionsMenuViewer(MenuImages.OPTIONS, new Position(0, 0));</span>
+<span class="nc" id="L25">        } catch (IOException e) {</span>
+<span class="nc" id="L26">            throw new RuntimeException(&quot;Error loading final menu image&quot;, e);</span>
+<span class="fc" id="L27">        }</span>
+
+<span class="fc" id="L29">        this.volume = new OptionsMenuController(audio);</span>
+<span class="fc" id="L30">        initButtons();</span>
+<span class="fc" id="L31">    }</span>
+
+    @Override
+    protected void setupButtons() {
+        //back
+<span class="fc" id="L36">        Button backBtn = new Button(new Position(43, 29), &quot;BACK&quot;, navigator::popState, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L37">        buttonManager.addButton(backBtn);</span>
+
+        //volume down
+<span class="fc" id="L40">        Button volumedownBtn = new Button(new Position(35, 22), &quot;-&quot;, volume::decrease, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L41">        buttonManager.addButton(volumedownBtn);</span>
+
+        //volume up
+<span class="fc" id="L44">        Button volumeupBtn = new Button(new Position(54, 22), &quot;+&quot;, volume::increase, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L45">        buttonManager.addButton(volumeupBtn);</span>
+<span class="fc" id="L46">    }</span>
+
+    @Override
+    protected void drawBackground() throws IOException {
+<span class="fc" id="L50">        viewer.draw(gui);</span>
+<span class="fc" id="L51">        viewer.drawVolumeBar(gui, volume.getVolume());</span>
+<span class="fc" id="L52">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

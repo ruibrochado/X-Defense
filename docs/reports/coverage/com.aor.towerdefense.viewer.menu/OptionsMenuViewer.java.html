@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>OptionsMenuViewer.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">towerdefense</a> &gt; <a href="index.source.html" class="el_package">com.aor.towerdefense.viewer.menu</a> &gt; <span class="el_source">OptionsMenuViewer.java</span></div><h1>OptionsMenuViewer.java</h1><pre class="source lang-java linenums">package com.aor.towerdefense.viewer.menu;
+
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.viewer.Color;
+import com.aor.towerdefense.viewer.game.SpriteViewer;
+
+import java.io.IOException;
+
+public class OptionsMenuViewer {
+    private final Position origin;
+    private SpriteViewer spriteViewer;
+
+<span class="fc" id="L14">    public OptionsMenuViewer(MenuImages optionsMenu, Position origin) throws IOException {</span>
+<span class="fc" id="L15">        this.origin = origin;</span>
+<span class="fc" id="L16">        setMenu(optionsMenu);</span>
+<span class="fc" id="L17">    }</span>
+
+    public void setMenu(MenuImages newMenu) throws IOException {
+<span class="fc" id="L20">        this.spriteViewer = new SpriteViewer(newMenu.getResourcePath(), origin);</span>
+<span class="fc" id="L21">    }</span>
+
+
+    public void draw(GUI gui) {
+<span class="fc" id="L25">        spriteViewer.draw(gui);</span>
+<span class="fc" id="L26">    }</span>
+
+    public void drawVolumeBar(GUI gui, int volume) {
+<span class="fc" id="L29">        final int barSize = 20;</span>
+<span class="fc" id="L30">        int filled = (volume * barSize) / 100;</span>
+
+<span class="fc" id="L32">        String bar = &quot;█&quot;.repeat(filled) + &quot;-&quot;.repeat(barSize - filled);</span>
+<span class="fc" id="L33">        String text = &quot;[&quot; + bar + &quot;] &quot; + volume + &quot;%&quot;;</span>
+
+<span class="fc" id="L35">        Position titlePos = new Position(43, 18);</span>
+<span class="fc" id="L36">        Position barPos = new Position(35, 20);</span>
+
+<span class="fc" id="L38">        gui.drawText(titlePos, &quot;MUSIC&quot;, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L39">        gui.drawText(barPos, text, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L40">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

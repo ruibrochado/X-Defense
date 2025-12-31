@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>ImageRenderer.java</h1>
+
+<table class="src">
+
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package com.aor.towerdefense.viewer.render;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import com.aor.towerdefense.gui.GUI;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import com.aor.towerdefense.model.Position;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.awt.image.BufferedImage;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='uncovered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='uncovered'><pre><span  class=''>public final class ImageRenderer {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public static void draw(GUI gui, BufferedImage sprite, Position origin) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_11'/>
+11
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_11'>1</a>
+<span>
+1. draw : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (sprite == null) return;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_13'/>
+13
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_13'>2</a>
+<span>
+1. draw : negated conditional &rarr; KILLED<br/>
+2. draw : changed conditional boundary &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        for (int y = 0; y &#60; sprite.getHeight(); y++) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_14'/>
+14
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_14'>2</a>
+<span>
+1. draw : negated conditional &rarr; KILLED<br/>
+2. draw : changed conditional boundary &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            for (int x = 0; x &#60; sprite.getWidth(); x++) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                int argb = sprite.getRGB(x, y);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_16'/>
+16
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_16'>2</a>
+<span>
+1. draw : Replaced bitwise AND with OR &rarr; KILLED<br/>
+2. draw : Replaced Unsigned Shift Right with Shift Left &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                int alpha = (argb &#62;&#62;&#62; 24) &#38; 0xFF;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_17'/>
+17
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_17'>1</a>
+<span>
+1. draw : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                if (alpha == 0) continue;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_19'/>
+19
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_19'>2</a>
+<span>
+1. draw : Replaced Unsigned Shift Right with Shift Left &rarr; KILLED<br/>
+2. draw : Replaced bitwise AND with OR &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                int red = (argb &#62;&#62;&#62; 16) &#38; 0xFF;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_20'/>
+20
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_20'>2</a>
+<span>
+1. draw : Replaced Unsigned Shift Right with Shift Left &rarr; KILLED<br/>
+2. draw : Replaced bitwise AND with OR &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                int green = (argb &#62;&#62;&#62; 8) &#38; 0xFF;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_21'/>
+21
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_21'>1</a>
+<span>
+1. draw : Replaced bitwise AND with OR &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                int blue = argb &#38; 0xFF;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_23'/>
+23
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_23'>3</a>
+<span>
+1. draw : removed call to com/aor/towerdefense/gui/GUI::drawPixel &rarr; KILLED<br/>
+2. draw : Replaced integer addition with subtraction &rarr; KILLED<br/>
+3. draw : Replaced integer addition with subtraction &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                gui.drawPixel(new Position(origin.getX() + x, origin.getY() + y), red, green, blue);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@2d74c81b_27'/>
+27
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_27'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2d74c81b_11'>11</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_11'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>draw<br/><b>Killed by : </b>com.aor.towerdefense.viewer.ImageRendererTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.viewer.ImageRendererTest]/[method:draw_withNullSprite_doesNothing()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2d74c81b_13'>13</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_13'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>draw<br/><b>Killed by : </b>com.aor.towerdefense.viewer.menu.MainMenuViewerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.viewer.menu.MainMenuViewerTest]/[method:drawRendersSomePixels()]</span></span> negated conditional &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>draw<br/><b>Killed by : </b>com.aor.towerdefense.viewer.menu.MainMenuViewerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.viewer.menu.MainMenuViewerTest]/[method:drawRendersSomePixels()]</span></span> changed conditional boundary &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2d74c81b_14'>14</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_14'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>draw<br/><b>Killed by : </b>com.aor.towerdefense.viewer.menu.MainMenuViewerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.viewer.menu.MainMenuViewerTest]/[method:drawRendersSomePixels()]</span></span> negated conditional &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>draw<br/><b>Killed by : </b>com.aor.towerdefense.viewer.menu.MainMenuViewerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.viewer.menu.MainMenuViewerTest]/[method:drawRendersSomePixels()]</span></span> changed conditional boundary &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2d74c81b_16'>16</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_16'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>draw<br/><b>Killed by : </b>com.aor.towerdefense.viewer.game.MapViewerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.viewer.game.MapViewerTest]/[method:drawCallsDrawPixel()]</span></span> Replaced bitwise AND with OR &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>draw<br/><b>Killed by : </b>com.aor.towerdefense.viewer.menu.MainMenuViewerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.viewer.menu.MainMenuViewerTest]/[method:drawRendersSomePixels()]</span></span> Replaced Unsigned Shift Right with Shift Left &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2d74c81b_17'>17</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_17'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>draw<br/><b>Killed by : </b>com.aor.towerdefense.viewer.game.MapViewerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.viewer.game.MapViewerTest]/[method:drawCallsDrawPixel()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2d74c81b_19'>19</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_19'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>draw<br/><b>Killed by : </b>com.aor.towerdefense.viewer.ImageRendererTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.viewer.ImageRendererTest]/[method:draw_drawsOnlyNonTransparentPixels_withExactOriginOffset_andExactRgbExtraction()]</span></span> Replaced Unsigned Shift Right with Shift Left &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>draw<br/><b>Killed by : </b>com.aor.towerdefense.viewer.ImageRendererTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.viewer.ImageRendererTest]/[method:draw_drawsOnlyNonTransparentPixels_withExactOriginOffset_andExactRgbExtraction()]</span></span> Replaced bitwise AND with OR &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2d74c81b_20'>20</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_20'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>draw<br/><b>Killed by : </b>com.aor.towerdefense.viewer.ImageRendererTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.viewer.ImageRendererTest]/[method:draw_drawsOnlyNonTransparentPixels_withExactOriginOffset_andExactRgbExtraction()]</span></span> Replaced Unsigned Shift Right with Shift Left &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>draw<br/><b>Killed by : </b>com.aor.towerdefense.viewer.ImageRendererTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.viewer.ImageRendererTest]/[method:draw_drawsOnlyNonTransparentPixels_withExactOriginOffset_andExactRgbExtraction()]</span></span> Replaced bitwise AND with OR &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2d74c81b_21'>21</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_21'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>draw<br/><b>Killed by : </b>com.aor.towerdefense.viewer.ImageRendererTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.viewer.ImageRendererTest]/[method:draw_drawsOnlyNonTransparentPixels_withExactOriginOffset_andExactRgbExtraction()]</span></span> Replaced bitwise AND with OR &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@2d74c81b_23'>23</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@2d74c81b_23'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>draw<br/><b>Killed by : </b>com.aor.towerdefense.viewer.menu.MainMenuViewerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.viewer.menu.MainMenuViewerTest]/[method:drawRendersSomePixels()]</span></span> removed call to com/aor/towerdefense/gui/GUI::drawPixel &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>draw<br/><b>Killed by : </b>com.aor.towerdefense.viewer.ImageRendererTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.viewer.ImageRendererTest]/[method:draw_drawsOnlyNonTransparentPixels_withExactOriginOffset_andExactRgbExtraction()]</span></span> Replaced integer addition with subtraction &rarr; KILLED</p> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>draw<br/><b>Killed by : </b>com.aor.towerdefense.viewer.ImageRendererTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.viewer.ImageRendererTest]/[method:draw_drawsOnlyNonTransparentPixels_withExactOriginOffset_andExactRgbExtraction()]</span></span> Replaced integer addition with subtraction &rarr; KILLED</p> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+<li class='mutator'>EMPTY_RETURNS</li>
+<li class='mutator'>FALSE_RETURNS</li>
+<li class='mutator'>INCREMENTS</li>
+<li class='mutator'>INVERT_NEGS</li>
+<li class='mutator'>MATH</li>
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+<li class='mutator'>NULL_RETURNS</li>
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+<li class='mutator'>TRUE_RETURNS</li>
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>com.aor.towerdefense.viewer.menu.MainMenuViewerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.viewer.menu.MainMenuViewerTest]/[method:drawRendersSomePixels()] (0 ms)</li><li>com.aor.towerdefense.viewer.game.MapViewerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.viewer.game.MapViewerTest]/[method:drawCallsDrawPixel()] (0 ms)</li><li>com.aor.towerdefense.viewer.ImageRendererTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.viewer.ImageRendererTest]/[method:draw_drawsOnlyNonTransparentPixels_withExactOriginOffset_andExactRgbExtraction()] (1 ms)</li><li>com.aor.towerdefense.states.menu.MainMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.MainMenuStateTest]/[method:constructorInitializesButtonsAndRenderDrawsBackgroundAndButtons()] (0 ms)</li><li>com.aor.towerdefense.states.menu.PauseMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.PauseMenuStateTest]/[method:renderDrawsBackgroundAndButtons()] (1 ms)</li><li>com.aor.towerdefense.viewer.game.HudViewerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.viewer.game.HudViewerTest]/[method:drawWritesAllHudTextsAndDrawsSprites()] (1 ms)</li><li>com.aor.towerdefense.states.menu.LevelWonMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.LevelWonMenuStateTest]/[method:renderDrawsButtonsAndBackground()] (1 ms)</li><li>com.aor.towerdefense.states.menu.FinalMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.FinalMenuStateTest]/[method:renderDrawsBackgroundAndBothButtons()] (1 ms)</li><li>com.aor.towerdefense.states.menu.GameOverMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.GameOverMenuStateTest]/[method:renderDrawsBackgroundAndButtons()] (1 ms)</li><li>com.aor.towerdefense.states.menu.OptionsMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.OptionsMenuStateTest]/[method:constructorInitializesButtons_and_renderDrawsBackgroundAndVolumeBar()] (1 ms)</li><li>com.aor.towerdefense.states.menu.OptionsMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.OptionsMenuStateTest]/[method:clickingButtonsInvokesNavigatorAndUpdatesVolume_thenRenderShowsNewValue()] (0 ms)</li><li>com.aor.towerdefense.states.MapStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.MapStateTest]/[method:upgradeButtonsAreHiddenImmediatelyAfterConstruction()] (1 ms)</li><li>com.aor.towerdefense.states.MapStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.MapStateTest]/[method:renderDrawsMapInsideMapAreaAndHudWaveText()] (2 ms)</li><li>com.aor.towerdefense.viewer.menu.PauseMenuViewerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.viewer.menu.PauseMenuViewerTest]/[method:drawDelegatesToSpriteViewerWithoutClearingOrRefreshing()] (51 ms)</li><li>com.aor.towerdefense.states.MapStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.MapStateTest]/[method:upgradeButtonsBecomeVisibleAndShowCorrectTextsWhenUpgradeIsPossible()] (2 ms)</li><li>com.aor.towerdefense.states.MapStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.MapStateTest]/[method:renderCallsTowerViewerDrawWhenThereIsAtLeastOneTower()] (4 ms)</li><li>com.aor.towerdefense.states.MapStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.MapStateTest]/[method:clickingUpgradeButtonsDelegatesToControllerActions()] (2 ms)</li><li>com.aor.towerdefense.viewer.menu.OptionsMenuViewerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.viewer.menu.OptionsMenuViewerTest]/[method:testDrawRendersPixels()] (59 ms)</li><li>com.aor.towerdefense.states.MapStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.MapStateTest]/[method:betweenWavesWithNoSelectedTowerShowsUpgradeHintTexts()] (1 ms)</li><li>com.aor.towerdefense.states.MapStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.MapStateTest]/[method:placingTowerShowsOverlayWithCorrectBlinkColorAndCancelTextAndXFlash()] (3 ms)</li><li>com.aor.towerdefense.states.MapStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.MapStateTest]/[method:startButtonResetsToStartIsDrawnAndIsNotClickableAfterLastWave()] (3 ms)</li><li>com.aor.towerdefense.states.MapStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.MapStateTest]/[method:renderCallsClearRefreshAndDrawsButtons()] (49 ms)</li><li>com.aor.towerdefense.viewer.ImageRendererTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.viewer.ImageRendererTest]/[method:draw_withNullSprite_doesNothing()] (0 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.15.0
+
+</body>
+</html>

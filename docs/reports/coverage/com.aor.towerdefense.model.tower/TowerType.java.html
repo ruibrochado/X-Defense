@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TowerType.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">towerdefense</a> &gt; <a href="index.source.html" class="el_package">com.aor.towerdefense.model.tower</a> &gt; <span class="el_source">TowerType.java</span></div><h1>TowerType.java</h1><pre class="source lang-java linenums">package com.aor.towerdefense.model.tower;
+
+import com.aor.towerdefense.model.tower.strategy.AOEAttack;
+import com.aor.towerdefense.model.tower.strategy.AttackStrategy;
+import com.aor.towerdefense.model.tower.strategy.CloseAttack;
+import com.aor.towerdefense.model.tower.strategy.LongAttack;
+import com.aor.towerdefense.model.tower.upgrade.AoeUpgradePolicy;
+import com.aor.towerdefense.model.tower.upgrade.CloseRangeUpgradePolicy;
+import com.aor.towerdefense.model.tower.upgrade.LongRangeUpgradePolicy;
+import com.aor.towerdefense.model.tower.upgrade.TowerUpgradePolicy;
+
+<span class="fc" id="L12">public enum TowerType {</span>
+<span class="fc" id="L13">    CLOSE_RANGE(2, 6, 2.0, 70, new CloseAttack(), new CloseRangeUpgradePolicy()),</span>
+<span class="fc" id="L14">    LONG_RANGE(8, 4, 1.1, 105, new LongAttack(), new LongRangeUpgradePolicy()),</span>
+<span class="fc" id="L15">    AOE(5, 2, 0.7, 130, new AOEAttack(), new AoeUpgradePolicy());</span>
+
+    private final int range;
+    private final int baseDamage;
+    private final double baseAttacksPerSecond;
+    private final int cost;
+    private final AttackStrategy attack;
+    private final TowerUpgradePolicy upgrades;
+
+<span class="fc" id="L24">    TowerType(int range, int baseDamage, double baseAttacksPerSecond, int cost, AttackStrategy attack, TowerUpgradePolicy upgrades) {</span>
+<span class="fc" id="L25">        this.range = range;</span>
+<span class="fc" id="L26">        this.baseDamage = baseDamage;</span>
+<span class="fc" id="L27">        this.baseAttacksPerSecond = baseAttacksPerSecond;</span>
+<span class="fc" id="L28">        this.cost = cost;</span>
+<span class="fc" id="L29">        this.attack = attack;</span>
+<span class="fc" id="L30">        this.upgrades = upgrades;</span>
+<span class="fc" id="L31">    }</span>
+
+    public int getRange() {
+<span class="fc" id="L34">        return range;</span>
+    }
+
+    public int getBaseDamage() {
+<span class="fc" id="L38">        return baseDamage;</span>
+    }
+
+    public double getBaseAttacksPerSecond() {
+<span class="fc" id="L42">        return baseAttacksPerSecond;</span>
+    }
+
+    public int getCost() {
+<span class="fc" id="L46">        return cost;</span>
+    }
+
+    public AttackStrategy getAttack() {
+<span class="fc" id="L50">        return attack;</span>
+    }
+
+    public TowerUpgradePolicy getUpgrades() {
+<span class="fc" id="L54">        return upgrades;</span>
+    }
+}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GameManager.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">towerdefense</a> &gt; <a href="index.source.html" class="el_package">com.aor.towerdefense.states</a> &gt; <span class="el_source">GameManager.java</span></div><h1>GameManager.java</h1><pre class="source lang-java linenums">package com.aor.towerdefense.states;
+
+import com.aor.towerdefense.audio.AudioService;
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.gui.input.MouseClickListener;
+import com.aor.towerdefense.model.map.MapNumber;
+import com.aor.towerdefense.states.menu.FinalMenuState;
+import com.aor.towerdefense.states.menu.LevelWonMenuState;
+import com.aor.towerdefense.states.menu.MainMenuState;
+
+import java.io.IOException;
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.EnumSet;
+import java.util.Objects;
+
+public final class GameManager implements Navigator {
+
+    private final GUI gui;
+    private final AudioService audio;
+<span class="fc" id="L21">    private final Deque&lt;GameState&gt; stack = new ArrayDeque&lt;&gt;();</span>
+<span class="fc" id="L22">    private final EnumSet&lt;MapNumber&gt; completedMaps = EnumSet.noneOf(MapNumber.class);</span>
+    private GameState gameState;
+<span class="fc" id="L24">    private boolean quitRequest = false;</span>
+
+<span class="fc" id="L26">    public GameManager(GUI gui, AudioService audio) {</span>
+<span class="fc" id="L27">        this.gui = Objects.requireNonNull(gui, &quot;gui&quot;);</span>
+<span class="fc" id="L28">        this.audio = Objects.requireNonNull(audio, &quot;com/aor/towerdefense&quot;);</span>
+<span class="fc" id="L29">        resetCampaign();</span>
+<span class="fc" id="L30">        changeState(new MainMenuState(this.gui, this, this.audio));</span>
+<span class="fc" id="L31">    }</span>
+
+    public GameState getState() {
+<span class="fc" id="L34">        return gameState;</span>
+    }
+
+    public boolean quitRequest() {
+<span class="fc" id="L38">        return quitRequest;</span>
+    }
+
+    @Override
+    public void quit() {
+<span class="fc" id="L43">        quitRequest = true;</span>
+<span class="fc" id="L44">    }</span>
+
+    @Override
+    public void changeState(GameState state) {
+<span class="fc" id="L48">        activate(state);</span>
+<span class="fc" id="L49">    }</span>
+
+    @Override
+    public void startMap(MapNumber mapNumber) {
+        try {
+<span class="fc" id="L54">            changeState(new MapState(gui, this, mapNumber, audio));</span>
+<span class="nc" id="L55">        } catch (IOException e) {</span>
+<span class="nc" id="L56">            throw new IllegalStateException(&quot;Failed to start map: &quot; + mapNumber, e);</span>
+<span class="fc" id="L57">        }</span>
+<span class="fc" id="L58">    }</span>
+
+    private void activate(GameState next) {
+<span class="fc" id="L61">        this.gameState = Objects.requireNonNull(next, &quot;next&quot;);</span>
+
+<span class="fc bfc" id="L63" title="All 2 branches covered.">        if (next instanceof MouseClickListener) {</span>
+<span class="fc" id="L64">            gui.setMouseClickListener((MouseClickListener) next);</span>
+        } else {
+<span class="fc" id="L66">            gui.setMouseClickListener(null);</span>
+        }
+<span class="fc" id="L68">    }</span>
+
+    @Override
+    public void pushState(GameState state) {
+<span class="pc bpc" id="L72" title="1 of 2 branches missed.">        if (gameState != null) stack.push(gameState);</span>
+<span class="fc" id="L73">        activate(state);</span>
+<span class="fc" id="L74">    }</span>
+
+    @Override
+    public void popState() {
+<span class="fc bfc" id="L78" title="All 2 branches covered.">        if (!stack.isEmpty()) activate(stack.pop());</span>
+<span class="fc" id="L79">    }</span>
+
+    @Override
+    public void resetCampaign() {
+<span class="fc" id="L83">        completedMaps.clear();</span>
+<span class="fc" id="L84">    }</span>
+
+    @Override
+    public void onLevelWon(MapNumber mapNumber) {
+<span class="fc" id="L88">        completedMaps.add(mapNumber);</span>
+
+<span class="fc" id="L90">        boolean finishedAll = completedMaps.containsAll(EnumSet.allOf(MapNumber.class));</span>
+<span class="fc bfc" id="L91" title="All 2 branches covered.">        if (finishedAll) {</span>
+<span class="fc" id="L92">            changeState(new FinalMenuState(gui, this, audio));</span>
+        } else {
+<span class="fc" id="L94">            changeState(new LevelWonMenuState(gui, this, audio));</span>
+        }
+<span class="fc" id="L96">    }</span>
+
+    @Override
+    public boolean isMapCompleted(MapNumber mapNumber) {
+<span class="fc" id="L100">        return completedMaps.contains(mapNumber);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

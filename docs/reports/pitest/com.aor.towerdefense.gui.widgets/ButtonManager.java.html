@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>ButtonManager.java</h1>
+
+<table class="src">
+
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package com.aor.towerdefense.gui.widgets;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import com.aor.towerdefense.gui.GUI;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import com.aor.towerdefense.model.Position;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.io.IOException;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.ArrayList;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.List;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>/**</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * controls all buttons, detects when they&#39;ve been activated and runs their onClick runnable</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> */</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>public class ButtonManager {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    private final List&#60;Button&#62; buttons = new ArrayList&#60;&#62;(); // list of all buttons</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    private Button activeButton = null; // if != null stores the button information that will be used in the next click</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public void addButton(Button button) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        buttons.add(button);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_20'/>
+20
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_20'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /**</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * activates onClicks</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public void handleMouseClick(Position clickPos) {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // verifies if the click was inside a button</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        for (Button button : buttons) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_27'/>
+27
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_27'>1</a>
+<span>
+1. handleMouseClick : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            if (button.contains(clickPos)) {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                // deactivates the previous button</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_29'/>
+29
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_29'>2</a>
+<span>
+1. handleMouseClick : negated conditional &rarr; KILLED<br/>
+2. handleMouseClick : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                if (activeButton != null &#38;&#38; activeButton != button) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_30'/>
+30
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_30'>1</a>
+<span>
+1. handleMouseClick : removed call to com/aor/towerdefense/gui/widgets/Button::setActive &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                    activeButton.setActive(false);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_31'/>
+31
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_31'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_32'/>
+32
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_32'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                // activates the new button</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_33'/>
+33
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_33'>1</a>
+<span>
+1. handleMouseClick : removed call to com/aor/towerdefense/gui/widgets/Button::setActive &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                button.setActive(true);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_34'/>
+34
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_34'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                activeButton = button;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_35'/>
+35
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_35'>1</a>
+<span>
+1. handleMouseClick : removed call to com/aor/towerdefense/gui/widgets/Button::click &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                button.click();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_36'/>
+36
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_36'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                return;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_37'/>
+37
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_37'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_38'/>
+38
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_38'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_39'/>
+39
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_39'>1</a>
+<span>
+1. handleMouseClick : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (activeButton != null) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_40'/>
+40
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_40'>1</a>
+<span>
+1. handleMouseClick : removed call to com/aor/towerdefense/gui/widgets/Button::setActive &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            activeButton.setActive(false);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_41'/>
+41
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_41'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            activeButton = null;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_42'/>
+42
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_42'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_43'/>
+43
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_43'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_44'/>
+44
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_44'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_45'/>
+45
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_45'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public void drawButtons(GUI gui) throws IOException {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_46'/>
+46
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_46'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        for (Button button : buttons) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_47'/>
+47
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_47'>1</a>
+<span>
+1. drawButtons : removed call to com/aor/towerdefense/gui/widgets/Button::draw &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            button.draw(gui);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_48'/>
+48
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_48'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_49'/>
+49
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_49'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dd90166_50'/>
+50
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_50'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dd90166_27'>27</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_27'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>handleMouseClick<br/><b>Killed by : </b>com.aor.towerdefense.states.menu.OptionsMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.OptionsMenuStateTest]/[method:ignoresClicksOutsideButtons()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dd90166_29'>29</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_29'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>handleMouseClick<br/><b>Killed by : </b>com.aor.towerdefense.states.menu.LevelWonMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.LevelWonMenuStateTest]/[method:clickingQuitRequestsQuit()]</span></span> negated conditional &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>handleMouseClick<br/><b>Killed by : </b>com.aor.towerdefense.gui.widgets.ButtonAndManagerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.gui.widgets.ButtonAndManagerTest]/[method:managerActivatesOnlyOneButtonAtATimeAndDeactivatesOnOutsideClick()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dd90166_30'>30</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_30'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>handleMouseClick<br/><b>Killed by : </b>com.aor.towerdefense.gui.widgets.ButtonAndManagerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.gui.widgets.ButtonAndManagerTest]/[method:managerActivatesOnlyOneButtonAtATimeAndDeactivatesOnOutsideClick()]</span></span> removed call to com/aor/towerdefense/gui/widgets/Button::setActive &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dd90166_33'>33</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_33'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>handleMouseClick<br/><b>Killed by : </b>com.aor.towerdefense.gui.widgets.ButtonAndManagerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.gui.widgets.ButtonAndManagerTest]/[method:managerActivatesOnlyOneButtonAtATimeAndDeactivatesOnOutsideClick()]</span></span> removed call to com/aor/towerdefense/gui/widgets/Button::setActive &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dd90166_35'>35</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_35'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>handleMouseClick<br/><b>Killed by : </b>com.aor.towerdefense.states.menu.LevelWonMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.LevelWonMenuStateTest]/[method:clickingQuitRequestsQuit()]</span></span> removed call to com/aor/towerdefense/gui/widgets/Button::click &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dd90166_39'>39</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_39'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>handleMouseClick<br/><b>Killed by : </b>com.aor.towerdefense.states.menu.OptionsMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.OptionsMenuStateTest]/[method:ignoresClicksOutsideButtons()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dd90166_40'>40</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_40'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>handleMouseClick<br/><b>Killed by : </b>com.aor.towerdefense.gui.widgets.ButtonAndManagerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.gui.widgets.ButtonAndManagerTest]/[method:managerActivatesOnlyOneButtonAtATimeAndDeactivatesOnOutsideClick()]</span></span> removed call to com/aor/towerdefense/gui/widgets/Button::setActive &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dd90166_47'>47</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dd90166_47'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>drawButtons<br/><b>Killed by : </b>com.aor.towerdefense.states.menu.PreGameMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.PreGameMenuStateTest]/[method:renderDrawsChooseMenuButton()]</span></span> removed call to com/aor/towerdefense/gui/widgets/Button::draw &rarr; KILLED</p> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+<li class='mutator'>EMPTY_RETURNS</li>
+<li class='mutator'>FALSE_RETURNS</li>
+<li class='mutator'>INCREMENTS</li>
+<li class='mutator'>INVERT_NEGS</li>
+<li class='mutator'>MATH</li>
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+<li class='mutator'>NULL_RETURNS</li>
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+<li class='mutator'>TRUE_RETURNS</li>
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>com.aor.towerdefense.gui.widgets.ButtonAndManagerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.gui.widgets.ButtonAndManagerTest]/[method:managerActivatesOnlyOneButtonAtATimeAndDeactivatesOnOutsideClick()] (0 ms)</li><li>com.aor.towerdefense.states.MapStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.MapStateTest]/[method:startButtonResetsToStartIsDrawnAndIsNotClickableAfterLastWave()] (3 ms)</li><li>com.aor.towerdefense.states.menu.LevelWonMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.LevelWonMenuStateTest]/[method:clickingQuitRequestsQuit()] (0 ms)</li><li>com.aor.towerdefense.states.menu.ChooseMapMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.ChooseMapMenuStateTest]/[method:clickingButtonsStartsCorrespondingMap()] (0 ms)</li><li>com.aor.towerdefense.states.menu.FinalMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.FinalMenuStateTest]/[method:clickingQuitCallsNavigatorQuit()] (0 ms)</li><li>com.aor.towerdefense.states.menu.MainMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.MainMenuStateTest]/[method:clickingExitRequestsQuit()] (0 ms)</li><li>com.aor.towerdefense.states.menu.GameOverMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.GameOverMenuStateTest]/[method:clickingQuitRequestsQuit()] (0 ms)</li><li>com.aor.towerdefense.states.menu.OptionsMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.OptionsMenuStateTest]/[method:backClickOnlyPopsOnceEvenIfClickedMultipleTimes()] (0 ms)</li><li>com.aor.towerdefense.states.menu.MainMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.MainMenuStateTest]/[method:clickingPlayChangesStateToPreGameMenu()] (0 ms)</li><li>com.aor.towerdefense.states.menu.PreGameMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.PreGameMenuStateTest]/[method:mouseClickOnChooseMenuNavigatesToChooseMapMenuState()] (0 ms)</li><li>com.aor.towerdefense.states.menu.LevelWonMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.LevelWonMenuStateTest]/[method:clickingNextMapChangesStateToChooseMapMenuState()] (0 ms)</li><li>com.aor.towerdefense.states.menu.GameOverMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.GameOverMenuStateTest]/[method:clickingPlayAgainChangesStateToChooseMapMenuState()] (0 ms)</li><li>com.aor.towerdefense.states.menu.MainMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.MainMenuStateTest]/[method:clickingOptionsPushesOptionsMenu()] (1 ms)</li><li>com.aor.towerdefense.states.menu.FinalMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.FinalMenuStateTest]/[method:clickingTryAgainResetsCampaignAndChangesStateToChooseMapMenuState()] (3 ms)</li><li>com.aor.towerdefense.states.menu.OptionsMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.OptionsMenuStateTest]/[method:clickingButtonsInvokesNavigatorAndUpdatesVolume_thenRenderShowsNewValue()] (0 ms)</li><li>com.aor.towerdefense.states.menu.PauseMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.PauseMenuStateTest]/[method:clickingButtonsInvokesExpectedNavigatorActions()] (1 ms)</li><li>com.aor.towerdefense.states.MapStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.MapStateTest]/[method:clickingCloseRangeTowerButtonPrintsPlacementHint()] (1 ms)</li><li>com.aor.towerdefense.states.MapStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.MapStateTest]/[method:renderCallsTowerViewerDrawWhenThereIsAtLeastOneTower()] (4 ms)</li><li>com.aor.towerdefense.states.MapStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.MapStateTest]/[method:clickingUpgradeButtonsDelegatesToControllerActions()] (2 ms)</li><li>com.aor.towerdefense.states.MapStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.MapStateTest]/[method:betweenWavesWithNoSelectedTowerShowsUpgradeHintTexts()] (1 ms)</li><li>com.aor.towerdefense.states.MapStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.MapStateTest]/[method:placingTowerShowsOverlayWithCorrectBlinkColorAndCancelTextAndXFlash()] (3 ms)</li><li>com.aor.towerdefense.states.menu.OptionsMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.OptionsMenuStateTest]/[method:ignoresClicksOutsideButtons()] (0 ms)</li><li>com.aor.towerdefense.states.menu.MainMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.MainMenuStateTest]/[method:clicksOutsideButtonsDoNothing()] (0 ms)</li><li>com.aor.towerdefense.states.menu.GameOverMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.GameOverMenuStateTest]/[method:clickingOutsideDoesNothing()] (1 ms)</li><li>com.aor.towerdefense.states.menu.FinalMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.FinalMenuStateTest]/[method:clickingOutsideDoesNothing()] (1 ms)</li><li>com.aor.towerdefense.states.menu.LevelWonMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.LevelWonMenuStateTest]/[method:clickingOutsideDoesNothing()] (5 ms)</li><li>com.aor.towerdefense.states.menu.PreGameMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.PreGameMenuStateTest]/[method:renderDrawsChooseMenuButton()] (0 ms)</li><li>com.aor.towerdefense.states.menu.MainMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.MainMenuStateTest]/[method:constructorInitializesButtonsAndRenderDrawsBackgroundAndButtons()] (0 ms)</li><li>com.aor.towerdefense.states.menu.PreGameMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.PreGameMenuStateTest]/[method:renderDrawsPreGameBackgroundText()] (0 ms)</li><li>com.aor.towerdefense.states.menu.PauseMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.PauseMenuStateTest]/[method:renderDrawsBackgroundAndButtons()] (1 ms)</li><li>com.aor.towerdefense.states.menu.ChooseMapMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.ChooseMapMenuStateTest]/[method:renderDrawsHeaderAndThreeButtonsWithCorrectLabelsAndColors()] (0 ms)</li><li>com.aor.towerdefense.states.menu.LevelWonMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.LevelWonMenuStateTest]/[method:renderDrawsButtonsAndBackground()] (1 ms)</li><li>com.aor.towerdefense.states.menu.FinalMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.FinalMenuStateTest]/[method:renderDrawsBackgroundAndBothButtons()] (1 ms)</li><li>com.aor.towerdefense.states.menu.GameOverMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.GameOverMenuStateTest]/[method:renderDrawsBackgroundAndButtons()] (1 ms)</li><li>com.aor.towerdefense.states.menu.OptionsMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.OptionsMenuStateTest]/[method:constructorInitializesButtons_and_renderDrawsBackgroundAndVolumeBar()] (1 ms)</li><li>com.aor.towerdefense.states.MapStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.MapStateTest]/[method:upgradeButtonsAreHiddenImmediatelyAfterConstruction()] (1 ms)</li><li>com.aor.towerdefense.states.MapStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.MapStateTest]/[method:renderDrawsMapInsideMapAreaAndHudWaveText()] (2 ms)</li><li>com.aor.towerdefense.states.MapStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.MapStateTest]/[method:upgradeButtonsBecomeVisibleAndShowCorrectTextsWhenUpgradeIsPossible()] (2 ms)</li><li>com.aor.towerdefense.states.MapStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.MapStateTest]/[method:renderCallsClearRefreshAndDrawsButtons()] (49 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.15.0
+
+</body>
+</html>

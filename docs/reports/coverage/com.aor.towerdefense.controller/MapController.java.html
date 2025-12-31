@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MapController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">towerdefense</a> &gt; <a href="index.source.html" class="el_package">com.aor.towerdefense.controller</a> &gt; <span class="el_source">MapController.java</span></div><h1>MapController.java</h1><pre class="source lang-java linenums">package com.aor.towerdefense.controller;
+
+import com.aor.towerdefense.model.GameSession;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.model.tower.Tower;
+import com.aor.towerdefense.model.tower.TowerType;
+import com.aor.towerdefense.model.tower.upgrade.UpgradeType;
+
+public class MapController {
+    private static final long INVALID_FLASH_DURATION_MS = 600;
+    private static final long BLINK_PERIOD_MS = 120;
+    private static final long UI_MESSAGE_DURATION_MS = 1200;
+    private final GameSession session;
+<span class="fc" id="L14">    private TowerType placingType = null;</span>
+<span class="fc" id="L15">    private Position preview = null;</span>
+<span class="fc" id="L16">    private Tower selectedTower = null;</span>
+<span class="fc" id="L17">    private long invalidFlashUntilMs = 0;</span>
+<span class="fc" id="L18">    private String uiMessage = null;</span>
+<span class="fc" id="L19">    private long uiMessageUntilMs = 0;</span>
+
+<span class="fc" id="L21">    public MapController(GameSession session) {</span>
+<span class="fc" id="L22">        this.session = session;</span>
+<span class="fc" id="L23">    }</span>
+
+    public void selectTower(TowerType type) {
+<span class="fc" id="L26">        placingType = type;</span>
+<span class="fc" id="L27">        preview = null;</span>
+<span class="fc" id="L28">        selectedTower = null;</span>
+<span class="fc" id="L29">        invalidFlashUntilMs = 0;</span>
+<span class="fc" id="L30">    }</span>
+
+    public void cancelTower() {
+<span class="nc" id="L33">        placingType = null;</span>
+<span class="nc" id="L34">        preview = null;</span>
+<span class="nc" id="L35">        invalidFlashUntilMs = 0;</span>
+<span class="nc" id="L36">        selectedTower = null;</span>
+<span class="nc" id="L37">    }</span>
+
+    public TowerType getPlacingType() {
+<span class="fc" id="L40">        return placingType;</span>
+    }
+
+    public Position getPreview() {
+<span class="fc" id="L44">        return preview;</span>
+    }
+
+    public Tower getSelectedTower() {
+<span class="fc" id="L48">        return selectedTower;</span>
+    }
+
+    public boolean shouldShowUpgrades() {
+<span class="fc bfc" id="L52" title="All 4 branches covered.">        return selectedTower != null &amp;&amp; session.isBetweenWaves();</span>
+    }
+
+    public void onMapClick(Position p, long nowMS) {
+<span class="fc bfc" id="L56" title="All 2 branches covered.">        if (placingType != null) {</span>
+<span class="pc bpc" id="L57" title="1 of 4 branches missed.">            if (preview == null || !preview.equals(p)) {</span>
+<span class="fc" id="L58">                preview = p;</span>
+<span class="fc" id="L59">                invalidFlashUntilMs = 0;</span>
+<span class="fc" id="L60">                return;</span>
+            }
+
+<span class="fc" id="L63">            boolean placed = session.placeTower(p, placingType);</span>
+<span class="fc bfc" id="L64" title="All 2 branches covered.">            if (placed) {</span>
+<span class="fc" id="L65">                placingType = null;</span>
+<span class="fc" id="L66">                preview = null;</span>
+<span class="fc" id="L67">                invalidFlashUntilMs = 0;</span>
+<span class="fc" id="L68">                selectedTower = null; // assures you can't select more than one tower type at a time</span>
+            } else {
+<span class="fc" id="L70">                invalidFlashUntilMs = nowMS + INVALID_FLASH_DURATION_MS;</span>
+
+<span class="fc bfc" id="L72" title="All 2 branches covered.">                if (session.getCoins() &lt; placingType.getCost()) {</span>
+<span class="fc" id="L73">                    flashMessage(&quot;NO COINS&quot;, nowMS);</span>
+                } else {
+<span class="fc" id="L75">                    flashMessage(&quot;INVALID&quot;, nowMS);</span>
+                }
+            }
+<span class="fc" id="L78">            return;</span>
+        }
+<span class="fc" id="L80">        selectedTower = session.getTowerAt(p);</span>
+<span class="fc" id="L81">    }</span>
+
+    public void upgradeSelected(UpgradeType type, long nowMS) {
+<span class="pc bpc" id="L84" title="1 of 2 branches missed.">        if (selectedTower == null) return;</span>
+<span class="pc bpc" id="L85" title="1 of 2 branches missed.">        if (!session.isBetweenWaves()) return;</span>
+<span class="pc bpc" id="L86" title="1 of 2 branches missed.">        if (!selectedTower.canUpgrade(type)) return;</span>
+
+<span class="fc" id="L88">        int cost = selectedTower.getNextUpgradeCost(type);</span>
+<span class="fc bfc" id="L89" title="All 2 branches covered.">        if (cost &gt; session.getCoins()) {</span>
+<span class="fc" id="L90">            flashMessage(&quot;NO COINS&quot;, nowMS);</span>
+<span class="fc" id="L91">            return;</span>
+        }
+
+<span class="fc" id="L94">        session.upgradeTower(selectedTower, type);</span>
+<span class="fc" id="L95">    }</span>
+
+    public void upgradeSelectedDamage(long nowMS) {
+<span class="fc" id="L98">        upgradeSelected(UpgradeType.DAMAGE, nowMS);</span>
+<span class="fc" id="L99">    }</span>
+
+    public void upgradeSelectedAttackSpeed(long nowMS) {
+<span class="nc" id="L102">        upgradeSelected(UpgradeType.ATTACK_SPEED, nowMS);</span>
+<span class="nc" id="L103">    }</span>
+
+    public boolean isInvalidFlashActive(long nowMS) {
+<span class="fc bfc" id="L106" title="All 2 branches covered.">        return nowMS &lt; invalidFlashUntilMs;</span>
+    }
+
+    public boolean isInvalidBlinkOn(long nowMS) {
+<span class="pc bpc" id="L110" title="1 of 2 branches missed.">        if (!isInvalidFlashActive(nowMS)) return false;</span>
+<span class="fc" id="L111">        long phase = (nowMS / BLINK_PERIOD_MS) % 2;</span>
+<span class="fc bfc" id="L112" title="All 2 branches covered.">        return phase == 0;</span>
+    }
+
+    public void startWave() {
+<span class="fc" id="L116">        session.startNextWave();</span>
+<span class="fc" id="L117">    }</span>
+
+    private void flashMessage(String msg, long nowMS) {
+<span class="fc" id="L120">        uiMessage = msg;</span>
+<span class="fc" id="L121">        uiMessageUntilMs = nowMS + UI_MESSAGE_DURATION_MS;</span>
+<span class="fc" id="L122">    }</span>
+
+    public String getUiMessage(long nowMS) {
+<span class="fc bfc" id="L125" title="All 2 branches covered.">        return (nowMS &lt; uiMessageUntilMs) ? uiMessage : null;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

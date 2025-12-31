@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MapState.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">towerdefense</a> &gt; <a href="index.source.html" class="el_package">com.aor.towerdefense.states</a> &gt; <span class="el_source">MapState.java</span></div><h1>MapState.java</h1><pre class="source lang-java linenums">package com.aor.towerdefense.states;
+
+import com.aor.towerdefense.audio.AudioService;
+import com.aor.towerdefense.controller.MapController;
+import com.aor.towerdefense.gui.widgets.Button;
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.model.FrameResult;
+import com.aor.towerdefense.model.GameSession;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.model.enemy.Enemy;
+import com.aor.towerdefense.model.map.MapModel;
+import com.aor.towerdefense.model.map.MapNumber;
+import com.aor.towerdefense.model.tower.Tower;
+import com.aor.towerdefense.model.tower.TowerFactory;
+import com.aor.towerdefense.model.tower.TowerType;
+import com.aor.towerdefense.model.tower.upgrade.UpgradeType;
+import com.aor.towerdefense.states.menu.GameOverMenuState;
+import com.aor.towerdefense.states.menu.PauseMenuState;
+import com.aor.towerdefense.viewer.Color;
+import com.aor.towerdefense.viewer.game.*;
+
+import java.io.IOException;
+import java.util.List;
+
+public class MapState extends StateWithButtons {
+    private final MapViewer mapViewer;
+    private final TowerViewer towerViewer;
+    private final HudViewer hudViewer;
+    private final EnemyViewer enemyViewer;
+
+    private final GameSession session;
+    private final MapController controller;
+    private final RangeOverlayViewer rangeOverlayViewer;
+    private final MapNumber mapNumber;
+
+    private Button dmgUpgradeBtn;
+    private Button spdUpgradeBtn;
+    private Button startBtn;
+
+    private long nowMS;
+
+    public MapState(GUI gui, Navigator navigator, MapNumber mapNumber, AudioService audio) throws IOException {
+<span class="fc" id="L43">        super(gui, navigator, audio);</span>
+<span class="fc" id="L44">        this.mapNumber = mapNumber;</span>
+<span class="fc" id="L45">        MapModel mapModel = new MapModel(mapNumber);</span>
+<span class="fc" id="L46">        this.enemyViewer = new EnemyViewer();</span>
+<span class="fc" id="L47">        this.session = new GameSession(mapModel, new TowerFactory(), mapNumber.getStartingCoins(), mapNumber.getStartingBaseHp());</span>
+<span class="fc" id="L48">        this.controller = new MapController(session);</span>
+<span class="fc" id="L49">        this.mapViewer = new MapViewer(mapModel, new Position(0, 0));</span>
+<span class="fc" id="L50">        this.towerViewer = new TowerViewer();</span>
+<span class="fc" id="L51">        this.hudViewer = new HudViewer();</span>
+<span class="fc" id="L52">        this.rangeOverlayViewer = new RangeOverlayViewer();</span>
+
+<span class="fc" id="L54">        initButtons();</span>
+<span class="fc" id="L55">    }</span>
+
+    @Override
+    public void step(long time) {
+<span class="fc" id="L59">        nowMS = time;</span>
+<span class="fc" id="L60">        FrameResult r = session.update(time);</span>
+
+<span class="fc bfc" id="L62" title="All 2 branches covered.">        if (r.baseDestroyed()) {</span>
+<span class="fc" id="L63">            navigator.changeState(new GameOverMenuState(gui, navigator, audio));</span>
+<span class="fc" id="L64">            return;</span>
+        }
+
+<span class="fc bfc" id="L67" title="All 2 branches covered.">        if (r.victory()) {</span>
+<span class="fc" id="L68">            navigator.onLevelWon(mapNumber);</span>
+        }
+<span class="fc" id="L70">    }</span>
+
+    @Override
+    protected void drawBackground() throws IOException {
+<span class="fc" id="L74">        mapViewer.draw(gui);</span>
+
+<span class="pc bpc" id="L76" title="1 of 4 branches missed.">        if (controller.getPlacingType() != null &amp;&amp; controller.getPreview() != null) {</span>
+<span class="pc bpc" id="L77" title="1 of 2 branches missed.">            Color overlay = controller.isInvalidBlinkOn(nowMS) ? Color.RED : Color.GREY;</span>
+<span class="fc" id="L78">            rangeOverlayViewer.draw(gui, session.getMap().getWidth(), session.getMap().getHeight(),</span>
+<span class="fc" id="L79">                    controller.getPreview(), controller.getPlacingType().getRange(), overlay);</span>
+
+<span class="pc bpc" id="L81" title="1 of 2 branches missed.">            if (controller.isInvalidFlashActive(nowMS)) {</span>
+<span class="fc" id="L82">                gui.drawChar(controller.getPreview(), 'X', Color.RED);</span>
+            }
+        }
+
+<span class="fc" id="L86">        List&lt;Tower&gt; towers = session.getTowersSnapshot();</span>
+<span class="fc bfc" id="L87" title="All 2 branches covered.">        for (Tower t : towers) {</span>
+<span class="fc" id="L88">            towerViewer.draw(gui, t);</span>
+<span class="fc" id="L89">        }</span>
+
+<span class="pc bpc" id="L91" title="1 of 2 branches missed.">        for (Enemy enemy : session.getArena().getEnemiesSnapshot()) {</span>
+<span class="nc" id="L92">            enemyViewer.draw(gui, enemy);</span>
+<span class="nc" id="L93">        }</span>
+
+<span class="fc bfc" id="L95" title="All 2 branches covered.">        if (controller.getPlacingType() != null) {</span>
+<span class="fc" id="L96">            gui.drawText(new Position(76, 20), &quot;PRESS  X  TO&quot;, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L97">            gui.drawText(new Position(76, 22), &quot;CANCEL TOWER&quot;, Color.WHITE, Color.BLACK);</span>
+        } else {
+<span class="pc bpc" id="L99" title="1 of 4 branches missed.">            boolean showUpgradeMessage = session.isBetweenWaves() &amp;&amp; controller.getSelectedTower() == null;</span>
+<span class="fc bfc" id="L100" title="All 2 branches covered.">            if (showUpgradeMessage) {</span>
+<span class="fc" id="L101">                gui.drawText(new Position(75, 21), &quot; CLICK IN ANY&quot;, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L102">                gui.drawText(new Position(74, 23), &quot;TOWER TO UPGRADE&quot;, Color.WHITE, Color.BLACK);</span>
+            }
+        }
+
+<span class="fc" id="L106">        String msg = controller.getUiMessage(nowMS);</span>
+<span class="fc bfc" id="L107" title="All 2 branches covered.">        if (msg != null) {</span>
+<span class="fc" id="L108">            gui.drawText(new Position(78, 30), msg, Color.RED, Color.BLACK);</span>
+        }
+
+<span class="fc" id="L111">        updateStartButton();</span>
+<span class="fc" id="L112">        updateUpgradeButtons();</span>
+<span class="fc" id="L113">        hudViewer.draw(gui, session.getWave(), session.getTotalWaves(), session.getBaseHp(), session.getCoins(),</span>
+<span class="fc" id="L114">                TowerType.CLOSE_RANGE.getCost(), TowerType.LONG_RANGE.getCost(), TowerType.AOE.getCost());</span>
+<span class="fc" id="L115">    }</span>
+
+    @Override
+    public void onMouseClick(Position clickPos) {
+<span class="fc" id="L119">        int mapW = session.getMap().getWidth();</span>
+<span class="fc" id="L120">        int mapH = session.getMap().getHeight();</span>
+
+<span class="fc bfc" id="L122" title="All 2 branches covered.">        if (clickPos.getX() &gt;= mapW) {</span>
+<span class="fc" id="L123">            buttonManager.handleMouseClick(clickPos);</span>
+<span class="fc" id="L124">            return;</span>
+        }
+
+        //ignore clicks outside the map bounds
+<span class="pc bpc" id="L128" title="1 of 2 branches missed.">        if (clickPos.getX() &lt; 0) return;</span>
+<span class="pc bpc" id="L129" title="1 of 4 branches missed.">        if (clickPos.getY() &lt; 0 || clickPos.getY() &gt;= mapH) return;</span>
+
+<span class="fc" id="L131">        controller.onMapClick(new Position(clickPos.getX(), clickPos.getY()), nowMS);</span>
+<span class="fc" id="L132">    }</span>
+
+    @Override
+    public void keyPressed(GUI.ACTION action) {
+<span class="pc bpc" id="L136" title="2 of 3 branches missed.">        switch (action) {</span>
+<span class="nc" id="L137">            case CANCEL_TOWER -&gt; controller.cancelTower();</span>
+<span class="fc" id="L138">            case PAUSE -&gt; navigator.pushState(new PauseMenuState(gui, navigator, audio));</span>
+        }
+<span class="fc" id="L140">    }</span>
+
+    @Override
+    protected void setupButtons() {
+<span class="fc" id="L144">        Button closerangetowerBtn = new Button(new Position(75, 7), &quot;CLOSE-RANGE&quot;, () -&gt; {</span>
+<span class="fc" id="L145">            controller.selectTower(TowerType.CLOSE_RANGE);</span>
+<span class="fc" id="L146">            System.out.println(&quot;Modo de colocação: Close-range Tower (click to preview, click again to place)&quot;);</span>
+<span class="fc" id="L147">        }, Color.BLACK, Color.WHITE);</span>
+<span class="fc" id="L148">        buttonManager.addButton(closerangetowerBtn);</span>
+
+<span class="fc" id="L150">        Button longrangetowerBtn = new Button(new Position(75, 11), &quot;LONG-RANGE &quot;, () -&gt; {</span>
+<span class="nc" id="L151">            controller.selectTower(TowerType.LONG_RANGE);</span>
+<span class="nc" id="L152">            System.out.println(&quot;Modo de colocação: Long-range Tower&quot;);</span>
+<span class="nc" id="L153">        }, Color.BLACK, Color.WHITE);</span>
+<span class="fc" id="L154">        buttonManager.addButton(longrangetowerBtn);</span>
+
+<span class="fc" id="L156">        Button aoetowerBtn = new Button(new Position(75, 15), &quot;    AOE    &quot;, () -&gt; {</span>
+<span class="nc" id="L157">            controller.selectTower(TowerType.AOE);</span>
+<span class="nc" id="L158">            System.out.println(&quot;Modo de colocação: AoE Tower&quot;);</span>
+<span class="nc" id="L159">        }, Color.BLACK, Color.WHITE);</span>
+<span class="fc" id="L160">        buttonManager.addButton(aoetowerBtn);</span>
+
+<span class="fc" id="L162">        dmgUpgradeBtn = new Button(new Position(75, 22), &quot;DAMAGE +&quot;, () -&gt;</span>
+<span class="fc" id="L163">            controller.upgradeSelectedDamage(nowMS), Color.BLACK, Color.WHITE);</span>
+<span class="fc" id="L164">        dmgUpgradeBtn.setVisible(false);</span>
+<span class="fc" id="L165">        buttonManager.addButton(dmgUpgradeBtn);</span>
+
+<span class="fc" id="L167">        spdUpgradeBtn = new Button(new Position(75, 24), &quot;ATK SPD +&quot;, () -&gt;</span>
+<span class="fc" id="L168">            controller.upgradeSelectedAttackSpeed(nowMS), Color.BLACK, Color.WHITE);</span>
+<span class="fc" id="L169">        spdUpgradeBtn.setVisible(false);</span>
+<span class="fc" id="L170">        buttonManager.addButton(spdUpgradeBtn);</span>
+
+<span class="fc" id="L172">        startBtn = new Button(new Position(78, 33), &quot;START&quot;, controller::startWave, Color.BLACK, Color.WHITE);</span>
+<span class="fc" id="L173">        buttonManager.addButton(startBtn);</span>
+<span class="fc" id="L174">    }</span>
+
+    private void updateUpgradeButtons() {
+<span class="fc" id="L177">        boolean show = controller.shouldShowUpgrades();</span>
+<span class="fc" id="L178">        dmgUpgradeBtn.setVisible(show);</span>
+<span class="fc" id="L179">        spdUpgradeBtn.setVisible(show);</span>
+
+<span class="fc bfc" id="L181" title="All 2 branches covered.">        if (!show) return;</span>
+
+<span class="fc" id="L183">        Tower t = controller.getSelectedTower();</span>
+<span class="pc bpc" id="L184" title="1 of 2 branches missed.">        if (t == null) return;</span>
+
+        // DAMAGE
+<span class="pc bpc" id="L187" title="1 of 2 branches missed.">        if (!t.canUpgrade(UpgradeType.DAMAGE)) {</span>
+<span class="nc" id="L188">            dmgUpgradeBtn.setText(&quot;DAMAGE MAX&quot;);</span>
+<span class="nc" id="L189">            dmgUpgradeBtn.setEnabled(false);</span>
+        } else {
+<span class="fc" id="L191">            int cost = t.getNextUpgradeCost(UpgradeType.DAMAGE);</span>
+<span class="fc" id="L192">            dmgUpgradeBtn.setText(&quot;DAMAGE + (&quot; + cost + &quot;)&quot;);</span>
+<span class="fc" id="L193">            dmgUpgradeBtn.setEnabled(true);</span>
+        }
+
+        // ATTACK SPEED
+<span class="pc bpc" id="L197" title="1 of 2 branches missed.">        if (!t.canUpgrade(UpgradeType.ATTACK_SPEED)) {</span>
+<span class="nc" id="L198">            spdUpgradeBtn.setText(&quot;ATK SPD MAX&quot;);</span>
+<span class="nc" id="L199">            spdUpgradeBtn.setEnabled(false);</span>
+        } else {
+<span class="fc" id="L201">            int cost = t.getNextUpgradeCost(UpgradeType.ATTACK_SPEED);</span>
+<span class="fc" id="L202">            spdUpgradeBtn.setText(&quot;ATK SPD + (&quot; + cost + &quot;)&quot;);</span>
+<span class="fc" id="L203">            spdUpgradeBtn.setEnabled(true);</span>
+        }
+<span class="fc" id="L205">    }</span>
+
+    private void updateStartButton() {
+<span class="fc" id="L208">        boolean waveActive = session.getWaveManager().isWaveActive();</span>
+
+<span class="pc bpc" id="L210" title="1 of 2 branches missed.">        if (waveActive) {</span>
+<span class="nc" id="L211">            startBtn.setText(&quot;RUNNING&quot;);</span>
+<span class="nc" id="L212">            startBtn.setEnabled(false);</span>
+<span class="nc" id="L213">            startBtn.setVisible(true);</span>
+<span class="nc" id="L214">            return;</span>
+        }
+
+<span class="fc" id="L217">        startBtn.setText(&quot;START&quot;);</span>
+<span class="fc" id="L218">        startBtn.setEnabled(session.getWaveManager().canStartNextWave());</span>
+<span class="fc" id="L219">        startBtn.setVisible(true);</span>
+<span class="fc" id="L220">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Enemy.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">towerdefense</a> &gt; <a href="index.source.html" class="el_package">com.aor.towerdefense.model.enemy</a> &gt; <span class="el_source">Enemy.java</span></div><h1>Enemy.java</h1><pre class="source lang-java linenums">package com.aor.towerdefense.model.enemy;
+
+import com.aor.towerdefense.model.Element;
+import com.aor.towerdefense.model.Position;
+
+import java.util.List;
+
+public class Enemy extends Element {
+    private final EnemyType type;
+    private final long moveDelay;
+    private final List&lt;Position&gt; path; //full path
+    private int health; //current health
+<span class="fc" id="L13">    private long lastMoveTime = 0;</span>
+    private int pathIndex;
+
+    public Enemy(EnemyType type, List&lt;Position&gt; path) {
+        //gets or creates the full path
+<span class="fc" id="L18">        super(path.getFirst().getX(), path.getFirst().getY());</span>
+
+<span class="fc" id="L20">        this.type = type;</span>
+<span class="fc" id="L21">        this.health = type.getMaxHealth();</span>
+
+<span class="fc" id="L23">        this.moveDelay = type.getMoveDelay();</span>
+<span class="fc" id="L24">        this.path = List.copyOf(path);</span>
+<span class="fc" id="L25">        this.pathIndex = 0;</span>
+<span class="fc" id="L26">    }</span>
+
+    public void move(long currentTime) {
+<span class="fc bfc" id="L29" title="All 2 branches covered.">        if (currentTime - lastMoveTime &gt;= moveDelay) {</span>
+<span class="pc bpc" id="L30" title="1 of 2 branches missed.">            if (pathIndex &lt; path.size() - 1) {</span>
+<span class="fc" id="L31">                pathIndex++;</span>
+
+<span class="fc" id="L33">                Position nextPosition = path.get(pathIndex);</span>
+
+<span class="fc" id="L35">                this.setPosition(nextPosition);</span>
+            }
+<span class="fc" id="L37">            this.lastMoveTime = currentTime;</span>
+        }
+<span class="fc" id="L39">    }</span>
+
+    public EnemyType getType() {
+<span class="fc" id="L42">        return type;</span>
+    }
+
+    public int getHealth() {
+<span class="fc" id="L46">        return health;</span>
+    }
+
+    public boolean isDead() {
+<span class="fc bfc" id="L50" title="All 2 branches covered.">        return health &lt;= 0;</span>
+    }
+
+    public void takeDamage(int amount) {
+<span class="fc bfc" id="L54" title="All 4 branches covered.">        if (amount &lt;= 0 || isDead()) return;</span>
+
+<span class="fc" id="L56">        health -= amount;</span>
+<span class="fc bfc" id="L57" title="All 2 branches covered.">        if (health &lt; 0) health = 0;</span>
+<span class="fc" id="L58">    }</span>
+
+    public boolean hasReachedEnd() {
+<span class="fc bfc" id="L61" title="All 2 branches covered.">        return pathIndex &gt;= path.size() - 1;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

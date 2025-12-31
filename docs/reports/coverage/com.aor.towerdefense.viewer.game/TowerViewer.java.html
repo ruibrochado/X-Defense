@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TowerViewer.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">towerdefense</a> &gt; <a href="index.source.html" class="el_package">com.aor.towerdefense.viewer.game</a> &gt; <span class="el_source">TowerViewer.java</span></div><h1>TowerViewer.java</h1><pre class="source lang-java linenums">package com.aor.towerdefense.viewer.game;
+
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.model.tower.Tower;
+import com.aor.towerdefense.model.tower.TowerType;
+import com.aor.towerdefense.viewer.Color;
+
+<span class="fc" id="L9">public class TowerViewer {</span>
+
+    public void draw(GUI gui, Tower tower) {
+<span class="fc" id="L12">        Position p = tower.getPosition();</span>
+
+<span class="fc" id="L14">        TowerType type = tower.getType();</span>
+<span class="pc bpc" id="L15" title="1 of 4 branches missed.">        char symbol = switch (type) {</span>
+<span class="fc" id="L16">            case CLOSE_RANGE -&gt; 'C';</span>
+<span class="fc" id="L17">            case LONG_RANGE -&gt; 'L';</span>
+<span class="fc" id="L18">            case AOE -&gt; 'A';</span>
+        };
+
+<span class="pc bpc" id="L21" title="1 of 4 branches missed.">        Color color = switch (type) {</span>
+<span class="fc" id="L22">            case CLOSE_RANGE -&gt; Color.GREEN;</span>
+<span class="fc" id="L23">            case LONG_RANGE -&gt; Color.WHITE;</span>
+<span class="fc" id="L24">            case AOE -&gt; Color.CYAN;</span>
+        };
+
+<span class="fc" id="L27">        gui.drawChar(new Position(p.getX(), p.getY()), symbol, color);</span>
+<span class="fc" id="L28">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

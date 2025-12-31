@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GameSession.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">towerdefense</a> &gt; <a href="index.source.html" class="el_package">com.aor.towerdefense.model</a> &gt; <span class="el_source">GameSession.java</span></div><h1>GameSession.java</h1><pre class="source lang-java linenums">package com.aor.towerdefense.model;
+
+import com.aor.towerdefense.model.enemy.Enemy;
+import com.aor.towerdefense.model.map.MapModel;
+import com.aor.towerdefense.model.tower.Tower;
+import com.aor.towerdefense.model.tower.TowerFactory;
+import com.aor.towerdefense.model.tower.TowerType;
+import com.aor.towerdefense.model.tower.upgrade.UpgradeType;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class GameSession {
+    private final MapModel map;
+    private final TowerFactory towerFactory;
+
+    private final Arena arena;
+    private final WaveManager waveManager;
+<span class="fc" id="L19">    private final TowerAttackSystem towerAttackSystem = new TowerAttackSystem();</span>
+
+<span class="fc" id="L21">    private final List&lt;Tower&gt; towers = new ArrayList&lt;&gt;();</span>
+
+    private int coins;
+    private int baseHp;
+
+<span class="fc" id="L26">    private long lastUpdateMs = -1;</span>
+
+<span class="fc" id="L28">    public GameSession(MapModel map, TowerFactory towerFactory, int startingCoins, int startingBaseHp) {</span>
+<span class="fc" id="L29">        this.map = map;</span>
+<span class="fc" id="L30">        this.towerFactory = towerFactory;</span>
+<span class="fc" id="L31">        this.arena = new Arena();</span>
+<span class="fc" id="L32">        this.waveManager = new WaveManager(arena, map.getCurrentMap(), map.getPathStrategy());</span>
+<span class="fc" id="L33">        this.coins = startingCoins;</span>
+<span class="fc" id="L34">        this.baseHp = startingBaseHp;</span>
+<span class="fc" id="L35">    }</span>
+
+    public MapModel getMap() {
+<span class="fc" id="L38">        return map;</span>
+    }
+
+    public Arena getArena() {
+<span class="fc" id="L42">        return arena;</span>
+    }
+
+    public WaveManager getWaveManager() {
+<span class="fc" id="L46">        return waveManager;</span>
+    }
+
+    public int getCoins() {
+<span class="fc" id="L50">        return coins;</span>
+    }
+
+    public int getWave() {
+<span class="fc" id="L54">        return waveManager.getCurrentWaveNumber();</span>
+    }
+
+    public int getTotalWaves() {
+<span class="fc" id="L58">        return waveManager.getTotalWaves();</span>
+    }
+
+    public int getBaseHp() {
+<span class="fc" id="L62">        return baseHp;</span>
+    }
+
+    public List&lt;Tower&gt; getTowersSnapshot() {
+<span class="fc" id="L66">        return List.copyOf(towers);</span>
+    }
+
+    public boolean canPlaceTower(Position p, TowerType type) {
+<span class="fc bfc" id="L70" title="All 4 branches covered.">        if (p.getX() &lt;= 0 || p.getX() &gt;= map.getWidth() - 1) return false;</span>
+<span class="fc bfc" id="L71" title="All 4 branches covered.">        if (p.getY() &lt;= 0 || p.getY() &gt;= map.getHeight() - 1) return false;</span>
+
+<span class="fc bfc" id="L73" title="All 2 branches covered.">        if (!map.isBuildable(p)) return false;</span>
+<span class="fc bfc" id="L74" title="All 2 branches covered.">        if (coins &lt; type.getCost()) return false;</span>
+
+<span class="fc bfc" id="L76" title="All 2 branches covered.">        for (Tower t : towers) {</span>
+<span class="pc bpc" id="L77" title="1 of 2 branches missed.">            if (t.getPosition().equals(p)) return false;</span>
+<span class="nc" id="L78">        }</span>
+
+<span class="fc" id="L80">        return true;</span>
+    }
+
+    public boolean placeTower(Position p, TowerType type) {
+<span class="fc bfc" id="L84" title="All 2 branches covered.">        if (!canPlaceTower(p, type)) return false;</span>
+
+<span class="fc" id="L86">        Tower tower = towerFactory.create(type, p);</span>
+<span class="fc" id="L87">        towers.add(tower);</span>
+
+<span class="fc" id="L89">        coins -= type.getCost();</span>
+<span class="fc" id="L90">        return true;</span>
+    }
+
+    public void startNextWave() {
+<span class="fc" id="L94">        waveManager.startNextWave();</span>
+<span class="fc" id="L95">    }</span>
+
+    public FrameResult update(long nowMs) {
+<span class="fc bfc" id="L98" title="All 2 branches covered.">        if (lastUpdateMs &lt; 0) {</span>
+<span class="fc" id="L99">            lastUpdateMs = nowMs;</span>
+<span class="fc" id="L100">            return FrameResult.none();</span>
+        }
+
+<span class="fc" id="L103">        long dtMs = nowMs - lastUpdateMs;</span>
+<span class="fc" id="L104">        lastUpdateMs = nowMs;</span>
+
+<span class="fc" id="L106">        waveManager.update(dtMs);</span>
+
+<span class="fc" id="L108">        arena.moveEnemies(nowMs);</span>
+
+<span class="fc" id="L110">        List&lt;Enemy&gt; enemies = arena.getEnemiesSnapshot();</span>
+<span class="fc" id="L111">        towerAttackSystem.update(dtMs, towers, enemies);</span>
+
+<span class="fc" id="L113">        arena.cleanupAndComputeFrameResult();</span>
+
+<span class="fc" id="L115">        int earned = arena.getCoinsEarnedThisFrame();</span>
+<span class="fc" id="L116">        int damage = arena.getDamageTakenThisFrame();</span>
+
+<span class="fc bfc" id="L118" title="All 2 branches covered.">        if (earned &gt; 0) coins += earned;</span>
+<span class="fc bfc" id="L119" title="All 2 branches covered.">        if (damage &gt; 0) baseHp -= damage;</span>
+
+<span class="fc bfc" id="L121" title="All 2 branches covered.">        boolean baseDestroyed = baseHp &lt;= 0;</span>
+<span class="fc bfc" id="L122" title="All 6 branches covered.">        boolean victory = !waveManager.isWaveActive() &amp;&amp; !waveManager.hasNextWave() &amp;&amp; !baseDestroyed;</span>
+
+<span class="fc" id="L124">        return new FrameResult(earned, damage, baseDestroyed, victory);</span>
+    }
+
+    public Tower getTowerAt(Position p) {
+<span class="fc bfc" id="L128" title="All 2 branches covered.">        for (Tower t : towers) {</span>
+<span class="pc bpc" id="L129" title="1 of 2 branches missed.">            if (t.getPosition().equals(p)) return t;</span>
+<span class="nc" id="L130">        }</span>
+<span class="fc" id="L131">        return null;</span>
+    }
+
+    public boolean isBetweenWaves() {
+<span class="pc bpc" id="L135" title="1 of 4 branches missed.">        return waveManager.getCurrentWaveNumber() &gt; 0 &amp;&amp; !waveManager.isWaveActive();</span>
+    }
+
+    public void upgradeTower(Tower tower, UpgradeType upgrade) {
+<span class="pc bpc" id="L139" title="1 of 2 branches missed.">        if (tower == null) return;</span>
+<span class="fc bfc" id="L140" title="All 2 branches covered.">        if (!isBetweenWaves()) return;</span>
+
+<span class="pc bpc" id="L142" title="1 of 2 branches missed.">        if (!tower.canUpgrade(upgrade)) return;</span>
+
+<span class="fc" id="L144">        int cost = tower.getNextUpgradeCost(upgrade);</span>
+<span class="pc bpc" id="L145" title="2 of 4 branches missed.">        if (cost &lt; 0 || coins &lt; cost) return;</span>
+
+<span class="fc" id="L147">        boolean ok = tower.applyUpgrade(upgrade);</span>
+<span class="pc bpc" id="L148" title="1 of 2 branches missed.">        if (ok) coins -= cost;</span>
+
+<span class="fc" id="L150">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>WaveManager.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">towerdefense</a> &gt; <a href="index.source.html" class="el_package">com.aor.towerdefense.model</a> &gt; <span class="el_source">WaveManager.java</span></div><h1>WaveManager.java</h1><pre class="source lang-java linenums">package com.aor.towerdefense.model;
+
+import com.aor.towerdefense.model.enemy.EnemyFactory;
+import com.aor.towerdefense.model.enemy.EnemyType;
+import com.aor.towerdefense.model.map.MapNumber;
+import com.aor.towerdefense.model.map.route.strategy.PathStrategy;
+
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Queue;
+
+public class WaveManager {
+    private final Arena arena;
+    private final PathStrategy pathStrategy;
+    private final List&lt;Wave&gt; waves;
+    private final Queue&lt;EnemyType&gt; spawnQueue;
+    private final long SPAWN_INTERVAL;
+<span class="fc" id="L19">    private int currentWave = -1;</span>
+<span class="fc" id="L20">    private long timeSinceLastSpawn = 0;</span>
+
+<span class="fc" id="L22">    public WaveManager(Arena arena, MapNumber mapNumber, PathStrategy strategy) {</span>
+<span class="fc" id="L23">        this.arena = arena;</span>
+<span class="fc" id="L24">        this.pathStrategy = strategy;</span>
+<span class="fc" id="L25">        this.waves = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L26">        this.spawnQueue = new LinkedList&lt;&gt;();</span>
+<span class="pc bpc" id="L27" title="3 of 4 branches missed.">        this.SPAWN_INTERVAL = switch (mapNumber) {</span>
+<span class="fc" id="L28">            case MAP1 -&gt; 900;</span>
+<span class="nc" id="L29">            case MAP2 -&gt; 800;</span>
+<span class="pc" id="L30">            case MAP3 -&gt; 700;</span>
+        };
+
+<span class="fc" id="L33">        initWaves(mapNumber);</span>
+<span class="fc" id="L34">    }</span>
+
+    private void initWaves(MapNumber mapNumber) {
+<span class="fc" id="L37">        waves.clear();</span>
+
+<span class="pc bpc" id="L39" title="3 of 4 branches missed.">        switch (mapNumber) {</span>
+            case MAP1 -&gt; {
+<span class="fc" id="L41">                waves.add(new Wave().addEnemy(EnemyType.RED, 10));</span>
+<span class="fc" id="L42">                waves.add(new Wave().addEnemy(EnemyType.RED, 8).addEnemy(EnemyType.GREEN, 6));</span>
+<span class="fc" id="L43">                waves.add(new Wave().addEnemy(EnemyType.BLUE, 6).addEnemy(EnemyType.RED, 8));</span>
+<span class="fc" id="L44">                waves.add(new Wave().addEnemy(EnemyType.GREEN, 10).addEnemy(EnemyType.YELLOW, 4));</span>
+<span class="fc" id="L45">                waves.add(new Wave().addEnemy(EnemyType.BLUE, 8).addEnemy(EnemyType.YELLOW, 8));</span>
+<span class="fc" id="L46">            }</span>
+            case MAP2 -&gt; {
+<span class="nc" id="L48">                waves.add(new Wave().addEnemy(EnemyType.RED, 12).addEnemy(EnemyType.GREEN, 6));</span>
+<span class="nc" id="L49">                waves.add(new Wave().addEnemy(EnemyType.BLUE, 8).addEnemy(EnemyType.RED, 10));</span>
+<span class="nc" id="L50">                waves.add(new Wave().addEnemy(EnemyType.YELLOW, 6).addEnemy(EnemyType.GREEN, 10));</span>
+<span class="nc" id="L51">                waves.add(new Wave().addEnemy(EnemyType.BLUE, 10).addEnemy(EnemyType.GREEN, 10));</span>
+<span class="nc" id="L52">                waves.add(new Wave().addEnemy(EnemyType.YELLOW, 10).addEnemy(EnemyType.BLUE, 8));</span>
+<span class="nc" id="L53">            }</span>
+            case MAP3 -&gt; {
+<span class="nc" id="L55">                waves.add(new Wave().addEnemy(EnemyType.RED, 12).addEnemy(EnemyType.GREEN, 8));</span>
+<span class="nc" id="L56">                waves.add(new Wave().addEnemy(EnemyType.GREEN, 12).addEnemy(EnemyType.YELLOW, 8));</span>
+<span class="nc" id="L57">                waves.add(new Wave().addEnemy(EnemyType.BLUE, 10).addEnemy(EnemyType.RED, 10));</span>
+<span class="nc" id="L58">                waves.add(new Wave().addEnemy(EnemyType.BLUE, 12).addEnemy(EnemyType.GREEN, 8));</span>
+<span class="nc" id="L59">                waves.add(new Wave().addEnemy(EnemyType.YELLOW, 14).addEnemy(EnemyType.GREEN, 10));</span>
+<span class="nc" id="L60">                waves.add(new Wave().addEnemy(EnemyType.BLUE, 14).addEnemy(EnemyType.YELLOW, 12));</span>
+            }
+        }
+<span class="fc" id="L63">    }</span>
+
+    public boolean canStartNextWave() {
+<span class="fc bfc" id="L66" title="All 4 branches covered.">        return hasNextWave() &amp;&amp; !isWaveActive();</span>
+    }
+
+    public void startNextWave() {
+<span class="fc bfc" id="L70" title="All 2 branches covered.">        if (!canStartNextWave()) {</span>
+<span class="fc" id="L71">            System.out.println(&quot;Wave &quot; + (currentWave + 1) + &quot; em andamento&quot;);</span>
+<span class="fc" id="L72">            return;</span>
+        }
+
+<span class="fc" id="L75">        currentWave++;</span>
+<span class="fc" id="L76">        spawnQueue.clear();</span>
+<span class="fc" id="L77">        spawnQueue.addAll(waves.get(currentWave).getEnemyList());</span>
+
+<span class="fc" id="L79">        timeSinceLastSpawn = SPAWN_INTERVAL;</span>
+
+<span class="fc" id="L81">        System.out.println(&quot;Wave &quot; + (currentWave + 1) + &quot; começou&quot;);</span>
+<span class="fc" id="L82">    }</span>
+
+    public void update(long t_ms) {
+<span class="fc bfc" id="L85" title="All 2 branches covered.">        if (spawnQueue.isEmpty()) return;</span>
+
+<span class="fc" id="L87">        timeSinceLastSpawn += t_ms;</span>
+
+<span class="fc bfc" id="L89" title="All 4 branches covered.">        while (timeSinceLastSpawn &gt;= SPAWN_INTERVAL &amp;&amp; !spawnQueue.isEmpty()) {</span>
+<span class="fc" id="L90">            spawnOne();</span>
+<span class="fc" id="L91">            timeSinceLastSpawn -= SPAWN_INTERVAL;</span>
+        }
+<span class="fc" id="L93">    }</span>
+
+    private void spawnOne() {
+<span class="fc" id="L96">        EnemyType type = spawnQueue.poll();</span>
+<span class="pc bpc" id="L97" title="1 of 2 branches missed.">        if (type == null) return;</span>
+
+<span class="fc" id="L99">        arena.addEnemy(EnemyFactory.createEnemy(type, pathStrategy.getPath()));</span>
+<span class="fc" id="L100">    }</span>
+
+    public boolean isWaveActive() {
+<span class="fc bfc" id="L103" title="All 4 branches covered.">        return !spawnQueue.isEmpty() || arena.hasEnemiesOnField();</span>
+    }
+
+    public boolean hasNextWave() {
+<span class="fc bfc" id="L107" title="All 2 branches covered.">        return currentWave + 1 &lt; waves.size();</span>
+    }
+
+    public int getCurrentWaveNumber() {
+<span class="fc" id="L111">        return currentWave + 1;</span>
+    }
+
+    public int getTotalWaves() {
+<span class="fc" id="L115">        return waves.size();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>ChooseMapMenuController.java</h1>
+
+<table class="src">
+
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@3610f277_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@3610f277_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package com.aor.towerdefense.controller.menu;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@3610f277_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@3610f277_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@3610f277_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@3610f277_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import com.aor.towerdefense.model.map.MapNumber;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@3610f277_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@3610f277_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import com.aor.towerdefense.states.Navigator;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@3610f277_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@3610f277_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@3610f277_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@3610f277_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.Objects;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@3610f277_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@3610f277_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@3610f277_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@3610f277_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>public class ChooseMapMenuController {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@3610f277_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@3610f277_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private final Navigator navigator;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@3610f277_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@3610f277_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@3610f277_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@3610f277_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    public ChooseMapMenuController(Navigator navigator) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@3610f277_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@3610f277_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        this.navigator = Objects.requireNonNull(navigator, &#34;navigator&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@3610f277_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@3610f277_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@3610f277_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@3610f277_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@3610f277_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@3610f277_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public boolean isCompleted(MapNumber map) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@3610f277_16'/>
+16
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@3610f277_16'>2</a>
+<span>
+1. isCompleted : replaced boolean return with false for com/aor/towerdefense/controller/menu/ChooseMapMenuController::isCompleted &rarr; KILLED<br/>
+2. isCompleted : replaced boolean return with true for com/aor/towerdefense/controller/menu/ChooseMapMenuController::isCompleted &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return navigator.isMapCompleted(map);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@3610f277_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@3610f277_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@3610f277_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@3610f277_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@3610f277_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@3610f277_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public void onSelectMap(MapNumber map) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@3610f277_20'/>
+20
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@3610f277_20'>1</a>
+<span>
+1. onSelectMap : removed call to com/aor/towerdefense/states/Navigator::startMap &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        navigator.startMap(map);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@3610f277_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@3610f277_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@3610f277_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@3610f277_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@3610f277_16'>16</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@3610f277_16'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>isCompleted<br/><b>Killed by : </b>com.aor.towerdefense.controller.menu.ChooseMapMenuControllerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.controller.menu.ChooseMapMenuControllerTest]/[method:isCompletedReturnsTrueWhenNavigatorSaysCompleted()]</span></span> replaced boolean return with false for com/aor/towerdefense/controller/menu/ChooseMapMenuController::isCompleted &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>isCompleted<br/><b>Killed by : </b>com.aor.towerdefense.controller.menu.ChooseMapMenuControllerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.controller.menu.ChooseMapMenuControllerTest]/[method:isCompletedReturnsFalseWhenNavigatorSaysNotCompleted()]</span></span> replaced boolean return with true for com/aor/towerdefense/controller/menu/ChooseMapMenuController::isCompleted &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@3610f277_20'>20</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@3610f277_20'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>onSelectMap<br/><b>Killed by : </b>com.aor.towerdefense.controller.menu.ChooseMapMenuControllerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.controller.menu.ChooseMapMenuControllerTest]/[method:onSelectMapStartsSelectedMap()]</span></span> removed call to com/aor/towerdefense/states/Navigator::startMap &rarr; KILLED</p> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+<li class='mutator'>EMPTY_RETURNS</li>
+<li class='mutator'>FALSE_RETURNS</li>
+<li class='mutator'>INCREMENTS</li>
+<li class='mutator'>INVERT_NEGS</li>
+<li class='mutator'>MATH</li>
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+<li class='mutator'>NULL_RETURNS</li>
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+<li class='mutator'>TRUE_RETURNS</li>
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>com.aor.towerdefense.controller.menu.ChooseMapMenuControllerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.controller.menu.ChooseMapMenuControllerTest]/[method:isCompletedReturnsFalseWhenNavigatorSaysNotCompleted()] (0 ms)</li><li>com.aor.towerdefense.controller.menu.ChooseMapMenuControllerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.controller.menu.ChooseMapMenuControllerTest]/[method:isCompletedReturnsTrueWhenNavigatorSaysCompleted()] (0 ms)</li><li>com.aor.towerdefense.controller.menu.PauseMenuControllerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.controller.menu.PauseMenuControllerTest]/[method:onRestartOrChangeMapChangesStateToChooseMapMenu()] (0 ms)</li><li>com.aor.towerdefense.controller.menu.EndMenuControllerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.controller.menu.EndMenuControllerTest]/[method:onBackToMapSelectChangesStateToChooseMapMenu()] (0 ms)</li><li>com.aor.towerdefense.states.menu.ChooseMapMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.ChooseMapMenuStateTest]/[method:clickingButtonsStartsCorrespondingMap()] (0 ms)</li><li>com.aor.towerdefense.controller.menu.EndMenuControllerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.controller.menu.EndMenuControllerTest]/[method:onResetCampaignAndBackToMapSelectResetsCampaignThenChangesState()] (2 ms)</li><li>com.aor.towerdefense.states.menu.ChooseMapMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.ChooseMapMenuStateTest]/[method:renderDrawsHeaderAndThreeButtonsWithCorrectLabelsAndColors()] (0 ms)</li><li>com.aor.towerdefense.states.menu.PreGameMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.PreGameMenuStateTest]/[method:mouseClickOnChooseMenuNavigatesToChooseMapMenuState()] (0 ms)</li><li>com.aor.towerdefense.states.menu.LevelWonMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.LevelWonMenuStateTest]/[method:clickingNextMapChangesStateToChooseMapMenuState()] (0 ms)</li><li>com.aor.towerdefense.states.menu.GameOverMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.GameOverMenuStateTest]/[method:clickingPlayAgainChangesStateToChooseMapMenuState()] (0 ms)</li><li>com.aor.towerdefense.states.menu.FinalMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.FinalMenuStateTest]/[method:clickingTryAgainResetsCampaignAndChangesStateToChooseMapMenuState()] (3 ms)</li><li>com.aor.towerdefense.states.menu.PauseMenuStateTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.states.menu.PauseMenuStateTest]/[method:clickingButtonsInvokesExpectedNavigatorActions()] (1 ms)</li><li>com.aor.towerdefense.controller.menu.ChooseMapMenuControllerTest.[engine:junit-jupiter]/[class:com.aor.towerdefense.controller.menu.ChooseMapMenuControllerTest]/[method:onSelectMapStartsSelectedMap()] (5 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.15.0
+
+</body>
+</html>

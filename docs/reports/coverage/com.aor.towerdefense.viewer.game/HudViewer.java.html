@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>HudViewer.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">towerdefense</a> &gt; <a href="index.source.html" class="el_package">com.aor.towerdefense.viewer.game</a> &gt; <span class="el_source">HudViewer.java</span></div><h1>HudViewer.java</h1><pre class="source lang-java linenums">package com.aor.towerdefense.viewer.game;
+
+import com.aor.towerdefense.gui.GUI;
+import com.aor.towerdefense.model.Position;
+import com.aor.towerdefense.viewer.Color;
+
+import java.io.IOException;
+
+public class HudViewer {
+<span class="fc" id="L10">    private static final Position WAVE_LABEL_POS = new Position(75, 1);</span>
+<span class="fc" id="L11">    private static final Position WAVE_VALUE_POS = new Position(75, 3);</span>
+<span class="fc" id="L12">    private static final Position HEART_POS = new Position(82, 1);</span>
+<span class="fc" id="L13">    private static final Position HP_VALUE_POS = new Position(84, 1);</span>
+<span class="fc" id="L14">    private static final Position COIN_POS = new Position(82, 3);</span>
+<span class="fc" id="L15">    private static final Position COIN_VALUE_POS = new Position(84, 3);</span>
+<span class="fc" id="L16">    private static final Position Tower_Pos = new Position(78, 5);</span>
+<span class="fc" id="L17">    private static final Position Tower_Close_Pos = new Position(78, 9);</span>
+<span class="fc" id="L18">    private static final Position Tower_Long_Pos = new Position(78, 13);</span>
+<span class="fc" id="L19">    private static final Position Tower_Aoe_Pos = new Position(78, 17);</span>
+    private final SpriteViewer coinViewer;
+    private final SpriteViewer healthViewer;
+
+<span class="fc" id="L23">    public HudViewer() throws IOException {</span>
+<span class="fc" id="L24">        this.coinViewer = new SpriteViewer(&quot;hud/coin.png&quot;, COIN_POS);</span>
+<span class="fc" id="L25">        this.healthViewer = new SpriteViewer(&quot;hud/health.png&quot;, HEART_POS);</span>
+<span class="fc" id="L26">    }</span>
+
+    public void draw(GUI gui, int wave, int totalWaves, int hp, int coins, int closeCost, int longCost, int aoeCost) {
+        //wave
+<span class="fc" id="L30">        gui.drawText(WAVE_LABEL_POS, &quot;WAVE&quot;, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L31">        gui.drawText(WAVE_VALUE_POS, wave + &quot;/&quot; + totalWaves, Color.WHITE, Color.BLACK);</span>
+
+        //Towers
+
+<span class="fc" id="L35">        gui.drawText(Tower_Pos, &quot;towers&quot;, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L36">        gui.drawText(Tower_Close_Pos, &quot;cost: &quot; + closeCost, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L37">        gui.drawText(Tower_Long_Pos, &quot;cost: &quot; + longCost, Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L38">        gui.drawText(Tower_Aoe_Pos, &quot;cost: &quot; + aoeCost, Color.WHITE, Color.BLACK);</span>
+
+        //health
+<span class="fc" id="L41">        healthViewer.draw(gui);</span>
+<span class="fc" id="L42">        gui.drawText(HP_VALUE_POS, String.valueOf(hp), Color.WHITE, Color.BLACK);</span>
+
+        //coins
+<span class="fc" id="L45">        coinViewer.draw(gui);</span>
+<span class="fc" id="L46">        gui.drawText(COIN_VALUE_POS, String.valueOf(coins), Color.WHITE, Color.BLACK);</span>
+<span class="fc" id="L47">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.9.202303310957</span></div></body></html>
