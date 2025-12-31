@@ -1,6 +1,7 @@
 plugins {
     id 'java'
     id 'application'
+    id 'jacoco'
     id 'info.solidsoft.pitest' version '1.15.0'
 }
 
@@ -32,7 +33,15 @@ test {
     }
 }
 
+jacocoTestReport {
+    dependsOn test
+    reports {
+        xml.required = true
+        html.required = true
+        csv.required = false
+    }
+}
+
 application {
     mainClass.set("com.aor.towerdefense.Application")
 }
-
