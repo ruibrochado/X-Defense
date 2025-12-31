@@ -8,7 +8,7 @@ import java.net.URL;
 
 public class AudioManager implements AudioService {
     private Clip clip;
-    private int volume = 0;
+    private int volume = 75;
 
     @Override
     public void playLoop(String resourcePath) {
