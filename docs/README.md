@@ -146,19 +146,19 @@ Several core gameplay parameters are hardcoded directly into the codebase, parti
 
 This project was validated with automated tests and coverage analysis to ensure correctness and to quantify how much of the codebase is exercised by the test suite. The testing work focuses mainly on unit tests over the core game logic (Model) and the decision layer (Controllers), while also including tests over state flow and selected viewer/GUI behaviors when feasible.
 
-### [Test Coverage Report](docs/reports/coverage/index.html)
+### [Test Coverage Report](coverage/index.html)
 
 <div align="center">
 
-![JaCoCo Coverage Report](docs/images/TestCoverage.png)
+![JaCoCo Coverage Report](images/TestCoverage.png)
 
 </div>
 
-### [Test Mutation Report](docs/reports/pitest/index.html)
+### [Test Mutation Report](reports/pitest/index.html)
 
 <div align="center">
 
-![PIT Mutation Report](docs/images/TestMutation.png)
+![PIT Mutation Report](images/TestMutation.png)
 
 </div>
 
