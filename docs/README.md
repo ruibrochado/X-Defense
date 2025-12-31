@@ -202,7 +202,7 @@ Patterns that are properties of a class (Singleton) or method structure (Templat
 
 <div align="center">
 
-![Detailed Class UML Diagram](docs/images/DetailedClassUMLDiagram.png)
+![Detailed Class UML Diagram](images/DetailedClassUMLDiagram.png)
 
 </div>
 
